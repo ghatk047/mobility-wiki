@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Order placement confirmation from the consumer's mobile app or restaurant POS system.</td></tr>
             <tr><th>Outcome</th><td>Successful verification and confirmation of order contents, ensuring accurate pickup and delivery.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to last-mile delivery operations and differs from ride-hail marketplaces in that it involves verifying physical items rather than matching drivers with passengers.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span> <span class="sys-tag sys-other">Olo (Olo Inc.)</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span> <span class="sys-tag sys-other">DoorDash Dot (DoorDash Labs (in-house))</span> <span class="sys-tag sys-other">DoorDash Air (DoorDash)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span> <span class="sys-tag sys-other">Olo (Olo Inc.)</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span> <span class="sys-tag sys-other">Alpha Delivery Dot (Alpha Delivery Labs (in-house))</span> <span class="sys-tag sys-other">Alpha Delivery Air (Alpha Delivery)</span></td></tr>
           </table>
         </div>
       </div>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Order Routing Decision</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Verified order details from Olo</td>
           <td>Routing instruction to courier or robot</td>
           <td>Autonomous delivery share above 20%</td>
@@ -863,8 +863,8 @@
         <tr>
           <td class="step-num">2.2</td>
           <td>Courier Acceptance Check</td>
-          <td>Dasher Support Specialist</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td>Courier Support Specialist</td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Routing instruction</td>
           <td>Courier acceptance status</td>
           <td>Courier acceptance rate above 80%</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Autonomous Robot Pickup</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Dot (DoorDash Labs (in-house))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Dot (Alpha Delivery Labs (in-house))</span></td>
           <td>Verified pickup confirmation</td>
           <td>Robot en route to delivery location</td>
           <td>Delivery time (order to doorstep) under 25 minutes</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Order Handoff to Drone</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Air (DoorDash)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Air (Alpha Delivery)</span></td>
           <td>Robot en route status</td>
           <td>Drone dispatch instruction</td>
           <td>Delivery time (order to doorstep) under 20 minutes</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Drone Delivery Confirmation</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Air (DoorDash)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Air (Alpha Delivery)</span></td>
           <td>Drone dispatch instruction</td>
           <td>Delivery confirmation to consumer</td>
           <td>On-time delivery rate above 90%</td>
@@ -957,12 +957,12 @@
           <div class="kpi-list mb-8"><span class="kpi-pill">Delivery time (order to doorstep) under 30 minutes</span> <span class="kpi-pill">Courier acceptance rate above 80%</span> <span class="kpi-pill">Order accuracy / missing item rate below 5%</span> <span class="kpi-pill">Merchant menu sync freshness under 10 minutes</span> <span class="kpi-pill">Autonomous delivery share above 20%</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory compliance issues with autonomous vehicle operations</span> <span class="risk-pill">Safety concerns during robot and drone navigation</span> <span class="risk-pill">Commercial risks from inaccurate order handling leading to customer dissatisfaction</span> <span class="risk-pill">Operational challenges in integrating multiple delivery modes (robot, drone, courier)</span> <span class="risk-pill">Technological failures impacting real-time order tracking and routing</span></div>
-          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Courier Dispatch Analyst &middot; 1.1, 2.1, 3.1, 4.1, 5.1</span> <span class="lane-pill">Merchant Operations Manager &middot; 1.2, 3.2</span> <span class="lane-pill">Dasher Support Specialist &middot; 2.2</span> <span class="lane-pill">Courier Dispatch Analyst (Drone) &middot; 4.2</span></div>
+          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Courier Dispatch Analyst &middot; 1.1, 2.1, 3.1, 4.1, 5.1</span> <span class="lane-pill">Merchant Operations Manager &middot; 1.2, 3.2</span> <span class="lane-pill">Courier Support Specialist &middot; 2.2</span> <span class="lane-pill">Courier Dispatch Analyst (Drone) &middot; 4.2</span></div>
         </div>
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-14
            &bull; template v1.0.0</p>
       </footer>

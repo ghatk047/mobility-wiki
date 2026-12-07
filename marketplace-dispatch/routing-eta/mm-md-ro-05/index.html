@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3 active" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Continuous real-time data feed from routing engines, GPS updates, and user interactions.</td></tr>
             <tr><th>Outcome</th><td>Maintains high ETA accuracy, detects and addresses model drift, and ensures smooth operation of the dispatch system.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Each archetype has unique data inputs and outputs but shares a common goal of accurate ETAs.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Hot-index updater / map-matching service</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Hot-index updater / map-matching service</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Collect Real-Time Data</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>GPS updates, user interactions, routing engine estimates</td>
           <td>Aggregated real-time data feed</td>
           <td>Real-time prediction throughput (predictions/sec)</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Pre-process Data</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-other">Hot-index updater / map-matching service, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Hot-index updater / map-matching service, Alpha Autonomous Delivery Platform</span></td>
           <td>Aggregated real-time data feed</td>
           <td>Processed and enriched data for ETA calculation</td>
           <td>N/A</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Run ETA Residual Model</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA, Alpha Autonomous Delivery Platform</span></td>
           <td>Processed and enriched data for ETA calculation</td>
           <td>Refined ETA predictions</td>
           <td>ETA accuracy / absolute ETA error (seconds or %)</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Monitor Model Performance</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Refined ETA predictions, actual travel times</td>
           <td>Performance metrics and drift detection alerts</td>
           <td>N/A</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Detect Model Drift</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Performance metrics and drift detection alerts</td>
           <td>Drift analysis report</td>
           <td>N/A</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Initiate Retraining Process</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Drift analysis report</td>
           <td>Retraining job request</td>
           <td>N/A</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Train New Model Version</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Historical data, new real-time data</td>
           <td>New model version</td>
           <td>N/A</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Deploy New Model Version</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>New model version</td>
           <td>Updated ETA prediction system</td>
           <td>N/A</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Monitor Deployment Performance</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Actual travel times, user feedback</td>
           <td>Deployment performance report</td>
           <td>ETA accuracy / absolute ETA error (seconds or %)</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Adjust and Optimize</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Deployment performance report</td>
           <td>Optimized model parameters</td>
           <td>N/A</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

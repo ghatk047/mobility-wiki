@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>A driver cancels a trip or fails to show up for an assigned task.</td></tr>
             <tr><th>Outcome</th><td>Resources are reassigned efficiently to minimize impact on service availability and rider wait times.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail may involve remote assistance or fleet response tooling for reassignment.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-platform">Uber DeepETA</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Detect Cancellation/No-Show</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Cancellation event from rider app or driver app</td>
           <td>Cancellation notification to dispatch system</td>
           <td>Match time under 15 seconds</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Identify Nearby Resources</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Updated driver availability status</td>
           <td>List of nearby available resources</td>
           <td>Match time under 15 seconds</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Evaluate Resource Availability</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>List of nearby available resources</td>
           <td>Resource availability score</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Assign New Resource</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Resource availability score</td>
           <td>Assignment notification to new resource</td>
           <td>Match time under 15 seconds</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Monitor Assignment Performance</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Assignment notification to new resource</td>
           <td>Performance metrics for the assignment</td>
           <td>Match time under 15 seconds</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Adjust Assignment Strategy</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Performance metrics for the assignment</td>
           <td>Updated dispatch strategy</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Log Event for Analysis</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Fleet status update</td>
           <td>Event log for future analysis</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

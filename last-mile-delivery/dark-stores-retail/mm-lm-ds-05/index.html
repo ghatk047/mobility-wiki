@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">LM</span>
           MM-LM-DS-05 &mdash; Cold Chain Handling for Grocery and Pharmacy Orders
         </h1>
-        <p>This process outlines the cold chain handling for grocery and pharmacy orders in last-mile delivery operations, specifically focusing on DoorDash's ecosystem.</p>
+        <p>This process outlines the cold chain handling for grocery and pharmacy orders in last-mile delivery operations, specifically focusing on Alpha Delivery's ecosystem.</p>
         <p class="badge-row"><span class="conf-badge conf-solid">Well sourced</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -803,10 +803,10 @@
             <tr><th>L1 Domain</th><td>📦 Last-Mile Delivery Operations</td></tr>
             <tr><th>L2 Process Group</th><td>Dark Stores, Ghost Kitchens &amp; Retail</td></tr>
             <tr><th>L3 Name</th><td>Cold Chain Handling for Grocery and Pharmacy Orders</td></tr>
-            <tr><th>Trigger</th><td>Order placement through the DoorDash platform or partner POS systems (Toast POS, Square POS).</td></tr>
+            <tr><th>Trigger</th><td>Order placement through the Alpha Delivery platform or partner POS systems (Toast POS, Square POS).</td></tr>
             <tr><th>Outcome</th><td>Successful delivery of cold chain products to the customer's doorstep within specified timeframes and with minimal damage.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is unique to last-mile delivery operations involving perishable goods. It differs from ride-hail marketplaces in that it requires temperature-controlled transportation and handling procedures.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Deliveroo platform (Deliveroo (DoorDash, acquired Oct 2))</span> <span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span> <span class="sys-tag sys-other">Olo (Olo Inc.)</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span> <span class="sys-tag sys-other">DoorDash Dot (DoorDash Labs (in-house))</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery Europe (Alpha Delivery, acquired Oct 2))</span> <span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span> <span class="sys-tag sys-other">Olo (Olo Inc.)</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span> <span class="sys-tag sys-other">Alpha Delivery Dot (Alpha Delivery Labs (in-house))</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,8 +828,8 @@
           <td class="step-num">1.1</td>
           <td>Order Placement</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">Deliveroo platform (Deliveroo (DoorDash, acquired Oct 2))</span></td>
-          <td>Customer order from DoorDash platform</td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery Europe (Alpha Delivery, acquired Oct 2))</span></td>
+          <td>Customer order from Alpha Delivery platform</td>
           <td>Order details to the dispatch system</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
           <td>Handling rush orders without compromising cold chain integrity.</td>
@@ -841,7 +841,7 @@
           <td>Menu Sync and Validation</td>
           <td>Merchant Operations Manager</td>
           <td><span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span></td>
-          <td>Order details from DoorDash platform</td>
+          <td>Order details from Alpha Delivery platform</td>
           <td>Validated order with correct item specifications</td>
           <td>Merchant menu sync freshness (minutes)</td>
           <td>Ensuring all items are available and up-to-date in the POS system.</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Order Assignment to Courier</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Validated order details</td>
           <td>Assigned courier or delivery method</td>
           <td>Courier acceptance rate (%)</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Autonomous Delivery Dispatch</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Dot (DoorDash Labs (in-house))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Dot (Alpha Delivery Labs (in-house))</span></td>
           <td>Packaged order details</td>
           <td>Dispatched autonomous delivery robot</td>
           <td>Autonomous delivery share (%)</td>
@@ -887,8 +887,8 @@
         <tr>
           <td class="step-num">3.2</td>
           <td>Courier Pickup</td>
-          <td>Dasher Support Specialist</td>
-          <td><span class="sys-tag sys-other">Deliveroo platform (Deliveroo (DoorDash, acquired Oct 2))</span></td>
+          <td>Courier Support Specialist</td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery Europe (Alpha Delivery, acquired Oct 2))</span></td>
           <td>Order details and packaging</td>
           <td>Courier en route with order</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Drone Delivery Assignment</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Air (DoorDash)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Air (Alpha Delivery)</span></td>
           <td>Order details and packaging</td>
           <td>Assigned drone for delivery</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Final Delivery Confirmation</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">Deliveroo platform (Deliveroo (DoorDash, acquired Oct 2))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery Europe (Alpha Delivery, acquired Oct 2))</span></td>
           <td>Delivery confirmation from customer</td>
           <td>Order delivery completed</td>
           <td>On-time delivery rate (%)</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Post-Delivery Review</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">Deliveroo platform (Deliveroo (DoorDash, acquired Oct 2))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery Europe (Alpha Delivery, acquired Oct 2))</span></td>
           <td>Delivery feedback and data</td>
           <td>Performance metrics and improvement suggestions</td>
           <td>Order accuracy / missing item rate (%)</td>
@@ -945,12 +945,12 @@
           <div class="kpi-list mb-8"><span class="kpi-pill">Delivery time (order to doorstep) (minutes)</span> <span class="kpi-pill">Courier acceptance rate (%)</span> <span class="kpi-pill">Order accuracy / missing item rate (%)</span> <span class="kpi-pill">Merchant menu sync freshness (minutes)</span> <span class="kpi-pill">Autonomous delivery share (%)</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory compliance issues with autonomous and drone deliveries.</span> <span class="risk-pill">Safety concerns during the handling of perishable goods.</span> <span class="risk-pill">Operational challenges in maintaining consistent cold chain integrity.</span> <span class="risk-pill">Commercial risks associated with high-order volumes and potential damage to products.</span></div>
-          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Courier Dispatch Analyst &middot; 1.2, 2.1, 3.1, 4.1, 5.1</span> <span class="lane-pill">Merchant Operations Manager &middot; 1.1</span> <span class="lane-pill">Dark Store Manager &middot; 2.2</span> <span class="lane-pill">Dasher Support Specialist &middot; 3.2</span></div>
+          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Courier Dispatch Analyst &middot; 1.2, 2.1, 3.1, 4.1, 5.1</span> <span class="lane-pill">Merchant Operations Manager &middot; 1.1</span> <span class="lane-pill">Dark Store Manager &middot; 2.2</span> <span class="lane-pill">Courier Support Specialist &middot; 3.2</span></div>
         </div>
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-14
            &bull; template v1.0.0</p>
       </footer>

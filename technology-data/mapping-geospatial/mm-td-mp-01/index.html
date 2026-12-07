@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>Base Map Ingestion, Conflation and Quality Control</td></tr>
             <tr><th>Trigger</th><td>Scheduled daily ingestion from OpenStreetMap (OSM) and other authoritative sources, triggered by a cron job.</td></tr>
             <tr><th>Outcome</th><td>A high-fidelity, up-to-date base map that supports real-time routing, demand aggregation, and supply optimization across all mobility services.</td></tr>
-            <tr><th>Archetype Variation</th><td>The process is consistent across all archetypes but may involve different levels of integration with proprietary systems. For example, Bolt integrates its own vehicle design data with the base map for enhanced accuracy.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">OpenStreetMap (OSM Foundation)</span> <span class="sys-tag sys-other">Google Maps Platform (Google)</span> <span class="sys-tag sys-platform">Uber H3 (Uber (open source))</span> <span class="sys-tag sys-other">Snowflake (Snowflake)</span> <span class="sys-tag sys-other">Databricks (Databricks)</span> <span class="sys-tag sys-platform">Kubernetes (CNCF)</span></td></tr>
+            <tr><th>Archetype Variation</th><td>The process is consistent across all archetypes but may involve different levels of integration with proprietary systems. For example, Alpha Mobility integrates its own vehicle design data with the base map for enhanced accuracy.</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">OpenStreetMap (OSM Foundation)</span> <span class="sys-tag sys-other">Google Maps Platform (Google)</span> <span class="sys-tag sys-platform">Alpha Ride H3 (Alpha Ride (open source))</span> <span class="sys-tag sys-other">Snowflake (Snowflake)</span> <span class="sys-tag sys-other">Databricks (Databricks)</span> <span class="sys-tag sys-platform">Kubernetes (CNCF)</span></td></tr>
           </table>
         </div>
       </div>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Data Conflation and Cleaning</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber H3 (Uber (open source))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3 (Alpha Ride (open source))</span></td>
           <td>Raw map data from OSM and Google Maps Platform</td>
           <td>Conflated and cleaned map data in H3 format</td>
           <td>Map freshness / change detection latency (hours) &lt; 24 hours</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Quality Control and Validation</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Conflated map data</td>
           <td>Validated map data with error flags</td>
           <td>Map freshness / change detection latency (hours) &lt; 24 hours</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Map Data Integration with Routing Engine</td>
           <td>Telematics Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span></td>
           <td>Distributed map data</td>
           <td>Integrated map data for routing calculations</td>
           <td>p99 request latency (ms) &lt; 100 ms</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-16
            &bull; template v1.0.0</p>
       </footer>

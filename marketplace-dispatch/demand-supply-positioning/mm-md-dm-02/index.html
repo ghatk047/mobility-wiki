@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Hourly demand forecasts generated from historical data, real-time traffic updates, and user activity patterns.</td></tr>
             <tr><th>Outcome</th><td>Published driver heat maps and supply positioning guidance that help dispatchers allocate resources efficiently, reducing wait times for users and improving overall operational efficiency.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers based on location and availability; micromobility rebalances vehicles to ensure even distribution across the network; delivery assigns couriers based on proximity and order volume; autonomous ride-hail relies on remote assistance for fleet management.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-platform">Uber H3</span> <span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Stripe Connect</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-platform">Alpha Ride H3</span> <span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Stripe Connect</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Demand Forecasting Initialization</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Historical trip data, real-time traffic feeds from Google Maps Platform</td>
           <td>Hourly demand forecast</td>
           <td>Match time under 15 seconds</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Supply Positioning Analysis</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Hourly demand forecast, current supply distribution</td>
           <td>Supply positioning guidance</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Heat Map Generation</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Supply positioning guidance</td>
           <td>Driver heat map</td>
           <td>Unfulfilled request rate below 5 percent</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Courier Assignment for Delivery</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Delivery order details, courier availability</td>
           <td>Courier assignment</td>
           <td>Match time under 10 seconds</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

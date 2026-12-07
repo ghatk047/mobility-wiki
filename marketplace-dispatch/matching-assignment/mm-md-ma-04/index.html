@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>A new order is placed by a merchant through their digital ordering platform (e.g., Olo, Toast POS, Square POS).</td></tr>
             <tr><th>Outcome</th><td>The most suitable courier or vehicle is assigned to the order, and the pickup details are communicated to the merchant and the delivery system.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail may involve remote assistance for driverless operations.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-other">Braintree</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-other">Braintree</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Order Validation and Enrichment</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Order notification from the matching engine</td>
           <td>Validated order details with enriched data (e.g., pickup location, delivery window)</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Supply Availability Check</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber H3, Joyride Fleet Management Dashboard</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3, Joyride Fleet Management Dashboard</span></td>
           <td>Validated order details</td>
           <td>Availability report of couriers or vehicles in the pickup area</td>
           <td>Unfulfilled request rate / cancellation rate below 5 percent</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Routing and ETA Calculation</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA, Google Maps Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA, Google Maps Platform</span></td>
           <td>Availability report</td>
           <td>Optimized route and estimated pickup time (ETA)</td>
           <td>ETA accuracy / absolute ETA error within 1 minute</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Courier Assignment</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Optimized route and ETA</td>
           <td>Assigned courier or vehicle details</td>
           <td>Pickup ETA vs actual within 5 minutes</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Pickup Confirmation</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Courier pickup confirmation</td>
           <td>Updated order status with pickup time</td>
           <td>Match time under 15 seconds</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Order Handoff to Delivery System</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform, Serve Robotics</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform, Serve Robotics</span></td>
           <td>Updated order status with pickup time</td>
           <td>Handoff of the order to the delivery system for further processing</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Post-Pickup Monitoring</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, Joyride Fleet Management Dashboard</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Joyride Fleet Management Dashboard</span></td>
           <td>Handoff of the order to the delivery system</td>
           <td>Monitoring of pickup and early delivery status</td>
           <td>Unfulfilled request rate / cancellation rate below 5 percent</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Feedback Loop and Optimization</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Monitoring data and feedback from couriers and merchants</td>
           <td>Optimized matching algorithms and supply positioning strategies</td>
           <td>ETA accuracy / absolute ETA error within 1 minute</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

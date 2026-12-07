@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>Online Prediction Serving and Latency Budget Management</td></tr>
             <tr><th>Trigger</th><td>Continuous stream of location data from IoT devices and user interactions.</td></tr>
             <tr><th>Outcome</th><td>Successful completion ensures accurate, timely predictions with minimal latency, supporting efficient operation of the micromobility fleet.</td></tr>
-            <tr><th>Archetype Variation</th><td>This process is archetype-neutral but may require specific configurations for regulatory compliance and fleet management in different archetypes (e.g., permit constraints in Bird vs. vertical integration in Bolt).</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span> <span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-city">Ride Report</span> <span class="sys-tag sys-city">Lacuna</span></td></tr>
+            <tr><th>Archetype Variation</th><td>This process is archetype-neutral but may require specific configurations for regulatory compliance and fleet management in different archetypes (e.g., permit constraints in Alpha Scooter vs. vertical integration in Alpha Mobility).</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span> <span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-city">Ride Report</span> <span class="sys-tag sys-city">Lacuna</span></td></tr>
           </table>
         </div>
       </div>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Model Preprocessing</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>H3 cell membership and driver-state data</td>
           <td>Preprocessed features for model inference</td>
           <td>Model training to production cycle time under 7 days</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Online Prediction Serving</td>
           <td>Site Reliability Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Preprocessed features</td>
           <td>Real-time predictions for ETA, matching, etc.</td>
           <td>p99 request latency below 20 ms</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Latency Budget Management</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Real-time predictions and latency metrics</td>
           <td>Optimized model serving configuration</td>
           <td>Service availability above 99.5%</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Feedback Loop for Model Retraining</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Prediction results and ground truth data</td>
           <td>Retraining pipeline with updated model parameters</td>
           <td>Models in production count above 5,000</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

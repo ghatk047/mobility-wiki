@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">AV</span>
           MM-AV-PM-04 &mdash; Closed-Course and Supervised Public Road Validation
         </h1>
-        <p>This process documents the closed-course and supervised public road validation for autonomous ride-hail operations, specifically focusing on Waymo's AV permitting and market launch activities.</p>
+        <p>This process documents the closed-course and supervised public road validation for autonomous ride-hail operations, specifically focusing on Alpha AV's AV permitting and market launch activities.</p>
         <p class="badge-row"><span class="conf-badge conf-sparse" title="Public sourcing for this area is genuinely thin. Detail is deliberately limited rather than invented.">Sparse sourcing</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -804,9 +804,9 @@
             <tr><th>L2 Process Group</th><td>AV Permitting &amp; Market Launch</td></tr>
             <tr><th>L3 Name</th><td>Closed-Course and Supervised Public Road Validation</td></tr>
             <tr><th>Trigger</th><td>Initiation of a new metropolitan area expansion or significant software update requiring revalidation.</td></tr>
-            <tr><th>Outcome</th><td>Successful completion ensures that Waymo's autonomous vehicles are validated to operate safely in the specified environment, leading to public deployment with appropriate permits.</td></tr>
+            <tr><th>Outcome</th><td>Successful completion ensures that Alpha AV's autonomous vehicles are validated to operate safely in the specified environment, leading to public deployment with appropriate permits.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is unique to autonomous ride-hail operations, as it involves both closed-course testing and supervised public road validation, which differ from other mobility archetypes like micromobility fleets or eVTOL air mobility.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Castle (Waymo (internal))</span> <span class="sys-tag sys-other">Carcraft (Waymo (internal))</span> <span class="sys-tag sys-other">Simulation City (Waymo (internal))</span> <span class="sys-tag sys-other">Zeekr platform (Geely / Zeekr)</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report (California DMV)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Castle (Alpha AV (internal))</span> <span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span> <span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span> <span class="sys-tag sys-other">Zeekr platform (Geely / Zeekr)</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report (California DMV)</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,10 +828,10 @@
           <td class="step-num">1.1</td>
           <td>Define Validation Scope</td>
           <td>AV Deployment Manager</td>
-          <td><span class="sys-tag sys-other">Castle (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Castle (Alpha AV (internal))</span></td>
           <td>Geofence map and operational parameters</td>
           <td>Validation plan document</td>
-          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</td>
+          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</td>
           <td>Determining the appropriate scope for validation can be complex due to varying traffic conditions and urban layouts.</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Prepare Test Scenarios</td>
           <td>Autonomous Specialist</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Validation plan document</td>
           <td>Test scenarios for closed-course validation</td>
           <td>Disengagements per mile / per 1,000 miles (rate) [pattern]</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Conduct Closed-Course Testing</td>
           <td>AV Depot Technician</td>
-          <td><span class="sys-tag sys-other">Castle (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Castle (Alpha AV (internal))</span></td>
           <td>Test scenarios for closed-course validation</td>
           <td>Closed-course test results report</td>
           <td>Remote assistance events per 1,000 miles (rate) [pattern]</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Review Closed-Course Results</td>
           <td>Safety Case Engineer</td>
-          <td><span class="sys-tag sys-other">Simulation City (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span></td>
           <td>Closed-course test results report</td>
           <td>Validation findings document</td>
           <td>Rider-only mile share (%) [pattern]</td>
@@ -876,10 +876,10 @@
           <td class="step-num">3.1</td>
           <td>Prepare Public Road Test Plan</td>
           <td>AV Deployment Manager</td>
-          <td><span class="sys-tag sys-other">Simulation City (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span></td>
           <td>Validation findings document</td>
           <td>Public road test plan document</td>
-          <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Waymo rider-only 68% fewer than human drivers in the same cities and years</td>
+          <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Alpha AV rider-only 68% fewer than human drivers in the same cities and years</td>
           <td>Balancing safety with operational efficiency during public road testing is a critical challenge.</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Review Public Road Test Results</td>
           <td>Safety Case Engineer</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Supervised public road test results report</td>
           <td>Public road validation findings document</td>
           <td>Remote assistance events per 1,000 miles (rate) [pattern]</td>
@@ -939,7 +939,7 @@
           <td><span class="sys-tag sys-other">Zeekr platform (Geely / Zeekr)</span></td>
           <td>Permit approval letter</td>
           <td>Deployment plan document</td>
-          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</td>
+          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</td>
           <td>Ensuring smooth deployment without disrupting existing operations is a critical challenge.</td>
           <td><span class="decision-y">Y</span></td>
           <td><span class="exception-y">Y</span></td>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Waymo rider-only 68% fewer than human drivers in the same cities and years</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Alpha AV rider-only 68% fewer than human drivers in the same cities and years</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory delays impacting deployment timelines.</span> <span class="risk-pill">Safety incidents during testing or public operation leading to recalls or suspensions.</span> <span class="risk-pill">Technical failures in the AV software stack causing unexpected disengagements.</span> <span class="risk-pill">Operational challenges in managing fleet expansion and ensuring consistent performance across different metropolitan areas.</span> <span class="risk-pill">Commercial risks associated with meeting market demand while maintaining safety standards.</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">AV Deployment Manager &middot; 1.1, 3.1, 5.2</span> <span class="lane-pill">Autonomous Specialist &middot; 1.2, 4.1</span> <span class="lane-pill">AV Depot Technician &middot; 2.1</span> <span class="lane-pill">Safety Case Engineer &middot; 2.2, 4.2</span> <span class="lane-pill">Fleet Response Specialist &middot; 3.2</span> <span class="lane-pill">Regulatory Affairs Manager - AV &middot; 4.2, 5.1</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

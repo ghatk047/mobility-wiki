@@ -64,8 +64,8 @@ TEMPLATE_VERSION = "1.0.0"
 
 DISCLAIMER = (
     "Independently compiled from public sources. Not affiliated with, sponsored by, "
-    "or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, "
-    "Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility "
+    "or endorsed by Alpha Ride, Alpha Ride Partner, Alpha AV, Alpha Delivery, Alpha Scooter, Alpha Micro, Alpha Mobility, Alpha eVTOL, "
+    "Alpha Air Taxi, Alpha Autonomous Air, Alpha Drone, Alpha Drone Delivery, or Amazon &mdash; illustrative of mobility "
     "and micromobility industry archetypes."
 )
 
@@ -122,7 +122,7 @@ EA_DIAGRAMS = [
      "Demand signal through supply positioning, assignment, routing and ETA prediction "
      "across ride-hail, delivery and micromobility"),
     ("ea-03", "Autonomous Ride-Hail Operations Architecture",
-     "Waymo-archetype driverless operations — depot, dispatch, remote assistance and the "
+     "Alpha AV-archetype driverless operations — depot, dispatch, remote assistance and the "
      "regulatory reporting boundary. Production AV stack is trade secret and renders sparse"),
     ("ea-04", "Micromobility Fleet and IoT Architecture",
      "Vehicle telemetry, charging and rebalancing through to MDS and GBFS feeds consumed "
@@ -561,12 +561,12 @@ SYSTEM_PROMPT_JSON = """You are a senior operations and enterprise architecture 
 specialising in mobility platforms. Your expertise spans six distinct operating models that \
 share a marketplace and dispatch core:
 
-- Ride-hail marketplaces (Uber, Lyft) — two-sided matching, surge pricing, 1099 supply
-- Autonomous ride-hail (Waymo) — driverless fleet operations, remote assistance, AV permitting
-- Last-mile delivery marketplaces (DoorDash) — merchant integration, courier dispatch, handoff
-- Micromobility fleets (Bird, Lime, Bolt) — charging, rebalancing, IoT telemetry, permit compliance
-- eVTOL air mobility (Joby, Archer, Wisk) — type certification, Part 135, vertiport operations
-- Drone delivery (Zipline, Wing, Amazon Prime Air) — BVLOS authorisation, nest ops, deconfliction
+- Ride-hail marketplaces (Alpha Ride, Alpha Ride Partner) — two-sided matching, surge pricing, 1099 supply
+- Autonomous ride-hail (Alpha AV) — driverless fleet operations, remote assistance, AV permitting
+- Last-mile delivery marketplaces (Alpha Delivery) — merchant integration, courier dispatch, handoff
+- Micromobility fleets (Alpha Scooter, Alpha Micro, Alpha Mobility) — charging, rebalancing, IoT telemetry, permit compliance
+- eVTOL air mobility (Alpha eVTOL, Alpha Air Taxi, Alpha Autonomous Air) — type certification, Part 135, vertiport operations
+- Drone delivery (Alpha Drone, Alpha Drone Delivery, Alpha Drone Partner) — BVLOS authorisation, nest ops, deconfliction
 
 These are genuinely different businesses. Do not describe a scooter operation as if it were a \
 ride-hail marketplace, or an eVTOL programme as if it were already carrying paying passengers.
@@ -720,7 +720,7 @@ RIGHT — the same region done properly:
   ING[Ingest supply and demand events\\nGBFS feed and trip event stream] --> QUAL{Feed completeness\\nabove 95 percent?}
   QUAL -- No --> BACKFILL[Backfill from last known state\\nand flag degraded confidence]
   BACKFILL --> ING
-  QUAL -- Yes --> FCST[Generate short-horizon forecast\\nMichelangelo online prediction]
+  QUAL -- Yes --> FCST[Generate short-horizon forecast\\nAlpha ML Platform online prediction]
   FCST --> ACC{Forecast error inside\\ntolerance band?}
   ACC -- No --> RETRAIN[Trigger retraining and\\nfall back to baseline model]
   RETRAIN --> FCST
@@ -1411,7 +1411,7 @@ def sys_tag_class(name):
     n = str(name or "").lower()
     if any(k in n for k in ("faa", "cpuc", "dmv", "mds", "gbfs", "astm", "part ")):
         return "sys-reg"
-    if any(k in n for k in ("michelangelo", "deepeta", "h3", "ray", "kafka", "kubernetes")):
+    if any(k in n for k in ("alpha-ml-platform", "alphaeta", "h3", "ray", "kafka", "kubernetes")):
         return "sys-platform"
     if any(k in n for k in ("populus", "lacuna", "ride report", "joyride", "blue systems")):
         return "sys-city"
@@ -1732,7 +1732,7 @@ def build_home(tr):
       </div>
       <div class="card"><div class="card-body">
         <p><strong>On sourcing.</strong> Every process is grounded against a registry of
-        researched, verified facts. Where public sourcing is genuinely thin &mdash; Waymo's
+        researched, verified facts. Where public sourcing is genuinely thin &mdash; Alpha AV's
         production autonomy stack, eVTOL operational procedure, drone operators' internal
         orchestration &mdash; pages are marked
         {confidence_badge('sparse')} and detail is deliberately limited rather than invented.</p>

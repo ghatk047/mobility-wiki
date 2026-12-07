@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Triggered by a positive result from the background check API (Checkr) indicating an adverse action.</td></tr>
             <tr><th>Outcome</th><td>Successful completion results in the user being notified of the adverse action, their account being suspended or restricted, and any necessary legal documentation being generated.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail requires additional remote assistance coordination.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Checkr (Checkr, Inc.)</span> <span class="sys-tag sys-other">Twilio (Twilio Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span> <span class="sys-tag sys-other">Bolt in-house e-bike platform (Bolt Technology OÜ)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Checkr (Checkr, Inc.)</span> <span class="sys-tag sys-other">Twilio (Twilio Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span> <span class="sys-tag sys-other">Alpha Mobility in-house e-bike platform (Alpha Mobility Technology OÜ)</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Review Adverse Action</td>
           <td>Trust and Safety Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Adverse action notification</td>
           <td>Review report with justification for adverse action</td>
           <td>Fraudulent account detection precision/recall (%)</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Generate Legal Documentation</td>
           <td>Insurance Claims Handler</td>
-          <td><span class="sys-tag sys-other">Bolt in-house e-bike platform (Bolt Technology OÜ)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Mobility in-house e-bike platform (Alpha Mobility Technology OÜ)</span></td>
           <td>Account suspension or restriction command</td>
           <td>Legal documentation for adverse action</td>
           <td>Insurance loss ratio (%)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Review Legal Documentation</td>
           <td>Special Investigations Unit Lead</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Legal documentation</td>
           <td>Review report with recommendations</td>
           <td>Match time under 15 seconds</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

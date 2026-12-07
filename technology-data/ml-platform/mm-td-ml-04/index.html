@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Scheduled model performance checks or real-time anomaly detection</td></tr>
             <tr><th>Outcome</th><td>Continuous improvement of ML models through automated retraining and deployment, ensuring high service quality and compliance.</td></tr>
             <tr><th>Archetype Variation</th><td>The process is similar across different micromobility archetypes but may vary in the specific tools and regulatory requirements due to differences in fleet size, technology stack, and local regulations.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">Databricks</span> <span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span> <span class="sys-tag sys-other">OpenStreetMap</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Databricks</span> <span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span> <span class="sys-tag sys-other">OpenStreetMap</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Model Performance Monitoring</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Processed telemetry data</td>
           <td>Performance metrics and drift detection reports</td>
           <td>p99 request latency below 50ms</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Drift Detection Analysis</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Performance metrics and drift detection reports</td>
           <td>Drift analysis report with actionable insights</td>
           <td>Model training to production cycle time below 3 days</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Trigger Retraining Workflow</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Drift analysis report with actionable insights</td>
           <td>Retraining job initiated in the ML platform</td>
           <td>Models in production count above 5,000</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Model Validation</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Trained model artifacts</td>
           <td>Validation report with performance metrics</td>
           <td>Map freshness / change detection latency below 1 hour</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Model Deployment</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Validation report with performance metrics</td>
           <td>Deployed model in production environment</td>
           <td>p99 request latency below 50ms</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Post-Deployment Monitoring</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Deployed model in production environment</td>
           <td>Continuous performance monitoring and logging</td>
           <td>Service availability above 99.5%</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Feedback Loop Integration</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Compliance report with regulatory requirements</td>
           <td>Updated model training pipeline with feedback</td>
           <td>Model training to production cycle time below 3 days</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

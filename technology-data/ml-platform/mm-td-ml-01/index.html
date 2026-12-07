@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>Feature Store Design and Feature Freshness Management</td></tr>
             <tr><th>Trigger</th><td>Scheduled daily at midnight or triggered by significant map changes detected by Hot-index updater.</td></tr>
             <tr><th>Outcome</th><td>A fresh set of features is available in the Feature Store, ready for ML models to consume, with updated geospatial indices reflecting current road conditions and vehicle locations.</td></tr>
-            <tr><th>Archetype Variation</th><td>The process differs across archetypes primarily in the scale of fleet management and regulatory compliance requirements. For instance, Bolt, being vertically integrated, may have more control over hardware updates compared to Bird, which is constrained by permit regulations.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-platform">Uber H3</span> <span class="sys-tag sys-other">Databricks</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td></tr>
+            <tr><th>Archetype Variation</th><td>The process differs across archetypes primarily in the scale of fleet management and regulatory compliance requirements. For instance, Alpha Mobility, being vertically integrated, may have more control over hardware updates compared to Alpha Scooter, which is constrained by permit regulations.</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-platform">Alpha Ride H3</span> <span class="sys-tag sys-other">Databricks</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Update Geospatial Indices</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Map change detection report</td>
           <td>Updated geospatial indices</td>
           <td>Service availability (%) &gt; 99.5%</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Feature Store Update</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Validation report</td>
           <td>Updated Feature Store</td>
           <td>Models in production (count) &gt; 5,000</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Deploy ML Models</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Updated Feature Store</td>
           <td>Deployed ML models</td>
           <td>Service availability (%) &gt; 99%</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Monitor Feature Freshness</td>
           <td>Site Reliability Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Deployed ML models</td>
           <td>Feature freshness report</td>
           <td>IoT device connectivity rate (%) &gt; 98%</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

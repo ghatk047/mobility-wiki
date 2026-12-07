@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">LM</span>
           MM-LM-OF-05 &mdash; Undeliverable Order Handling and Disposition
         </h1>
-        <p>This process outlines the handling and disposition of undeliverable orders in the last-mile delivery operations of DoorDash, focusing on autonomous robots, drones, and traditional couriers.</p>
+        <p>This process outlines the handling and disposition of undeliverable orders in the last-mile delivery operations of Alpha Delivery, focusing on autonomous robots, drones, and traditional couriers.</p>
         <p class="badge-row"><span class="conf-badge conf-solid">Well sourced</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of an undeliverable order by any delivery method (robot, drone, or courier).</td></tr>
             <tr><th>Outcome</th><td>Resolution of the undeliverable order through rerouting, rescheduling, customer notification, or return to merchant.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to last-mile delivery operations and differs from ride-hail marketplaces in that it involves multiple modes of delivery including autonomous robots and drones.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">DoorDash Air</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Alpha Delivery Air</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Detect Undeliverable Order</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Delivery status update from robot, drone, or courier</td>
           <td>Undeliverable order flagged in system</td>
           <td>Order accuracy / missing item rate (%) [pattern]</td>
@@ -839,8 +839,8 @@
         <tr>
           <td class="step-num">1.2</td>
           <td>Assess Undeliverable Reason</td>
-          <td>Dasher Support Specialist</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td>Courier Support Specialist</td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Undeliverable order flagged in system</td>
           <td>Reason for undelivery identified (e.g., address issue, customer not home)</td>
           <td>Courier acceptance rate (%) [pattern]</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Notify Customer</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Reason for undelivery identified</td>
           <td>Customer notification sent via app or SMS</td>
           <td>Delivery time (order to doorstep) (minutes) [pattern]</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Attempt Rerouting</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Customer notification sent</td>
           <td>Order rerouted to a new delivery method or time slot</td>
           <td>On-time delivery rate (%) [pattern]</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Reschedule Delivery</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Order rerouted to a new delivery method or time slot</td>
           <td>New delivery schedule confirmed with customer</td>
           <td>Batching rate (multi-order deliveries) (%) [pattern]</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Return to Merchant</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Order cannot be rerouted or rescheduled</td>
           <td>Order returned to merchant for pickup</td>
           <td>Autonomous delivery share (%) [pattern]</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Close Order in System</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Inventory updated in merchant system</td>
           <td>Order marked as closed and resolved</td>
           <td>Delivery time (order to doorstep) (minutes) [pattern]</td>
@@ -933,12 +933,12 @@
           <div class="kpi-list mb-8"><span class="kpi-pill">Order accuracy / missing item rate (%) [pattern]</span> <span class="kpi-pill">Courier acceptance rate (%) [pattern]</span> <span class="kpi-pill">Delivery time (order to doorstep) (minutes) [pattern]</span> <span class="kpi-pill">On-time delivery rate (%) [pattern]</span> <span class="kpi-pill">Merchant menu sync freshness (minutes) [pattern]</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory compliance issues with autonomous robots and drones.</span> <span class="risk-pill">Operational delays in rerouting undeliverable orders.</span> <span class="risk-pill">Safety concerns during return to merchant procedures.</span> <span class="risk-pill">Customer dissatisfaction due to delivery delays or failures.</span></div>
-          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Courier Dispatch Analyst &middot; 1.1, 1.2, 2.1, 2.2</span> <span class="lane-pill">Dasher Support Specialist &middot; 1.2</span> <span class="lane-pill">Merchant Operations Manager &middot; 4.1</span></div>
+          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Courier Dispatch Analyst &middot; 1.1, 1.2, 2.1, 2.2</span> <span class="lane-pill">Courier Support Specialist &middot; 1.2</span> <span class="lane-pill">Merchant Operations Manager &middot; 4.1</span></div>
         </div>
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-14
            &bull; template v1.0.0</p>
       </footer>

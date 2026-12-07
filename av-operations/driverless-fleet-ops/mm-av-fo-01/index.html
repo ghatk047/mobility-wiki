@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">AV</span>
           MM-AV-FO-01 &mdash; Daily Fleet Readiness Check and Release to Service
         </h1>
-        <p>This process ensures daily readiness and safe deployment of Waymo's autonomous vehicles in driverless fleet operations.</p>
+        <p>This process ensures daily readiness and safe deployment of Alpha AV's autonomous vehicles in driverless fleet operations.</p>
         <p class="badge-row"><span class="conf-badge conf-sparse" title="Public sourcing for this area is genuinely thin. Detail is deliberately limited rather than invented.">Sparse sourcing</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Daily start-up routine or after maintenance activities.</td></tr>
             <tr><th>Outcome</th><td>All AVs are confirmed operational and ready for service, with any issues addressed before release to the public.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to autonomous ride-hail operations, involving rigorous checks to ensure safety and reliability. It differs from other mobility archetypes by focusing on driverless fleet management rather than two-sided matching or micromobility fleets.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span> <span class="sys-tag sys-other">Simulation City (Waymo (internal))</span> <span class="sys-tag sys-other">Castle (Waymo (internal))</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report (California DMV)</span> <span class="sys-tag sys-other">Production AV software stack (perception, prediction, planning, control)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span> <span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span> <span class="sys-tag sys-other">Castle (Alpha AV (internal))</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report (California DMV)</span> <span class="sys-tag sys-other">Production AV software stack (perception, prediction, planning, control)</span></td></tr>
           </table>
         </div>
       </div>
@@ -831,7 +831,7 @@
           <td><span class="sys-tag sys-other">None</span></td>
           <td>Fleet inventory list, maintenance logs</td>
           <td>Updated fleet status report</td>
-          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</td>
+          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</td>
           <td>Identifying unreported maintenance issues.</td>
           <td>N</td>
           <td><span class="exception-y">Y</span></td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Simulation Run for Scenario Testing</td>
           <td>Autonomous Specialist</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Test scenarios, vehicle data</td>
           <td>Scenario test results</td>
           <td>None</td>
@@ -891,7 +891,7 @@
           <td><span class="sys-tag sys-other">None</span></td>
           <td>Fleet status report, safety case documentation</td>
           <td>Approval document</td>
-          <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Waymo rider-only 68% fewer than human drivers in the same cities and years</td>
+          <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Alpha AV rider-only 68% fewer than human drivers in the same cities and years</td>
           <td>Navigating regulatory compliance requirements.</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -915,7 +915,7 @@
           <td><span class="sys-tag sys-other">None</span></td>
           <td>Daily readiness certificate, deployment schedule</td>
           <td>Deployment log</td>
-          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</td>
+          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</td>
           <td>Coordinating with dispatch and operations teams.</td>
           <td>N</td>
           <td><span class="exception-y">Y</span></td>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Waymo rider-only 68% fewer than human drivers in the same cities and years</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Alpha AV rider-only 68% fewer than human drivers in the same cities and years</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory non-compliance with CA DMV reporting requirements.</span> <span class="risk-pill">Safety incidents leading to disengagements or crashes.</span> <span class="risk-pill">Technical failures in the production AV software stack affecting fleet readiness.</span> <span class="risk-pill">Operational disruptions due to unexpected maintenance issues.</span> <span class="risk-pill">Commercial impact from reduced fleet availability.</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">AV Depot Technician &middot; 1.1, 2.1, 4.1</span> <span class="lane-pill">Autonomous Specialist &middot; 1.2, 2.2, 3.1, 5.1</span> <span class="lane-pill">Fleet Response Specialist &middot; 3.2</span> <span class="lane-pill">Safety Case Engineer &middot; 4.2, 5.2</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

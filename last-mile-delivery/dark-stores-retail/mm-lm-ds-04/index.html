@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Catalogue update request from a merchant or automated sync from POS systems</td></tr>
             <tr><th>Outcome</th><td>A synchronized and up-to-date grocery and convenience catalogue across all delivery channels, ensuring accurate order fulfillment and timely deliveries.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to last-mile delivery operations involving dark stores, ghost kitchens, and retail. It differs from ride-hail marketplaces by focusing on product catalogues rather than rider matching.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Square POS</span> <span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Olo</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Serve Robotics</span> <span class="sys-tag sys-other">DoorDash Air</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Square POS</span> <span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Olo</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Serve Robotics</span> <span class="sys-tag sys-other">Alpha Delivery Air</span></td></tr>
           </table>
         </div>
       </div>
@@ -862,11 +862,11 @@
         </tr>
         <tr>
           <td class="step-num">2.2</td>
-          <td>Broadcast Catalogue Changes to DoorDash Platform</td>
+          <td>Broadcast Catalogue Changes to Alpha Delivery Platform</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Synced menu data in Olo</td>
-          <td>Updated catalogue on DoorDash platform</td>
+          <td>Updated catalogue on Alpha Delivery platform</td>
           <td>Autonomous delivery share (%) [target: &gt;20%]</td>
           <td>Inconsistent catalogue updates across platforms</td>
           <td><span class="decision-y">Y</span></td>
@@ -875,8 +875,8 @@
         <tr>
           <td class="step-num">3.1</td>
           <td>Monitor Delivery Performance</td>
-          <td>Dasher Support Specialist</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td>Courier Support Specialist</td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Delivery data from various channels</td>
           <td>Performance metrics report</td>
           <td>Delivery time (order to doorstep) (minutes) [target: &lt;30 minutes]</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Adjust Routing and Scheduling</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Performance metrics report</td>
           <td>Adjusted routing and scheduling plan</td>
           <td>On-time delivery rate (%) [target: &gt;90%]</td>
@@ -910,9 +910,9 @@
         </tr>
         <tr>
           <td class="step-num">4.2</td>
-          <td>Coordinate with DoorDash Air for Drone Deliveries</td>
+          <td>Coordinate with Alpha Delivery Air for Drone Deliveries</td>
           <td>Dark Store Manager</td>
-          <td><span class="sys-tag sys-other">DoorDash Air</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Air</span></td>
           <td>Sidewalk delivery instructions</td>
           <td>Drone delivery assignments</td>
           <td>Autonomous delivery share (%) [target: &gt;20%]</td>
@@ -957,12 +957,12 @@
           <div class="kpi-list mb-8"><span class="kpi-pill">Merchant menu sync freshness (minutes) [target: &lt;10 minutes]</span> <span class="kpi-pill">Order accuracy / missing item rate (%) [target: &lt;1%]</span> <span class="kpi-pill">Courier acceptance rate (%) [target: &gt;85%]</span> <span class="kpi-pill">Delivery time (order to doorstep) (minutes) [target: &lt;30 minutes]</span> <span class="kpi-pill">On-time delivery rate (%) [target: &gt;90%]</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory compliance issues with autonomous and drone deliveries</span> <span class="risk-pill">Safety risks associated with robotic and aerial delivery operations</span> <span class="risk-pill">Operational disruptions due to failed catalogue updates or syncs</span> <span class="risk-pill">Technical failures in autonomous robots or drones affecting delivery times</span> <span class="risk-pill">Commercial risks from inaccurate order fulfillment leading to customer dissatisfaction</span></div>
-          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Merchant Operations Manager &middot; 1.1, 4.1</span> <span class="lane-pill">Menu Operations Specialist &middot; 1.2, 5.2</span> <span class="lane-pill">Courier Dispatch Analyst &middot; 2.2, 3.2</span> <span class="lane-pill">Dasher Support Specialist &middot; 3.1</span> <span class="lane-pill">Dark Store Manager &middot; 4.2</span> <span class="lane-pill">Ghost Kitchen Operations Lead &middot; 5.1</span> <span class="lane-pill">Merchant Integration Engineer &middot; 2.1</span></div>
+          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Merchant Operations Manager &middot; 1.1, 4.1</span> <span class="lane-pill">Menu Operations Specialist &middot; 1.2, 5.2</span> <span class="lane-pill">Courier Dispatch Analyst &middot; 2.2, 3.2</span> <span class="lane-pill">Courier Support Specialist &middot; 3.1</span> <span class="lane-pill">Dark Store Manager &middot; 4.2</span> <span class="lane-pill">Ghost Kitchen Operations Lead &middot; 5.1</span> <span class="lane-pill">Merchant Integration Engineer &middot; 2.1</span></div>
         </div>
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-14
            &bull; template v1.0.0</p>
       </footer>

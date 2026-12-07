@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Completion of a trip or service interaction.</td></tr>
             <tr><th>Outcome</th><td>Updated quality score and tier assignment for the driver, courier, or rider.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Quality metrics differ slightly based on the archetype, with ride-hail focusing more on driver behavior, last-mile delivery on punctuality and customer satisfaction, and micromobility on vehicle condition and compliance.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-platform">Uber H3</span> <span class="sys-tag sys-other">Checkr (Checkr, Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-other">Twilio (Twilio Inc.)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-platform">Alpha Ride H3</span> <span class="sys-tag sys-other">Checkr (Checkr, Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-other">Twilio (Twilio Inc.)</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Trip Completion Notification</td>
           <td>Driver Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Trip completion event from routing engine</td>
           <td>Quality score update request</td>
           <td>Onboarding funnel conversion (%) [target: 85%]</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Data Aggregation</td>
           <td>Courier Community Manager</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Quality score update request</td>
           <td>Aggregated trip data</td>
           <td>Time to activation (days) [target: 7 days]</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Behavioral Analysis</td>
           <td>Onboarding Specialist</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Aggregated trip data</td>
           <td>Behavioral score</td>
           <td>Background check turnaround (hours) [target: 24 hours]</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Quality Score Calculation</td>
           <td>Deactivation Review Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Behavioral score, compliance report</td>
           <td>Quality score</td>
           <td>Driver 90-day retention (%) [target: 80%]</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Feedback Collection</td>
           <td>Driver Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Notification sent to driver or courier</td>
           <td>Feedback form</td>
           <td>Driver acceptance rate above 70 percent [target: 85%]</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Feedback Analysis</td>
           <td>Courier Community Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Feedback form</td>
           <td>Analysis report</td>
           <td>Onboarding funnel conversion (%) [target: 85%]</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Quality Score Adjustment</td>
           <td>Onboarding Specialist</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Analysis report</td>
           <td>Adjusted quality score</td>
           <td>Time to activation (days) [target: 7 days]</td>
@@ -960,7 +960,7 @@
           <td class="step-num">6.2</td>
           <td>Update System Records</td>
           <td>Deactivation Review Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Final tier assignment</td>
           <td>Updated system records</td>
           <td>Deactivation appeal overturn rate (%) [target: 90%]</td>
@@ -986,7 +986,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

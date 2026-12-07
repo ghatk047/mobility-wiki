@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Initiation by the Certification Program Manager upon reaching a significant milestone in the FAA Type Certification Process.</td></tr>
             <tr><th>Outcome</th><td>Successful completion results in updated operations specifications that comply with FAA regulations and are ready for implementation during flight testing or commercial service.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to eVTOL aircraft, involving detailed regulatory compliance and operational planning. It differs from other mobility models by focusing on advanced air safety protocols and integration with UAM infrastructure.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-reg">FAA Type Certification Process (5 stages)</span> <span class="sys-tag sys-other">Flight operations and MRO software</span> <span class="sys-tag sys-other">Vertiport scheduling and turnaround systems</span> <span class="sys-tag sys-other">Wisk autonomous ground supervision</span> <span class="sys-tag sys-reg">FAA UAM ConOps 2.0</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-reg">FAA Type Certification Process (5 stages)</span> <span class="sys-tag sys-other">Flight operations and MRO software</span> <span class="sys-tag sys-other">Vertiport scheduling and turnaround systems</span> <span class="sys-tag sys-other">Alpha Autonomous Air autonomous ground supervision</span> <span class="sys-tag sys-reg">FAA UAM ConOps 2.0</span></td></tr>
           </table>
         </div>
       </div>
@@ -831,7 +831,7 @@
           <td><span class="sys-tag sys-reg">FAA Type Certification Process (5 stages)</span></td>
           <td>Type certification stage progress report</td>
           <td>Updated operations specifications draft</td>
-          <td>Type certification stage progress (stage) [measured] = Joby cleared Stage 4 of 5; Archer completed Phase 3 of 4</td>
+          <td>Type certification stage progress (stage) [measured] = Alpha eVTOL cleared Stage 4 of 5; Alpha Air Taxi completed Phase 3 of 4</td>
           <td>Delays in FAA review processes can impact timeline.</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -898,13 +898,13 @@
         </tr>
         <tr>
           <td class="step-num">4.1</td>
-          <td>Develop Wisk Autonomous Ground Supervision Requirements</td>
+          <td>Develop Alpha Autonomous Air Autonomous Ground Supervision Requirements</td>
           <td>Ground Handling Supervisor</td>
-          <td><span class="sys-tag sys-other">Wisk autonomous ground supervision</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Air autonomous ground supervision</span></td>
           <td>Operations specifications draft</td>
           <td>Supervision requirements document</td>
           <td></td>
-          <td>Lack of public documentation on Wisk's ground supervision model.</td>
+          <td>Lack of public documentation on Alpha Autonomous Air's ground supervision model.</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
         </tr>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Type certification stage progress (stage) [measured] = Joby cleared Stage 4 of 5; Archer completed Phase 3 of 4</span> <span class="kpi-pill">Vertiport turnaround time (minutes) [pattern]</span> <span class="kpi-pill">Conforming aircraft in flight test (count) [measured] = Wisk had two Gen 6 aircraft in simultaneous flight test as of 4 May 2026</span> <span class="kpi-pill">Strategic deconfliction conflict rate (rate) [pattern]</span> <span class="kpi-pill">Passenger seats per aircraft (count) [measured] = Wisk Gen 6 carries up to four passengers</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Type certification stage progress (stage) [measured] = Alpha eVTOL cleared Stage 4 of 5; Alpha Air Taxi completed Phase 3 of 4</span> <span class="kpi-pill">Vertiport turnaround time (minutes) [pattern]</span> <span class="kpi-pill">Conforming aircraft in flight test (count) [measured] = Alpha Autonomous Air had two Gen 6 aircraft in simultaneous flight test as of 4 May 2026</span> <span class="kpi-pill">Strategic deconfliction conflict rate (rate) [pattern]</span> <span class="kpi-pill">Passenger seats per aircraft (count) [measured] = Alpha Autonomous Air Gen 6 carries up to four passengers</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory delays in FAA certification processes</span> <span class="risk-pill">Safety risks associated with advanced air operations</span> <span class="risk-pill">Commercial viability concerns due to high operational costs</span> <span class="risk-pill">Operational challenges in integrating with existing airspace infrastructure</span> <span class="risk-pill">Technological risks related to autonomous systems and software reliability</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Certification Program Manager &middot; 1.1, 2.1, 5.1, 5.2</span> <span class="lane-pill">Director of Operations - Part 135 &middot; 1.2, 2.2</span> <span class="lane-pill">Vertiport Operations Manager &middot; 3.1</span> <span class="lane-pill">Airspace Integration Specialist &middot; 3.2, 4.2</span> <span class="lane-pill">Ground Handling Supervisor &middot; 4.1</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-14
            &bull; template v1.0.0</p>
       </footer>

@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>A customer initiates a request for a wheelchair accessible vehicle through the platform's user interface or contact support.</td></tr>
             <tr><th>Outcome</th><td>The request is successfully processed, and an appropriate wheelchair accessible vehicle is dispatched to the customer's location.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Each archetype has specific mechanisms for dispatching and managing wheelchair accessible vehicles.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Zendesk</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Uber H3</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Google Maps Platform</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Zendesk</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Alpha Ride H3</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Google Maps Platform</span></td></tr>
           </table>
         </div>
       </div>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Availability Check</td>
           <td>Tier 2 Support Specialist</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Classified request type and customer location</td>
           <td>Availability status of wheelchair accessible vehicles</td>
           <td>WAV request fulfilment rate (%) [pattern]</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Driver/Operator Assignment</td>
           <td>Accessibility Program Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Availability status and customer location</td>
           <td>Assigned driver or operator</td>
           <td>Match time under 15 seconds [pattern]</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>ETA Calculation</td>
           <td>Accessibility Program Manager</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Optimized route and vehicle dispatch</td>
           <td>Estimated time of arrival (ETA)</td>
           <td>CSAT (score) [pattern]</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

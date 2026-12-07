@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -803,10 +803,10 @@
             <tr><th>L1 Domain</th><td>🤖 Autonomous Vehicle Operations</td></tr>
             <tr><th>L2 Process Group</th><td>Remote Assistance &amp; Fleet Response</td></tr>
             <tr><th>L3 Name</th><td>Passenger-Initiated Support During a Driverless Ride</td></tr>
-            <tr><th>Trigger</th><td>Passenger initiates a support request through the Waymo app or directly to the fleet response team.</td></tr>
+            <tr><th>Trigger</th><td>Passenger initiates a support request through the Alpha AV app or directly to the fleet response team.</td></tr>
             <tr><th>Outcome</th><td>The issue is resolved, and the passenger's journey continues safely with minimal disruption.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to autonomous ride hail operations, where remote assistance plays a critical role in ensuring rider safety and satisfaction. It differs from other mobility archetypes like micromobility fleets or eVTOL air mobility, which may have different support mechanisms.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Waymo (internal)</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span> <span class="sys-tag sys-other">Carcraft (Waymo (internal))</span> <span class="sys-tag sys-other">Simulation City (Waymo (internal))</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Alpha AV (internal)</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span> <span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span> <span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,9 +828,9 @@
           <td class="step-num">1.1</td>
           <td>Receive Support Request</td>
           <td>Fleet Response Specialist</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Passenger support request through app or direct communication</td>
-          <td>Support ticket logged in Waymo's internal system</td>
+          <td>Support ticket logged in Alpha AV's internal system</td>
           <td>Remote assistance events per 1,000 miles (rate) [pattern]</td>
           <td>Delayed response time affecting passenger satisfaction</td>
           <td>N</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Identify Issue Type</td>
           <td>Remote Assistance Operator</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Support ticket with issue details</td>
           <td>Issue classification and prioritization</td>
           <td>Disengagements per mile / per 1,000 miles (rate) [pattern]</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Assess Vehicle Status</td>
           <td>Autonomous Specialist</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Vehicle status data from the production AV software stack</td>
           <td>Vehicle condition report</td>
           <td>Fleet availability / vehicles in revenue service (count) [measured]</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Initiate Remote Assistance</td>
           <td>Remote Assistance Operator</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Issue classification and vehicle condition report</td>
           <td>Remote assistance protocol initiated</td>
           <td>Rider-only mile share (%) [pattern]</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Monitor Vehicle Performance</td>
           <td>Fleet Response Specialist</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Real-time vehicle telemetry data</td>
           <td>Performance monitoring report</td>
           <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured]</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Evaluate Assistance Effectiveness</td>
           <td>Remote Assistance Operator</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Performance monitoring report and passenger feedback</td>
           <td>Assistance effectiveness evaluation</td>
           <td>Disengagements per mile / per 1,000 miles (rate) [pattern]</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Implement Corrective Actions</td>
           <td>AV Depot Technician</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Assistance effectiveness evaluation and vehicle condition report</td>
           <td>Corrective action plan implemented</td>
           <td>Fleet availability / vehicles in revenue service (count) [measured]</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Update Support Ticket</td>
           <td>Fleet Response Specialist</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Corrective action plan implementation status</td>
           <td>Updated support ticket</td>
           <td>Remote assistance events per 1,000 miles (rate) [pattern]</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Review and Document Incident</td>
           <td>Safety Case Engineer</td>
-          <td><span class="sys-tag sys-other">Waymo (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha AV (internal)</span></td>
           <td>Support ticket, performance monitoring report, and corrective action plan</td>
           <td>Incident review document</td>
           <td>Disengagements per mile / per 1,000 miles (rate) [pattern]</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

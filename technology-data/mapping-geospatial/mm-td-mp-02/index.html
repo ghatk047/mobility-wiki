@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>High-Definition Map Build and Change Detection</td></tr>
             <tr><th>Trigger</th><td>Daily location data updates from IoT devices and real-time traffic feeds.</td></tr>
             <tr><th>Outcome</th><td>A fresh, updated high-definition map that supports optimal vehicle routing and real-time navigation.</td></tr>
-            <tr><th>Archetype Variation</th><td>This process is consistent across all micromobility archetypes but differs in fleet size constraints and regulatory compliance requirements. For example, Bird operates with capped fleets and stricter permit retention compared to Bolt's larger, more integrated operations.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-other">OpenStreetMap (OSM Foundation)</span> <span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span></td></tr>
+            <tr><th>Archetype Variation</th><td>This process is consistent across all micromobility archetypes but differs in fleet size constraints and regulatory compliance requirements. For example, Alpha Scooter operates with capped fleets and stricter permit retention compared to Alpha Mobility's larger, more integrated operations.</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-other">OpenStreetMap (OSM Foundation)</span> <span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span></td></tr>
           </table>
         </div>
       </div>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Validation Queue</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>List of map changes and anomalies</td>
           <td>Queue of changes for manual validation</td>
           <td>Models in production above 4,500</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Manual Validation</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Queue of changes for manual validation</td>
           <td>Validated map changes and annotations</td>
           <td>Service availability above 99.5%</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

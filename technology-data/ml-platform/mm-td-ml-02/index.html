@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-3">TD</span>
           MM-TD-ML-02 &mdash; Model Training Pipeline and Experiment Tracking
         </h1>
-        <p>This process documents the Model Training Pipeline and Experiment Tracking for the micromobility industry, focusing on the Bolt Technology OÜ archetype which vertically integrates vehicle design and operates in multiple European cities.</p>
+        <p>This process documents the Model Training Pipeline and Experiment Tracking for the micromobility industry, focusing on the Alpha Mobility Technology OÜ archetype which vertically integrates vehicle design and operates in multiple European cities.</p>
         <p class="badge-row"><span class="conf-badge conf-solid">Well sourced</span>
            <span class="tier-badge">Cross-Cutting Enterprise</span></p>
       </div>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>Model Training Pipeline and Experiment Tracking</td></tr>
             <tr><th>Trigger</th><td>Initiated by a data scientist identifying a new model or feature to be developed based on business requirements or emerging trends.</td></tr>
             <tr><th>Outcome</th><td>Successful completion produces an optimized machine learning model deployed into production, enhancing rider experience and operational efficiency.</td></tr>
-            <tr><th>Archetype Variation</th><td>The process differs across archetypes primarily in the integration of vehicle design with ML models (Bolt) versus relying on third-party hardware (Bird). Bolt's vertical integration allows for more tailored feature development directly influencing vehicle performance.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Databricks</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Ray</span> <span class="sys-tag sys-platform">Kubernetes</span> <span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td></tr>
+            <tr><th>Archetype Variation</th><td>The process differs across archetypes primarily in the integration of vehicle design with ML models (Alpha Mobility) versus relying on third-party hardware (Alpha Scooter). Alpha Mobility's vertical integration allows for more tailored feature development directly influencing vehicle performance.</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Databricks</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Ray</span> <span class="sys-tag sys-platform">Kubernetes</span> <span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td></tr>
           </table>
         </div>
       </div>
@@ -831,7 +831,7 @@
           <td><span class="sys-tag sys-other">Databricks</span></td>
           <td>Business requirements document</td>
           <td>Model objectives and KPIs</td>
-          <td>Models in production (count) [measured] = Bolt Michelangelo: ~200 active ML projects, 1,500+ models</td>
+          <td>Models in production (count) [measured] = Alpha Mobility Alpha ML Platform: ~200 active ML projects, 1,500+ models</td>
           <td>Aligning business goals with technical feasibility</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -903,7 +903,7 @@
           <td><span class="sys-tag sys-other">Databricks</span></td>
           <td>Evaluation report</td>
           <td>Optimized ML model</td>
-          <td>Models in production (count) [measured] = Bolt Michelangelo: ~200 active ML projects, 1,500+ models</td>
+          <td>Models in production (count) [measured] = Alpha Mobility Alpha ML Platform: ~200 active ML projects, 1,500+ models</td>
           <td>Iterating on hyperparameters and model architecture</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Model Deployment</td>
           <td>Site Reliability Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Deployment plan</td>
           <td>Deployed ML model</td>
           <td>Driver acceptance rate above 70 percent [pattern]</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Post-Deployment Monitoring and Feedback Loop</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Real-time model performance data</td>
           <td>Feedback report</td>
           <td>p99 request latency (ms) [pattern] &lt; 100 ms</td>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Models in production (count) [measured] = Bolt Michelangelo: ~200 active ML projects, 1,500+ models</span> <span class="kpi-pill">Map freshness / change detection latency (hours) [pattern] &lt; 24 hours</span> <span class="kpi-pill">Model training to production cycle time (days) [pattern] &lt; 30 days</span> <span class="kpi-pill">p99 request latency (ms) [pattern] &lt; 100 ms</span> <span class="kpi-pill">Service availability (%) [pattern] &gt; 99.5%</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Models in production (count) [measured] = Alpha Mobility Alpha ML Platform: ~200 active ML projects, 1,500+ models</span> <span class="kpi-pill">Map freshness / change detection latency (hours) [pattern] &lt; 24 hours</span> <span class="kpi-pill">Model training to production cycle time (days) [pattern] &lt; 30 days</span> <span class="kpi-pill">p99 request latency (ms) [pattern] &lt; 100 ms</span> <span class="kpi-pill">Service availability (%) [pattern] &gt; 99.5%</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory compliance risk with GDPR and CCPA / CPRA requirements</span> <span class="risk-pill">Safety risks associated with ML model deployment in real-time systems</span> <span class="risk-pill">Commercial risks from inaccurate models affecting rider satisfaction and retention</span> <span class="risk-pill">Operational risks from data quality issues impacting model performance</span> <span class="risk-pill">Technical risks from system failures during deployment</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">ML Platform Engineer &middot; 1.1, 2.1, 3.1, 4.1, 5.2</span> <span class="lane-pill">Telematics Engineer &middot; 1.2, 2.2, 3.2, 4.2, 5.1</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

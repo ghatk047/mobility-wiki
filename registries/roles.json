@@ -9,7 +9,7 @@
     "CX": ["Support Operations Manager", "Tier 2 Support Specialist", "Escalations Lead", "Accessibility Program Manager", "Voice of Customer Analyst"],
     "AV": ["Fleet Response Specialist", "Remote Assistance Operator", "AV Depot Technician", "Safety Case Engineer", "Autonomous Specialist", "AV Deployment Manager", "Systems Safety Lead", "Regulatory Affairs Manager - AV"],
     "MF": ["Fleet Operations Manager", "Juicer / Fleet Charger", "Rebalancing Driver", "Field Mechanic", "IoT Telemetry Engineer", "City Operations Lead", "Warehouse Supervisor", "Parking Compliance Coordinator"],
-    "LM": ["Merchant Operations Manager", "Menu Operations Specialist", "Courier Dispatch Analyst", "Dasher Support Specialist", "Dark Store Manager", "Ghost Kitchen Operations Lead", "Merchant Integration Engineer"],
+    "LM": ["Merchant Operations Manager", "Menu Operations Specialist", "Courier Dispatch Analyst", "Courier Support Specialist", "Dark Store Manager", "Ghost Kitchen Operations Lead", "Merchant Integration Engineer"],
     "AM": ["Chief Pilot", "Director of Operations - Part 135", "Certification Program Manager", "Designated Engineering Representative", "Vertiport Operations Manager", "Ground Handling Supervisor", "Flight Test Engineer", "Airspace Integration Specialist", "Maintenance Controller"],
     "DD": ["Remote Pilot in Command", "Drone Operations Manager", "BVLOS Compliance Manager", "Nest Operations Technician", "Airspace Coordinator", "Visual Observer", "UAS Maintenance Technician", "Part 135 Operations Specialist"],
     "VA": ["Fleet Asset Manager", "Maintenance Planner", "Procurement Manager - Vehicles", "Asset Accountant", "Warranty Claims Specialist", "Depot Manager"],

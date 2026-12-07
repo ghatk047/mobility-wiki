@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of anomalous location data or suspicious patterns in real-time trip data.</td></tr>
             <tr><th>Outcome</th><td>Identification and mitigation of GPS spoofing and trip manipulation incidents, maintaining trust and safety within the platform.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail relies on remote assistance for disengagements.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Uber (internal))</span> <span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span> <span class="sys-tag sys-other">Checkr (Checkr, Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-city">Populus Mobility Manager (Populus AI)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Alpha Ride (internal))</span> <span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span> <span class="sys-tag sys-other">Checkr (Checkr, Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-city">Populus Mobility Manager (Populus AI)</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Real-time Location Data Ingestion</td>
           <td>Trust and Safety Manager</td>
-          <td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Alpha Ride (internal))</span></td>
           <td>Location events from mobile devices</td>
           <td>H3 cell membership data</td>
           <td>Safety incident rate per 100k trips &lt; 5%</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Anomaly Detection</td>
           <td>Fraud Investigations Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>H3 cell membership data</td>
           <td>Anomaly detection alerts</td>
           <td>Incident response time to first contact &lt; 10 minutes</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Trip Data Correlation</td>
           <td>Safety Incident Responder</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span></td>
           <td>Anomaly detection alerts</td>
           <td>Correlated trip data</td>
           <td>Insurance loss ratio &lt; 10%</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Remote Assistance Request</td>
           <td>Special Investigations Unit Lead</td>
-          <td><span class="sys-tag sys-other">Remote assistance / fleet response tooling (Waymo)</span></td>
+          <td><span class="sys-tag sys-other">Remote assistance / fleet response tooling (Alpha AV)</span></td>
           <td>Correlated trip data</td>
           <td>Assistance dispatch instructions</td>
           <td>Claim cycle time &lt; 30 days</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>System Update</td>
           <td>Fraud Investigations Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Compliance report</td>
           <td>Updated ML models</td>
           <td>Insurance loss ratio &lt; 8%</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Feedback Loop</td>
           <td>Special Investigations Unit Lead</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service (Alpha Ride (internal))</span></td>
           <td>Updated ML models</td>
           <td>System feedback loop</td>
           <td>Claim cycle time &lt; 25 days</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

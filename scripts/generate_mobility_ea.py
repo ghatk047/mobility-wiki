@@ -40,7 +40,7 @@ EA_DOMAIN = {
 
 EA_JSON_SHAPE = """{
   "description": "3-4 sentence architecture description in the mobility platform context",
-  "systems": ["Uber Michelangelo", "MDS 2.0", "Stripe Connect"],
+  "systems": ["Alpha ML Platform", "MDS 2.0", "Stripe Connect"],
   "layers": ["External Feeds", "Marketplace Core", "Operations Control", "Data"],
   "sourcing_confidence": "solid or partial or sparse",
   "sparse_layers": ["name any layer here whose real systems are not publicly documented"]

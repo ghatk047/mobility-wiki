@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>A rider initiates a request through the app by specifying pickup and drop-off locations.</td></tr>
             <tr><th>Outcome</th><td>The process successfully assigns a driver or vehicle to the rider, providing an estimated time of arrival (ETA) and initiating the dispatch sequence.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail uses AVs for dispatch, while last-mile delivery may involve human or autonomous couriers.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-platform">Uber DeepETA</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-other">Stripe Connect</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-other">Stripe Connect</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Receive Rider Request</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Rider request with pickup and drop-off locations</td>
           <td>Processed rider request</td>
           <td>Match time under 15 seconds</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Estimate ETA</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Processed rider request, current traffic data</td>
           <td>Estimated time of arrival (ETA)</td>
           <td>ETA accuracy / absolute ETA error within 30 seconds</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Match Rider to Driver/Vehicle</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Processed rider request, ETA, driver availability data</td>
           <td>Driver assignment and dispatch offer</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Generate Dispatch Offer</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Driver assignment, rider request details</td>
           <td>Dispatch offer with fare estimate</td>
           <td>Unfulfilled request rate / cancellation rate below 5 percent</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Update Pickup ETA</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Driver location updates, traffic data</td>
           <td>Updated pickup ETA</td>
           <td>Pickup ETA vs actual within 5 minutes</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Monitor Driver Utilization</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Driver activity data, schedule adherence</td>
           <td>Utilisation report</td>
           <td>Utilisation (paid time / on-app time) &gt; 70 percent</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Handle Driver Acceptance</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Driver acceptance status, rider request details</td>
           <td>Accepted or declined dispatch offer</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -803,10 +803,10 @@
             <tr><th>L1 Domain</th><td>🛸 Drone Delivery Operations</td></tr>
             <tr><th>L2 Process Group</th><td>Package Handling, Loading &amp; Handoff</td></tr>
             <tr><th>L3 Name</th><td>Tethered Droid Lowering and Precision Delivery</td></tr>
-            <tr><th>Trigger</th><td>Receiving a delivery request from a customer through the Zipline platform.</td></tr>
+            <tr><th>Trigger</th><td>Receiving a delivery request from a customer through the Alpha Drone platform.</td></tr>
             <tr><th>Outcome</th><td>Successful delivery of the package to the customer's designated location with minimal human intervention.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to drone delivery operations, particularly those using tethered delivery drones. It differs from other archetypes like ride-hail or micromobility fleets as it involves precise aerial navigation and ground-based delivery mechanisms.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span> <span class="sys-tag sys-reg">FAA Part 107</span> <span class="sys-tag sys-reg">ASTM F3548-21</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span> <span class="sys-tag sys-reg">FAA Part 107</span> <span class="sys-tag sys-reg">ASTM F3548-21</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Order Processing</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Customer order request</td>
           <td>Processed order with delivery details</td>
           <td>Cumulative deliveries (count) &gt; 2M by Jan 2026</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Route Planning</td>
           <td>Remote Pilot in Command</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Processed order with delivery details</td>
           <td>Optimized flight path and delivery schedule</td>
           <td>Service radius (miles) ~10 miles</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Drone Takeoff and Flight</td>
           <td>Remote Pilot in Command</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Optimized flight path and delivery schedule</td>
           <td>Drone en route to delivery location</td>
           <td>Delivery time (minutes) &lt; 30 minutes</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Tethered Droid Deployment</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Drone en route to delivery location</td>
           <td>Tethered droid deployed for ground-based delivery</td>
           <td>Payload capacity (lb) up to 8 lb</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Ground-Based Delivery</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Tethered droid deployed for ground-based delivery</td>
           <td>Package delivered to customer's location</td>
           <td>Aborted delivery / return-to-nest rate (%) &lt; 1%</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Post-Delivery Check</td>
           <td>UAS Maintenance Technician</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Package delivered to customer's location</td>
           <td>Drone and tethered droid status report</td>
           <td>N/A</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Data Logging and Analysis</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Drone and tethered droid status report</td>
           <td>Operational data for analysis</td>
           <td>N/A</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Feedback Loop</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Operational data for analysis</td>
           <td>Improvement recommendations and updates to operations</td>
           <td>N/A</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>System Update and Maintenance</td>
           <td>UAS Maintenance Technician</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Compliance report and necessary waivers</td>
           <td>Updated system configuration and maintenance schedule</td>
           <td>N/A</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-15
            &bull; template v1.0.0</p>
       </footer>

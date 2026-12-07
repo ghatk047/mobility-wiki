@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">LM</span>
           MM-LM-MI-04 &mdash; Price and Availability Synchronisation
         </h1>
-        <p>This process ensures that the prices and availability of menu items in the DoorDash marketplace are accurately synchronized with the merchant's point of sale systems, enabling seamless order processing and delivery.</p>
+        <p>This process ensures that the prices and availability of menu items in the Alpha Delivery marketplace are accurately synchronized with the merchant's point of sale systems, enabling seamless order processing and delivery.</p>
         <p class="badge-row"><span class="conf-badge conf-solid">Well sourced</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -804,9 +804,9 @@
             <tr><th>L2 Process Group</th><td>Merchant Integration &amp; Menu Operations</td></tr>
             <tr><th>L3 Name</th><td>Price and Availability Synchronisation</td></tr>
             <tr><th>Trigger</th><td>Menu update or price change at a restaurant</td></tr>
-            <tr><th>Outcome</th><td>Accurate and up-to-date menu information displayed on the DoorDash platform for customers to view and order from.</td></tr>
+            <tr><th>Outcome</th><td>Accurate and up-to-date menu information displayed on the Alpha Delivery platform for customers to view and order from.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to last-mile delivery operations, focusing on ensuring that merchants' menu data is correctly reflected in the marketplace. It differs from ride-hail marketplaces, which do not manage menu items directly.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Square POS (Block, Inc.)</span> <span class="sys-tag sys-other">Olo (Olo Inc.)</span> <span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Square POS (Block, Inc.)</span> <span class="sys-tag sys-other">Olo (Olo Inc.)</span> <span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td></tr>
           </table>
         </div>
       </div>
@@ -830,7 +830,7 @@
           <td>Merchant Operations Manager</td>
           <td><span class="sys-tag sys-other">Square POS (Block, Inc.)</span></td>
           <td>Updated menu data from merchant's POS system</td>
-          <td>Notification of menu update to DoorDash integration team</td>
+          <td>Notification of menu update to Alpha Delivery integration team</td>
           <td>Merchant menu sync freshness (minutes)</td>
           <td>Inconsistent menu updates across different POS systems</td>
           <td>N</td>
@@ -852,9 +852,9 @@
           <td class="step-num">2.1</td>
           <td>Menu Data Synchronization</td>
           <td>Merchant Integration Engineer</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Validated menu data</td>
-          <td>Synchronized menu data on DoorDash platform</td>
+          <td>Synchronized menu data on Alpha Delivery platform</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
           <td>Latency in menu data synchronization affecting order processing</td>
           <td>N</td>
@@ -866,7 +866,7 @@
           <td>Menu Operations Specialist</td>
           <td><span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span></td>
           <td>Synchronized menu data</td>
-          <td>Updated prices on DoorDash platform</td>
+          <td>Updated prices on Alpha Delivery platform</td>
           <td>Courier acceptance rate (%)</td>
           <td>Incorrect price updates leading to customer dissatisfaction</td>
           <td><span class="decision-y">Y</span></td>
@@ -876,9 +876,9 @@
           <td class="step-num">3.1</td>
           <td>Availability Check</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Updated prices and menu data</td>
-          <td>Menu availability status on DoorDash platform</td>
+          <td>Menu availability status on Alpha Delivery platform</td>
           <td>Autonomous delivery share (%)</td>
           <td>Inaccurate availability information affecting order routing</td>
           <td>N</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Order Routing</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Menu availability status</td>
           <td>Routed orders to available couriers or robots</td>
           <td>On-time delivery rate (%)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Batching Orders</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Routed orders</td>
           <td>Batched orders for multi-order deliveries</td>
           <td>Batching rate (multi-order deliveries) (%)</td>
@@ -911,7 +911,7 @@
         <tr>
           <td class="step-num">4.2</td>
           <td>Order Confirmation</td>
-          <td>Dasher Support Specialist</td>
+          <td>Courier Support Specialist</td>
           <td><span class="sys-tag sys-other">Toast POS (Toast, Inc.)</span></td>
           <td>Batched orders</td>
           <td>Confirmed orders with merchants</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Delivery Execution</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>Confirmed orders</td>
           <td>Delivered orders to customers</td>
           <td>On-time delivery rate (%)</td>
@@ -957,12 +957,12 @@
           <div class="kpi-list mb-8"><span class="kpi-pill">Merchant menu sync freshness (minutes)</span> <span class="kpi-pill">Order accuracy / missing item rate (%)</span> <span class="kpi-pill">Courier acceptance rate (%)</span> <span class="kpi-pill">Delivery time (order to doorstep) (minutes)</span> <span class="kpi-pill">On-time delivery rate (%)</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Inaccurate menu data synchronization leading to incorrect order processing</span> <span class="risk-pill">Data validation errors causing operational delays</span> <span class="risk-pill">Latency in price updates affecting customer satisfaction</span> <span class="risk-pill">Optimal routing not achieved due to data discrepancies</span> <span class="risk-pill">Negative customer feedback impacting merchant reputation</span></div>
-          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Merchant Operations Manager &middot; 1.1</span> <span class="lane-pill">Menu Operations Specialist &middot; 1.2, 2.2, 5.2</span> <span class="lane-pill">Merchant Integration Engineer &middot; 2.1</span> <span class="lane-pill">Courier Dispatch Analyst &middot; 3.1, 4.1, 5.1</span> <span class="lane-pill">Dasher Support Specialist &middot; 4.2</span></div>
+          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Merchant Operations Manager &middot; 1.1</span> <span class="lane-pill">Menu Operations Specialist &middot; 1.2, 2.2, 5.2</span> <span class="lane-pill">Merchant Integration Engineer &middot; 2.1</span> <span class="lane-pill">Courier Dispatch Analyst &middot; 3.1, 4.1, 5.1</span> <span class="lane-pill">Courier Support Specialist &middot; 4.2</span></div>
         </div>
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-13
            &bull; template v1.0.0</p>
       </footer>

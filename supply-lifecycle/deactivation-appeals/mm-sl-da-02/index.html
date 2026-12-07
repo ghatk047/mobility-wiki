@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>A driver, courier, or rider requests deactivation due to violations of platform policies, regulatory requirements, or other specified reasons.</td></tr>
             <tr><th>Outcome</th><td>The process ensures that the individual is notified of their deactivation, provided with a detailed explanation, and given the opportunity to appeal. Successful completion results in either permanent deactivation or reinstatement based on the review outcome.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail platforms may involve matching algorithms, while micromobility fleets focus on fleet rebalancing and permit compliance. Last-mile delivery services handle courier dispatch and handoff processes differently from ride-hail operations.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Checkr</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Checkr</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Receive Deactivation Request</td>
           <td>Driver Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Deactivation request from user interface</td>
           <td>Deactivation ticket in system</td>
           <td>Time to activation (days) [pattern]</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Review Deactivation Criteria</td>
           <td>Deactivation Review Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Deactivation ticket with user details and violation history</td>
           <td>Deactivation review report</td>
           <td>Driver 90-day retention (%) [pattern]</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Receive Appeal Request</td>
           <td>Deactivation Review Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Appeal request from user interface</td>
           <td>Appeal ticket in system</td>
           <td>Deactivation appeal overturn rate (%) [pattern]</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Review Appeal Case</td>
           <td>Worker Classification Counsel</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Appeal ticket with user details and violation history</td>
           <td>Appeal review report</td>
           <td>Prop 22 earnings guarantee compliance (%) [measured]</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Finalize Deactivation or Reinstatement</td>
           <td>Deactivation Review Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Appeal response</td>
           <td>Final deactivation or reinstatement decision</td>
           <td>Driver 90-day retention (%) [pattern]</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Update User Status</td>
           <td>Driver Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Final deactivation or reinstatement decision</td>
           <td>User status updated in system</td>
           <td>Time to activation (days) [pattern]</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

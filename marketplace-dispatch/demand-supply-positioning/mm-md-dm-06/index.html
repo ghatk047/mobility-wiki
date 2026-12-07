@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Real-time demand spikes or supply shortages detected by the system.</td></tr>
             <tr><th>Outcome</th><td>Optimized allocation of resources to meet demand, reducing unfulfilled request rates and improving rider satisfaction.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Each archetype has unique operational challenges such as driver availability, vehicle charging, and permit compliance.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-platform">Uber H3</span> <span class="sys-tag sys-platform">Uber DeepETA</span> <span class="sys-tag sys-city">Ride Report</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-platform">Alpha Ride H3</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA</span> <span class="sys-tag sys-city">Ride Report</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Demand Forecasting Initialization</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Real-time demand data from various sources</td>
           <td>Forecasted demand for each service type</td>
           <td>Match time under 15 seconds</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Supply Assessment</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Current supply data from ride-hail, micromobility, and delivery platforms</td>
           <td>Assessment of available resources by service type</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Cross-Modal Substitution Planning</td>
           <td>Marketplace Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Forecasted demand and available supply data</td>
           <td>Substitution plan for reallocating resources across services</td>
           <td>Unfulfilled request rate below 5 percent</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Substitution Execution</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Substitution plan and current demand data</td>
           <td>Updated routing instructions for drivers, couriers, and vehicle operators</td>
           <td>Pickup ETA vs actual within 2 minutes</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Monitor and Adjust Supply</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Real-time supply and demand data</td>
           <td>Continuous adjustments to the substitution plan</td>
           <td>Utilisation above 75 percent</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Feedback Loop Integration</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Operational feedback and performance metrics</td>
           <td>Updated models for demand forecasting and supply assessment</td>
           <td>Real-time prediction throughput above 5M/sec</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Performance Review</td>
           <td>Regional Marketplace Lead</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Operational data from the substitution process</td>
           <td>Performance review report</td>
           <td>N/A</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Continuous Improvement Planning</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Performance review report</td>
           <td>Action plan for process improvements</td>
           <td>N/A</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

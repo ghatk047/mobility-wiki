@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">LM</span>
           MM-LM-MI-05 &mdash; Store Hours, Holiday and Temporary Closure Management
         </h1>
-        <p>This process manages store hours, holidays, and temporary closures for last-mile delivery operations, ensuring seamless integration with the DoorDash platform.</p>
+        <p>This process manages store hours, holidays, and temporary closures for last-mile delivery operations, ensuring seamless integration with the Alpha Delivery platform.</p>
         <p class="badge-row"><span class="conf-badge conf-solid">Well sourced</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -804,9 +804,9 @@
             <tr><th>L2 Process Group</th><td>Merchant Integration &amp; Menu Operations</td></tr>
             <tr><th>L3 Name</th><td>Store Hours, Holiday and Temporary Closure Management</td></tr>
             <tr><th>Trigger</th><td>Initiated by a Merchant Operations Manager upon receiving notification of a change in store hours, holiday schedule, or temporary closure from a merchant.</td></tr>
-            <tr><th>Outcome</th><td>Successful completion ensures that the DoorDash platform accurately reflects the updated store availability, minimizing delivery delays and customer dissatisfaction.</td></tr>
+            <tr><th>Outcome</th><td>Successful completion ensures that the Alpha Delivery platform accurately reflects the updated store availability, minimizing delivery delays and customer dissatisfaction.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to last-mile delivery operations and differs from other archetypes by focusing on the integration of physical store hours with digital platforms for order routing.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Deliveroo platform (DoorDash, acquired Oct 2)</span> <span class="sys-tag sys-other">DoorDash Air</span> <span class="sys-tag sys-other">Serve Robotics (third-party)</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (internal)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery, acquired Oct 2)</span> <span class="sys-tag sys-other">Alpha Delivery Air</span> <span class="sys-tag sys-other">Serve Robotics (third-party)</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (internal)</span></td></tr>
           </table>
         </div>
       </div>
@@ -850,11 +850,11 @@
         </tr>
         <tr>
           <td class="step-num">2.1</td>
-          <td>Update Deliveroo Platform</td>
+          <td>Update Alpha Delivery Europe Platform</td>
           <td>Merchant Integration Engineer</td>
-          <td><span class="sys-tag sys-other">Deliveroo platform (DoorDash, acquired Oct 2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Europe platform (Alpha Delivery, acquired Oct 2)</span></td>
           <td>Validated store hours report</td>
-          <td>Updated store hours in Deliveroo platform</td>
+          <td>Updated store hours in Alpha Delivery Europe platform</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
           <td>Platform integration issues</td>
           <td>N</td>
@@ -862,11 +862,11 @@
         </tr>
         <tr>
           <td class="step-num">2.2</td>
-          <td>Update DoorDash Air Schedule</td>
+          <td>Update Alpha Delivery Air Schedule</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Air</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Air</span></td>
           <td>Validated store hours report</td>
-          <td>Updated flight schedule in DoorDash Air</td>
+          <td>Updated flight schedule in Alpha Delivery Air</td>
           <td>On-time delivery rate (%)</td>
           <td>Weather-related disruptions</td>
           <td><span class="decision-y">Y</span></td>
@@ -876,9 +876,9 @@
           <td class="step-num">3.1</td>
           <td>Notify Autonomous Delivery Platform</td>
           <td>Merchant Integration Engineer</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (internal)</span></td>
           <td>Validated store hours report</td>
-          <td>Updated routing rules in DoorDash Autonomous Delivery Platform</td>
+          <td>Updated routing rules in Alpha Autonomous Delivery Platform</td>
           <td>Autonomous delivery share (%)</td>
           <td>Robot malfunction</td>
           <td>N</td>
@@ -899,8 +899,8 @@
         <tr>
           <td class="step-num">4.1</td>
           <td>Monitor Store Hours Changes</td>
-          <td>Dasher Support Specialist</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (internal)</span></td>
+          <td>Courier Support Specialist</td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (internal)</span></td>
           <td>Real-time delivery data</td>
           <td>Delivery performance report</td>
           <td>Batching rate (multi-order deliveries) (%)</td>
@@ -912,9 +912,9 @@
           <td class="step-num">4.2</td>
           <td>Adjust Delivery Routing</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (internal)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (internal)</span></td>
           <td>Delivery performance report</td>
-          <td>Adjusted routing rules in DoorDash Autonomous Delivery Platform</td>
+          <td>Adjusted routing rules in Alpha Autonomous Delivery Platform</td>
           <td>Courier acceptance rate (%)</td>
           <td>Dynamic traffic changes</td>
           <td><span class="decision-y">Y</span></td>
@@ -957,12 +957,12 @@
           <div class="kpi-list mb-8"><span class="kpi-pill">Delivery time (order to doorstep) (minutes)</span> <span class="kpi-pill">On-time delivery rate (%)</span> <span class="kpi-pill">Courier acceptance rate (%)</span> <span class="kpi-pill">Order accuracy / missing item rate (%)</span> <span class="kpi-pill">Merchant menu sync freshness (minutes)</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Inaccurate store hours updates leading to delivery delays</span> <span class="risk-pill">Integration issues between different platforms causing service disruptions</span> <span class="risk-pill">Weather-related disruptions affecting drone and autonomous vehicle operations</span> <span class="risk-pill">Communication failures between third-party systems impacting order routing</span> <span class="risk-pill">Data interpretation errors leading to incorrect adjustments in delivery schedules</span></div>
-          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Merchant Operations Manager &middot; 1.1, 5.1</span> <span class="lane-pill">Menu Operations Specialist &middot; 1.2, 5.2</span> <span class="lane-pill">Courier Dispatch Analyst &middot; 2.2, 4.2</span> <span class="lane-pill">Dasher Support Specialist &middot; 4.1</span></div>
+          <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Merchant Operations Manager &middot; 1.1, 5.1</span> <span class="lane-pill">Menu Operations Specialist &middot; 1.2, 5.2</span> <span class="lane-pill">Courier Dispatch Analyst &middot; 2.2, 4.2</span> <span class="lane-pill">Courier Support Specialist &middot; 4.1</span></div>
         </div>
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-13
            &bull; template v1.0.0</p>
       </footer>

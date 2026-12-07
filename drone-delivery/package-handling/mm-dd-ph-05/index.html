@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of a failed delivery attempt by the UAS system or notification from the ground station.</td></tr>
             <tr><th>Outcome</th><td>Resolution of the failed delivery, retrieval of the undelivered package, and satisfaction of the customer with appropriate redress measures.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to drone delivery operations and differs from other mobility archetypes as it involves unique challenges such as BVLOS operations, airspace management, and real-time decision-making for rerouting or retrieval.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span> <span class="sys-tag sys-reg">FAA Part 107 (FAA)</span> <span class="sys-tag sys-other">Operator-internal fleet orchestration platforms</span> <span class="sys-tag sys-other">Customer service platform</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span> <span class="sys-tag sys-reg">FAA Part 107 (FAA)</span> <span class="sys-tag sys-other">Operator-internal fleet orchestration platforms</span> <span class="sys-tag sys-other">Customer service platform</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Identify Failed Delivery</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Delivery status data from the UAS system</td>
           <td>Failed delivery report</td>
           <td>Aborted delivery / return-to-nest rate (%)</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Initiate Retrieval Operation</td>
           <td>Drone Operations Manager</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Waiver approval or feasibility report</td>
           <td>Retrieval operation command</td>
           <td>Delivery time (minutes)</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Monitor Retrieval Operation</td>
           <td>UAS Maintenance Technician</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Real-time telemetry data</td>
           <td>Retrieval operation status updates</td>
           <td>Aborted delivery / return-to-nest rate (%)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Deliver Package to Customer</td>
           <td>Remote Pilot in Command</td>
-          <td><span class="sys-tag sys-other">Zipline Platform 2 (P2)</span></td>
+          <td><span class="sys-tag sys-other">Alpha Drone Platform 2 (P2)</span></td>
           <td>Retrieval operation status updates</td>
           <td>Delivery confirmation</td>
           <td>Delivery time (minutes)</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-15
            &bull; template v1.0.0</p>
       </footer>

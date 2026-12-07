@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Real-time demand changes detected by the system, such as surge events or fluctuating supply-demand ratios.</td></tr>
             <tr><th>Outcome</th><td>Successful completion results in accurate fare quotations locked for a specified duration to ensure consistent revenue generation and rider satisfaction.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Each archetype has unique demand patterns and supply constraints that influence pricing strategies.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Twilio</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Twilio</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Demand Analysis</td>
           <td>Pricing Data Scientist</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Real-time demand data from H3 and other sources</td>
           <td>Surge multiplier distribution (x)</td>
           <td>Surge multiplier distribution (x) with target of 1.5-2.0 during peak times</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Price Calculation</td>
           <td>Pricing Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Surge multiplier distribution (x)</td>
           <td>Fare quotation</td>
           <td>Incentive cost per incremental trip (currency) with target of $0.50-$1.00</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Incentive Program Evaluation</td>
           <td>Incentive Program Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Price lock confirmation</td>
           <td>Incentive program adjustments</td>
           <td>Promotion redemption rate (%) with target of 30-40%</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Surge Event Detection</td>
           <td>Pricing Data Scientist</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Real-time demand data from H3 and other sources</td>
           <td>Surge event detection report</td>
           <td>Surge multiplier distribution (x) with target of 1.5-2.0 during peak times</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Surge Response Strategy</td>
           <td>Pricing Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Surge event detection report</td>
           <td>Surge response strategy</td>
           <td>Incentive cost per incremental trip (currency) with target of $0.50-$1.00</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Initiated when multiple order requests are received within a specific geographic area or time window.</td></tr>
             <tr><th>Outcome</th><td>Successful completion results in optimized delivery routes that minimize travel distance, time, and vehicle idle periods while ensuring all orders are fulfilled on time.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail may use AVs for deliveries, requiring additional planning for AV availability and routing.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">Google Maps Platform</span> <span class="sys-tag sys-platform">Uber H3</span> <span class="sys-tag sys-other">Braintree</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Google Maps Platform</span> <span class="sys-tag sys-platform">Alpha Ride H3</span> <span class="sys-tag sys-other">Braintree</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Order Validation</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Collected orders list</td>
           <td>Validated orders list</td>
           <td>Match time under 15 seconds</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Batching Optimization</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Initial route plan</td>
           <td>Optimized batch routes</td>
           <td>Pickup ETA vs actual under 10 minutes</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Route Execution Monitoring</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Final order assignments</td>
           <td>Execution status updates</td>
           <td>Real-time prediction throughput 10M/sec</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Route Adjustment</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Execution status updates</td>
           <td>Adjusted routes</td>
           <td>Unfulfilled request rate below 5%</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Feedback Loop</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Adjusted routes</td>
           <td>Performance metrics</td>
           <td>Driver acceptance rate above 70%</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

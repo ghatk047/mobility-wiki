@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of increased service risk indicators such as high unfulfilled request rates, low driver acceptance rates, or significant deviations from expected ETAs.</td></tr>
             <tr><th>Outcome</th><td>Successful completion ensures that individual tasks are efficiently assigned to available resources, reducing overall service risk and improving operational efficiency.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail may involve remote assistance or fleet response tooling for critical disengagements.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-platform">Uber DeepETA</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Twilio</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Twilio</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Identify Service Risk Indicators</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Real-time operational data</td>
           <td>Service risk report</td>
           <td>Unfulfilled request rate below 5%</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Analyze Risk Impact</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Service risk report</td>
           <td>Risk impact analysis</td>
           <td>Match time under 15 seconds</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Initiate Batch Break-Up</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Risk impact analysis</td>
           <td>Batch break-up plan</td>
           <td>Driver acceptance rate above 70%</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Adjust Fleet Allocation</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-other">Bolt in-house e-bike platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Mobility in-house e-bike platform</span></td>
           <td>Utilization report</td>
           <td>Fleet allocation adjustments</td>
           <td>Real-time prediction throughput over 8M/sec</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Evaluate Service Recovery</td>
           <td>Marketplace Operations Manager</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Fleet allocation adjustments</td>
           <td>Service recovery status</td>
           <td>Unfulfilled request rate below 3%</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Implement Continuous Improvement</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Service recovery status</td>
           <td>Continuous improvement plan</td>
           <td>Driver acceptance rate above 80%</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Update Risk Models</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Continuous improvement plan</td>
           <td>Updated risk models</td>
           <td>Match time under 10 seconds</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

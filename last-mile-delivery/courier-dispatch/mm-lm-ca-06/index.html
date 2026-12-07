@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">LM</span>
           MM-LM-CA-06 &mdash; Peak Period Supply Shortfall and Order Throttling
         </h1>
-        <p>This process manages peak period supply shortfall and order throttling in the last-mile delivery operations of DoorDash, focusing on balancing demand with available resources through autonomous robots, drones, and human couriers.</p>
+        <p>This process manages peak period supply shortfall and order throttling in the last-mile delivery operations of Alpha Delivery, focusing on balancing demand with available resources through autonomous robots, drones, and human couriers.</p>
         <p class="badge-row"><span class="conf-badge conf-solid">Well sourced</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of a surge in delivery orders during peak periods that exceeds the available capacity of human couriers and autonomous systems.</td></tr>
             <tr><th>Outcome</th><td>Successful management of order volume to maintain service levels, reduce wait times for customers, and ensure efficient use of all available delivery resources.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to last-mile delivery operations and differs from ride-hail marketplaces in that it involves a mix of human couriers, autonomous robots, and drones, each with different capabilities and constraints.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span> <span class="sys-tag sys-other">DoorDash Air</span> <span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Olo</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span> <span class="sys-tag sys-other">Alpha Delivery Air</span> <span class="sys-tag sys-other">Toast POS</span> <span class="sys-tag sys-other">Olo</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Detect Peak Period Demand</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Real-time order volume data</td>
           <td>Alert for peak period demand</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Evaluate Available Resources</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Current status of couriers, robots, and drones</td>
           <td>Resource availability report</td>
           <td>Courier acceptance rate (%)</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Throttle Orders for Autonomous Robots</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Resource availability report</td>
           <td>Order throttling instructions for robots</td>
           <td>Autonomous delivery share (%)</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Throttle Orders for Drones</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Air</span></td>
+          <td><span class="sys-tag sys-other">Alpha Delivery Air</span></td>
           <td>Resource availability report</td>
           <td>Order throttling instructions for drones</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Assign Remaining Orders to Couriers</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Throttled order list, resource availability report</td>
           <td>Courier assignment instructions</td>
           <td>Courier acceptance rate (%)</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Monitor Order Fulfillment</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Real-time order status updates</td>
           <td>Fulfillment report</td>
           <td>On-time delivery rate (%)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Adjust Throttling Based on Feedback</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Fulfillment report, customer feedback</td>
           <td>Updated throttling instructions</td>
           <td>Delivery time (order to doorstep) (minutes)</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Review and Optimize Process</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Fulfillment report, process logs</td>
           <td>Process improvement recommendations</td>
           <td>Batching rate (multi-order deliveries) (%)</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Implement Process Improvements</td>
           <td>Courier Dispatch Analyst</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform</span></td>
           <td>Process improvement recommendations</td>
           <td>Updated process documentation</td>
           <td>Merchant menu sync freshness (minutes)</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-14
            &bull; template v1.0.0</p>
       </footer>

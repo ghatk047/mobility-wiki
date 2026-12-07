@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>Address, Access Point and Pickup Location Curation</td></tr>
             <tr><th>Trigger</th><td>Daily updates to geospatial data from OpenStreetMap and city-provided MDS feeds.</td></tr>
             <tr><th>Outcome</th><td>A curated dataset of addresses, access points, and pickup locations that supports real-time routing, fleet management, and rider safety.</td></tr>
-            <tr><th>Archetype Variation</th><td>This process is critical for all micromobility archetypes but differs in scale and regulatory complexity. For instance, Bolt, as a vertically-integrated operator, may have more control over hardware design and compliance, whereas Bird, post-restructuring, must strictly adhere to fleet size limits and permit conditions.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">OpenStreetMap</span> <span class="sys-tag sys-reg">Mobility Data Specification (MDS)</span> <span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Apache Kafka</span></td></tr>
+            <tr><th>Archetype Variation</th><td>This process is critical for all micromobility archetypes but differs in scale and regulatory complexity. For instance, Alpha Mobility, as a vertically-integrated operator, may have more control over hardware design and compliance, whereas Alpha Scooter, post-restructuring, must strictly adhere to fleet size limits and permit conditions.</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">OpenStreetMap</span> <span class="sys-tag sys-reg">Mobility Data Specification (MDS)</span> <span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Apache Kafka</span></td></tr>
           </table>
         </div>
       </div>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Address Validation and Normalization</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Raw geospatial dataset</td>
           <td>Normalized address data</td>
           <td>p99 request latency (ms) &lt; 100 ms</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Access Point Identification</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber H3</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3</span></td>
           <td>Normalized address data</td>
           <td>Identified access points</td>
           <td>IoT device connectivity rate (%) &gt; 95%</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Feedback Loop and Iteration</td>
           <td>Geospatial Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Processed real-time data stream</td>
           <td>Updated address, access point, and pickup location data</td>
           <td>Map freshness / change detection latency (hours) &lt; 24 hours</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

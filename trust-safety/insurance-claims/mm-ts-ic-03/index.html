@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>A safety incident is reported by a user or detected through system monitoring.</td></tr>
             <tr><th>Outcome</th><td>The claim is investigated, liability is determined, and appropriate reserves are set to cover potential insurance payouts.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail relies on remote assistance for disengagements.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Braintree</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">Stripe Connect</span> <span class="sys-tag sys-other">Braintree</span> <span class="sys-tag sys-other">Twilio</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Incident Reporting</td>
           <td>Safety Incident Responder</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>User report or system alert</td>
           <td>Incident log entry</td>
           <td>Incident response time to first contact (minutes)</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Initial Assessment</td>
           <td>Trust and Safety Manager</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA, Hot-index updater / map-matching service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA, Hot-index updater / map-matching service</span></td>
           <td>Incident log entry</td>
           <td>Preliminary incident report</td>
           <td>Safety incident rate per 100k trips (rate)</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Reserve Setting</td>
           <td>Special Investigations Unit Lead</td>
-          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Bolt AI-equipped e-scooter</span></td>
+          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Alpha Mobility AI-equipped e-scooter</span></td>
           <td>Liability assessment report</td>
           <td>Reserve setting recommendation</td>
           <td>Claim cycle time (days)</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Fraud Detection</td>
           <td>Fraud Investigations Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Incident report</td>
           <td>Fraud detection report</td>
           <td>Fraudulent account detection precision/recall (%)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Claim Review</td>
           <td>Trust and Safety Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Reserve setting recommendation, fraud detection report</td>
           <td>Final claim review report</td>
           <td>Claim cycle time (days)</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Post-Incident Review</td>
           <td>Special Investigations Unit Lead</td>
-          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Bolt AI-equipped e-scooter</span></td>
+          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Alpha Mobility AI-equipped e-scooter</span></td>
           <td>Notification sent to involved parties</td>
           <td>Post-incident review report</td>
           <td>Safety incident rate per 100k trips (rate)</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

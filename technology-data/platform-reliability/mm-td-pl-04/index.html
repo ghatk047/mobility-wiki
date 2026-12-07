@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -805,7 +805,7 @@
             <tr><th>L3 Name</th><td>Release Engineering, Canary and Progressive Rollout</td></tr>
             <tr><th>Trigger</th><td>Initiated by a successful code freeze and completion of feature development and testing phases.</td></tr>
             <tr><th>Outcome</th><td>Successful deployment of the new feature or update across the entire fleet, with minimal disruption to service availability and user experience.</td></tr>
-            <tr><th>Archetype Variation</th><td>This process is similar across all micromobility archetypes but may vary in scale and complexity. For instance, Bolt, being vertically integrated, might have more control over hardware updates compared to Bird, which is post-restructuring and must adhere strictly to fleet-cap compliance.</td></tr>
+            <tr><th>Archetype Variation</th><td>This process is similar across all micromobility archetypes but may vary in scale and complexity. For instance, Alpha Mobility, being vertically integrated, might have more control over hardware updates compared to Alpha Scooter, which is post-restructuring and must adhere strictly to fleet-cap compliance.</td></tr>
             <tr><th>Systems</th><td><span class="sys-tag sys-platform">Kubernetes</span> <span class="sys-tag sys-other">Snowflake</span> <span class="sys-tag sys-platform">Apache Kafka</span> <span class="sys-tag sys-other">OpenStreetMap</span> <span class="sys-tag sys-reg">Mobility Data Specification (MDS)</span></td></tr>
           </table>
         </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Canary Deployment Planning</td>
           <td>ML Platform Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Frozen codebase, deployment strategy</td>
           <td>Canary deployment plan</td>
           <td>Model training to production cycle time (days) [pattern]</td>
@@ -879,7 +879,7 @@
           <td><span class="sys-tag sys-other">Snowflake</span></td>
           <td>Canary feedback report, deployment strategy</td>
           <td>Progressive rollout plan</td>
-          <td>Models in production (count) [measured] = Uber Michelangelo: ~400 active ML projects, 5,000+ models</td>
+          <td>Models in production (count) [measured] = Alpha ML Platform: ~400 active ML projects, 5,000+ models</td>
           <td>Scaling the deployment strategy based on feedback</td>
           <td><span class="decision-y">Y</span></td>
           <td>N</td>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Service availability (%) [pattern]</span> <span class="kpi-pill">Model training to production cycle time (days) [pattern]</span> <span class="kpi-pill">Models in production (count) [measured] = Uber Michelangelo: ~400 active ML projects, 5,000+ models</span> <span class="kpi-pill">p99 request latency (ms) [pattern]</span> <span class="kpi-pill">IoT device connectivity rate (%) [pattern]</span> <span class="kpi-pill">Map freshness / change detection latency (hours) [pattern]</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Service availability (%) [pattern]</span> <span class="kpi-pill">Model training to production cycle time (days) [pattern]</span> <span class="kpi-pill">Models in production (count) [measured] = Alpha ML Platform: ~400 active ML projects, 5,000+ models</span> <span class="kpi-pill">p99 request latency (ms) [pattern]</span> <span class="kpi-pill">IoT device connectivity rate (%) [pattern]</span> <span class="kpi-pill">Map freshness / change detection latency (hours) [pattern]</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Operational risk of deployment failures impacting service availability</span> <span class="risk-pill">Regulatory non-compliance leading to fines or operational restrictions</span> <span class="risk-pill">Safety concerns arising from new features affecting rider and vehicle safety</span> <span class="risk-pill">Commercial risks due to user dissatisfaction or loss of revenue</span> <span class="risk-pill">Technical challenges in scaling the rollout across diverse fleets</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Site Reliability Engineer &middot; 1.1, 2.1, 3.2, 4.1</span> <span class="lane-pill">ML Platform Engineer &middot; 1.2, 2.2, 3.1</span> <span class="lane-pill">Data Platform Architect &middot; 3.1, 5.2</span> <span class="lane-pill">Telematics Engineer &middot; 2.2, 4.1</span> <span class="lane-pill">Mapping Operations Manager &middot; 4.2</span> <span class="lane-pill">Geospatial Engineer &middot; 5.1</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-17
            &bull; template v1.0.0</p>
       </footer>

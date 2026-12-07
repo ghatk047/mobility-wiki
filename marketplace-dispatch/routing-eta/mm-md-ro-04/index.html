@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3 active" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of a traffic incident by external sensors or user reports through the platform's reporting mechanisms.</td></tr>
             <tr><th>Outcome</th><td>Rerouting of active trips to avoid the incident, with minimal disruption to riders and efficient use of resources.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail adjusts fleet operations based on remote assistance protocols.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span> <span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span> <span class="sys-tag sys-platform">Uber H3 (Uber (open source))</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span> <span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span> <span class="sys-tag sys-platform">Alpha Ride H3 (Alpha Ride (open source))</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span> <span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Incident Data Ingestion</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Incident data with location and severity</td>
           <td>Processed incident data for routing algorithms</td>
           <td>Real-time prediction throughput (predictions/sec)</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Dynamic Rerouting Calculation</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span></td>
           <td>Processed incident data, current trip routes</td>
           <td>New optimal routes avoiding incidents</td>
           <td>Match time under 15 seconds</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Route Update Notification</td>
           <td>Marketplace Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber H3 (Uber (open source))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3 (Alpha Ride (open source))</span></td>
           <td>New optimal routes avoiding incidents</td>
           <td>Notifications sent to riders and drivers</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Courier Assignment for Last Mile Delivery</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-other">DoorDash Autonomous Delivery Platform (DoorDash (internal))</span></td>
+          <td><span class="sys-tag sys-other">Alpha Autonomous Delivery Platform (Alpha Delivery (internal))</span></td>
           <td>New optimal routes avoiding incidents</td>
           <td>Assigned couriers and delivery robots to routes</td>
           <td>Unfulfilled request rate / cancellation rate (%)</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Incident Impact Analysis</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Processed incident data, route changes</td>
           <td>Impact analysis report</td>
           <td>Real-time prediction throughput (predictions/sec)</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>System Recovery and Normalization</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span></td>
           <td>Impact analysis report, system status</td>
           <td>Recovery plan and normalization of operations</td>
           <td>Match time under 15 seconds</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

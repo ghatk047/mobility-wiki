@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Activation of the emergency assistance button by a user in any of the archetypes (ride-hail, last-mile delivery, micromobility, autonomous ride-hail).</td></tr>
             <tr><th>Outcome</th><td>Successful identification and dispatch of appropriate emergency services, followed by documentation and review of the incident for safety improvements.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers; AVs may require remote assistance or manual override.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Uber (internal))</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span> <span class="sys-tag sys-other">Twilio (Twilio Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-other">Braintree (PayPal)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Alpha Ride (internal))</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard (Joyride)</span> <span class="sys-tag sys-other">Twilio (Twilio Inc.)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span> <span class="sys-tag sys-other">Braintree (PayPal)</span></td></tr>
           </table>
         </div>
       </div>
@@ -828,7 +828,7 @@
           <td class="step-num">1.1</td>
           <td>Detect Emergency Button Activation</td>
           <td>Safety Incident Responder</td>
-          <td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-other">Hot-index updater / map-matching service (Alpha Ride (internal))</span></td>
           <td>User's location and emergency button activation event</td>
           <td>Emergency incident flagged in real-time</td>
           <td>Incident response time to first contact (minutes)</td>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Identify Incident Type and Location</td>
           <td>Safety Incident Responder</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Emergency incident flagged in real-time</td>
           <td>Incident type classification and location details</td>
           <td>Safety incident rate per 100k trips (rate)</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Assist with On-Scene Operations</td>
           <td>Special Investigations Unit Lead</td>
-          <td><span class="sys-tag sys-other">Remote assistance / fleet response tooling (Waymo)</span></td>
+          <td><span class="sys-tag sys-other">Remote assistance / fleet response tooling (Alpha AV)</span></td>
           <td>Incident status updates in real-time</td>
           <td>On-site operations support if required</td>
           <td>Safety incident rate per 100k trips (rate)</td>
@@ -924,7 +924,7 @@
           <td class="step-num">5.1</td>
           <td>Review and Analyze Incident Data</td>
           <td>Trust and Safety Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Insurance claim initiated</td>
           <td>Incident analysis report</td>
           <td>Safety incident rate per 100k trips (rate)</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

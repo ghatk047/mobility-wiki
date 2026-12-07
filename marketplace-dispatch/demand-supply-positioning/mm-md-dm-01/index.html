@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Hourly data ingestion from real-time location events, historical trip data, and external weather/traffic feeds.</td></tr>
             <tr><th>Outcome</th><td>Accurate short-term demand forecasts for each H3 cell and time bucket, enabling optimal dispatching and supply allocation across the archetypes.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers; autonomous ride-hail adjusts fleet deployment based on predicted demand.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-platform">Uber DeepETA</span> <span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">Hot-index updater / map-matching service</span> <span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA</span> <span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Demand Aggregation</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Processed H3 cell and time bucket data</td>
           <td>Aggregated demand forecasts by H3 cell and time bucket</td>
           <td>Real-time prediction throughput (predictions/sec)</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Demand-Supply Matching</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Aggregated demand forecasts, supply availability report</td>
           <td>Matched demand-supply pairs by H3 cell and time bucket</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Dispatch Instructions</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA</span></td>
           <td>Matched demand-supply pairs, current traffic data</td>
           <td>Dispatch instructions with ETAs by H3 cell and time bucket</td>
           <td>ETA accuracy / absolute ETA error (seconds or %)</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Feedback Loop</td>
           <td>Marketplace Operations Manager</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform</span></td>
           <td>Actual vs predicted demand, dispatch outcomes</td>
           <td>Feedback report for model tuning</td>
           <td>Unfulfilled request rate / cancellation rate (%)</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Model Retraining</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Michelangelo Online Prediction Service</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform Online Prediction Service</span></td>
           <td>Feedback report, historical data</td>
           <td>Retrained ML models for demand forecasting</td>
           <td>Real-time prediction throughput (predictions/sec)</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-09
            &bull; template v1.0.0</p>
       </footer>

@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Declaration of an emergency by a local government authority or detection of critical demand spikes through anomaly detection systems.</td></tr>
             <tr><th>Outcome</th><td>Successful enforcement of surge pricing policies that align with city regulations, ensuring fair compensation for service providers while maintaining operational stability during emergencies.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Each archetype has unique systems and processes for fleet management and rider dispatch.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span> <span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span> <span class="sys-tag sys-city">Populus Mobility Manager (Populus AI)</span> <span class="sys-tag sys-city">Ride Report (Ride Report)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span> <span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span> <span class="sys-tag sys-city">Populus Mobility Manager (Populus AI)</span> <span class="sys-tag sys-city">Ride Report (Ride Report)</span> <span class="sys-tag sys-other">Stripe Connect (Stripe)</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Initiate Surge Pricing Policy</td>
           <td>Revenue Management Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Internal alert for surge pricing activation</td>
           <td>Surge pricing policy parameters</td>
           <td>Incentive cost per incremental trip (currency) [pattern]</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Monitor Real-Time Demand</td>
           <td>Pricing Data Scientist</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span></td>
           <td>Real-time location and demand data</td>
           <td>Demand anomaly detection report</td>
           <td>Promotion redemption rate (%) [pattern]</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Adjust Surge Pricing</td>
           <td>Revenue Management Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Demand anomaly detection report</td>
           <td>Updated surge pricing parameters</td>
           <td>Take rate (%) [pattern]</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Monitor Emergency Impact</td>
           <td>Revenue Management Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber DeepETA (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride AlphaETA (Alpha Ride (internal))</span></td>
           <td>Real-time location and demand data</td>
           <td>Emergency impact report</td>
           <td>Promotion redemption rate (%) [pattern]</td>
@@ -912,7 +912,7 @@
           <td class="step-num">4.2</td>
           <td>Adjust Pricing Based on Impact</td>
           <td>Revenue Management Analyst</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo (Uber (internal))</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform (Alpha Ride (internal))</span></td>
           <td>Emergency impact report</td>
           <td>Adjusted surge pricing parameters</td>
           <td>Take rate (%) [pattern]</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

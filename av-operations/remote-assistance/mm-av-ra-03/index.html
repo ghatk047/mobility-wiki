@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">AV</span>
           MM-AV-RA-03 &mdash; Field Fleet Response Dispatch to Stranded Vehicle
         </h1>
-        <p>This process handles the dispatch of remote assistance and fleet response to stranded autonomous vehicles in Waymo's ride-hail operations.</p>
+        <p>This process handles the dispatch of remote assistance and fleet response to stranded autonomous vehicles in Alpha AV's ride-hail operations.</p>
         <p class="badge-row"><span class="conf-badge conf-sparse" title="Public sourcing for this area is genuinely thin. Detail is deliberately limited rather than invented.">Sparse sourcing</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -805,7 +805,7 @@
             <tr><th>L3 Name</th><td>Field Fleet Response Dispatch to Stranded Vehicle</td></tr>
             <tr><th>Trigger</th><td>Detection of a stranded autonomous vehicle by the production AV software stack or manual report from a rider or observer.</td></tr>
             <tr><th>Outcome</th><td>The stranded vehicle is safely towed back to service, with minimal disruption to the overall fleet availability and rider experience.</td></tr>
-            <tr><th>Archetype Variation</th><td>This process is specific to Waymo's autonomous ride-hail operations. It differs from other archetypes like micromobility fleets or eVTOL air mobility as it involves complex remote assistance and disengagement protocols.</td></tr>
+            <tr><th>Archetype Variation</th><td>This process is specific to Alpha AV's autonomous ride-hail operations. It differs from other archetypes like micromobility fleets or eVTOL air mobility as it involves complex remote assistance and disengagement protocols.</td></tr>
             <tr><th>Systems</th><td><span class="sys-tag sys-other">Production AV software stack</span> <span class="sys-tag sys-other">Remote assistance / fleet response tooling</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span></td></tr>
           </table>
         </div>
@@ -879,7 +879,7 @@
           <td><span class="sys-tag sys-other">Remote assistance / fleet response tooling</span></td>
           <td>Dispatch instructions, vehicle location data</td>
           <td>Arrival confirmation</td>
-          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</td>
+          <td>Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</td>
           <td>Logistical challenges in reaching remote or hard-to-access locations.</td>
           <td>N</td>
           <td><span class="exception-y">Y</span></td>
@@ -927,7 +927,7 @@
           <td><span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span></td>
           <td>Incident details, condition report</td>
           <td>Disengagement report submitted</td>
-          <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Waymo rider-only 68% fewer than human drivers in the same cities and years</td>
+          <td>Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Alpha AV rider-only 68% fewer than human drivers in the same cities and years</td>
           <td>Compliance with regulatory reporting requirements.</td>
           <td>N</td>
           <td><span class="exception-y">Y</span></td>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Waymo rider-only 68% fewer than human drivers in the same cities and years</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span> <span class="kpi-pill">Metros in paid driverless service (count) [measured] = 14 US metros as of 1 Sep 2026</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Police-reportable crash rate per vehicle mile vs human benchmark (%) [measured] = Alpha AV rider-only 68% fewer than human drivers in the same cities and years</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span> <span class="kpi-pill">Metros in paid driverless service (count) [measured] = 14 US metros as of 1 Sep 2026</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory non-compliance with CA DMV reporting requirements.</span> <span class="risk-pill">Safety risks associated with stranded vehicles and potential for accidents during response.</span> <span class="risk-pill">Operational inefficiencies due to limited technician resources and network latency.</span> <span class="risk-pill">Commercial impact from prolonged vehicle downtime affecting rider experience and fleet availability.</span> <span class="risk-pill">Technical challenges in accurately detecting and classifying disengagements.</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Safety Case Engineer &middot; 1.1, 1.2, 5.2</span> <span class="lane-pill">Remote Assistance Operator &middot; 2.1</span> <span class="lane-pill">AV Deployment Manager &middot; 2.2, 3.2, 4.2</span> <span class="lane-pill">AV Depot Technician &middot; 3.1, 4.1</span> <span class="lane-pill">Regulatory Affairs Manager - AV &middot; 5.1</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

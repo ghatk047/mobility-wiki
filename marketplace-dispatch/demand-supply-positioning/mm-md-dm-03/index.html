@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -806,7 +806,7 @@
             <tr><th>Trigger</th><td>Detection of significant weather events or public announcements of major incidents (e.g., natural disasters, large-scale events) that could affect mobility demand.</td></tr>
             <tr><th>Outcome</th><td>The process adjusts demand forecasts and supply strategies to optimize resource allocation and rider experience under adverse conditions.</td></tr>
             <tr><th>Archetype Variation</th><td>Ride-hail matches drivers, micromobility rebalances vehicles, delivery assigns couriers. Autonomous ride-hail may adjust AV deployment based on safety protocols.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Uber Michelangelo</span> <span class="sys-tag sys-other">OpenStreetMap</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">Carcraft</span> <span class="sys-tag sys-other">Stripe Connect</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-platform">Alpha ML Platform</span> <span class="sys-tag sys-other">OpenStreetMap</span> <span class="sys-tag sys-city">Joyride Fleet Management Dashboard</span> <span class="sys-tag sys-other">AlphaSim</span> <span class="sys-tag sys-other">Stripe Connect</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Update Demand Forecast Models</td>
           <td>Data Scientist - Matching</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, Uber DeepETA</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Ride AlphaETA</span></td>
           <td>Event impact assessment</td>
           <td>Updated demand forecast models</td>
           <td>ETA accuracy / absolute ETA error (seconds or %)</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Adjust Supply Positioning</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Bolt in-house e-bike platform</span></td>
+          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Alpha Mobility in-house e-bike platform</span></td>
           <td>Updated demand forecast models</td>
           <td>Adjusted supply positioning strategy</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Monitor Fleet Performance</td>
           <td>Routing Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber H3, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha Ride H3, Alpha Autonomous Delivery Platform</span></td>
           <td>Real-time fleet data</td>
           <td>Fleet performance report</td>
           <td>Pickup ETA vs actual (minutes)</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Adjust Routing Algorithms</td>
           <td>Dispatch Algorithm Engineer</td>
-          <td><span class="sys-tag sys-platform">Uber Michelangelo, DoorDash Autonomous Delivery Platform</span></td>
+          <td><span class="sys-tag sys-platform">Alpha ML Platform, Alpha Autonomous Delivery Platform</span></td>
           <td>Fleet performance report</td>
           <td>Optimized routing algorithms</td>
           <td>Utilisation (paid time / on-app time) (%)</td>
@@ -900,10 +900,10 @@
           <td class="step-num">4.1</td>
           <td>Evaluate Event Impact on AV Operations</td>
           <td>Marketplace Operations Manager</td>
-          <td><span class="sys-tag sys-other">Carcraft, Simulation City</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim, Simulation City</span></td>
           <td>Event impact assessment</td>
           <td>AV operations adjustment plan</td>
-          <td>Real-time prediction throughput (predictions/sec) = 10M/sec at peak across Uber Michelangelo</td>
+          <td>Real-time prediction throughput (predictions/sec) = 10M/sec at peak across Alpha ML Platform</td>
           <td>Integration with undocumented AV software stack</td>
           <td><span class="decision-y">Y</span></td>
           <td><span class="exception-y">Y</span></td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Adjust Demand and Supply Continuously</td>
           <td>Supply Positioning Analyst</td>
-          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Bolt in-house e-bike platform</span></td>
+          <td><span class="sys-tag sys-city">Joyride Fleet Management Dashboard, Alpha Mobility in-house e-bike platform</span></td>
           <td>Updated event impact assessment</td>
           <td>Continuous demand and supply adjustments</td>
           <td>Driver acceptance rate above 70 percent</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-09
            &bull; template v1.0.0</p>
       </footer>

@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">AV</span>
           MM-AV-RA-04 &mdash; Emergency Responder Interaction and Vehicle Handover
         </h1>
-        <p>This process outlines the interaction between emergency responders and Waymo's autonomous vehicles (AVs) in scenarios requiring vehicle handover.</p>
+        <p>This process outlines the interaction between emergency responders and Alpha AV's autonomous vehicles (AVs) in scenarios requiring vehicle handover.</p>
         <p class="badge-row"><span class="conf-badge conf-sparse" title="Public sourcing for this area is genuinely thin. Detail is deliberately limited rather than invented.">Sparse sourcing</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -803,10 +803,10 @@
             <tr><th>L1 Domain</th><td>🤖 Autonomous Vehicle Operations</td></tr>
             <tr><th>L2 Process Group</th><td>Remote Assistance &amp; Fleet Response</td></tr>
             <tr><th>L3 Name</th><td>Emergency Responder Interaction and Vehicle Handover</td></tr>
-            <tr><th>Trigger</th><td>Initiated when an emergency responder requests control of a Waymo AV to respond to an incident or assist with a situation that requires immediate human intervention.</td></tr>
+            <tr><th>Trigger</th><td>Initiated when an emergency responder requests control of an Alpha AV AV to respond to an incident or assist with a situation that requires immediate human intervention.</td></tr>
             <tr><th>Outcome</th><td>Successful completion results in the safe transfer of control from the autonomous system to the emergency responder, ensuring the safety and efficiency of the response operation.</td></tr>
             <tr><th>Archetype Variation</th><td>This process is specific to the autonomous ride-hail archetype. It differs from other archetypes as it focuses on the unique challenges and requirements of handing over control of an AV to human responders in real-time emergency situations.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span> <span class="sys-tag sys-other">Simulation City (Waymo (internal))</span> <span class="sys-tag sys-other">Castle (Waymo (internal))</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span> <span class="sys-tag sys-other">Zeekr platform (Geely / Zeekr)</span></td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span> <span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span> <span class="sys-tag sys-other">Castle (Alpha AV (internal))</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span> <span class="sys-tag sys-other">Zeekr platform (Geely / Zeekr)</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Assessment of Situation</td>
           <td>Remote Assistance Operator</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Real-time vehicle data and incident details</td>
           <td>Safety assessment report</td>
           <td>Assessment accuracy rate above 90%</td>
@@ -852,7 +852,7 @@
           <td class="step-num">2.1</td>
           <td>Initiate Remote Assistance</td>
           <td>Remote Assistance Operator</td>
-          <td><span class="sys-tag sys-other">Simulation City (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span></td>
           <td>Safety assessment report</td>
           <td>Remote assistance protocol initiated</td>
           <td>Remote assistance initiation rate above 85%</td>
@@ -864,7 +864,7 @@
           <td class="step-num">2.2</td>
           <td>Handover Preparation</td>
           <td>AV Depot Technician</td>
-          <td><span class="sys-tag sys-other">Castle (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Castle (Alpha AV (internal))</span></td>
           <td>Remote assistance protocol</td>
           <td>Vehicle prepared for handover</td>
           <td>Preparation time under 5 minutes</td>
@@ -888,7 +888,7 @@
           <td class="step-num">3.2</td>
           <td>Monitor Handover Process</td>
           <td>Remote Assistance Operator</td>
-          <td><span class="sys-tag sys-other">Simulation City (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span></td>
           <td>Control handed over to emergency responder</td>
           <td>Handover monitoring report</td>
           <td>Monitoring accuracy rate above 90%</td>
@@ -900,7 +900,7 @@
           <td class="step-num">4.1</td>
           <td>Post-Handover Review</td>
           <td>Safety Case Engineer</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Handover monitoring report</td>
           <td>Review and improvement plan</td>
           <td>Review completion rate above 80%</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Review and Adjust Policies</td>
           <td>AV Deployment Manager</td>
-          <td><span class="sys-tag sys-other">Simulation City (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span></td>
           <td>Incident report filed with CA DMV</td>
           <td>Updated emergency response policies</td>
           <td>Policy update rate above 85%</td>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>

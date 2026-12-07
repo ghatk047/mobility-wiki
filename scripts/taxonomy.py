@@ -86,7 +86,7 @@ TAXONOMY = [
 ]),
 ("MD", "RO", "Routing, ETA & Navigation", "routing-eta", [
     "Route Generation and Turn-by-Turn Navigation Delivery",
-    "ETA Prediction and Residual Correction with DeepETA",
+    "ETA Prediction and Residual Correction with AlphaETA",
     "Pickup Point Selection and Complex Venue Handling",
     "Traffic Incident Ingestion and Dynamic Rerouting",
     "ETA Accuracy Monitoring and Model Drift Detection",

@@ -47,7 +47,7 @@
         <a class="nav-l2-title" href="../../../marketplace-dispatch/routing-eta/index.html">Routing, ETA &amp; Navigation</a>
         <div class="nav-l3-list">
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-01/index.html" title="Route Generation and Turn-by-Turn Navigation Delivery">MM-MD-RO-01 Route Generation and Turn-by-Turn Navig…</a>
-          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with DeepETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
+          <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-02/index.html" title="ETA Prediction and Residual Correction with AlphaETA">MM-MD-RO-02 ETA Prediction and Residual Correction …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-03/index.html" title="Pickup Point Selection and Complex Venue Handling">MM-MD-RO-03 Pickup Point Selection and Complex Venu…</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-04/index.html" title="Traffic Incident Ingestion and Dynamic Rerouting">MM-MD-RO-04 Traffic Incident Ingestion and Dynamic …</a>
           <a class="nav-l3" href="../../../marketplace-dispatch/routing-eta/mm-md-ro-05/index.html" title="ETA Accuracy Monitoring and Model Drift Detection">MM-MD-RO-05 ETA Accuracy Monitoring and Model Drift…</a>
@@ -775,7 +775,7 @@
           <span class="pid-badge tier-2">AV</span>
           MM-AV-SV-01 &mdash; Disengagement Capture, Classification and Root Cause Analysis
         </h1>
-        <p>This process documents the disengagement capture, classification, and root cause analysis for Waymo's autonomous ride-hail operations. It focuses on identifying instances where human intervention was required during vehicle operation.</p>
+        <p>This process documents the disengagement capture, classification, and root cause analysis for Alpha AV's autonomous ride-hail operations. It focuses on identifying instances where human intervention was required during vehicle operation.</p>
         <p class="badge-row"><span class="conf-badge conf-sparse" title="Public sourcing for this area is genuinely thin. Detail is deliberately limited rather than invented.">Sparse sourcing</span>
            <span class="tier-badge">Archetype-Specific Operations</span></p>
       </div>
@@ -805,8 +805,8 @@
             <tr><th>L3 Name</th><td>Disengagement Capture, Classification and Root Cause Analysis</td></tr>
             <tr><th>Trigger</th><td>A disengagement event occurs during an autonomous ride-hail trip.</td></tr>
             <tr><th>Outcome</th><td>Successful completion produces a detailed report outlining the disengagement event, its classification, and the identified root cause, along with recommendations for corrective actions.</td></tr>
-            <tr><th>Archetype Variation</th><td>This process is specific to Waymo's autonomous ride-hail operations. It differs from other archetypes as it involves driverless vehicles operating in urban environments with varying levels of complexity.</td></tr>
-            <tr><th>Systems</th><td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span> <span class="sys-tag sys-other">Simulation City (Waymo (internal))</span> <span class="sys-tag sys-other">Castle (Waymo (internal))</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span></td></tr>
+            <tr><th>Archetype Variation</th><td>This process is specific to Alpha AV's autonomous ride-hail operations. It differs from other archetypes as it involves driverless vehicles operating in urban environments with varying levels of complexity.</td></tr>
+            <tr><th>Systems</th><td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span> <span class="sys-tag sys-other">Simulation City (Alpha AV (internal))</span> <span class="sys-tag sys-other">Castle (Alpha AV (internal))</span> <span class="sys-tag sys-reg">CA DMV Autonomous Vehicle Disengagement Report</span></td></tr>
           </table>
         </div>
       </div>
@@ -840,7 +840,7 @@
           <td class="step-num">1.2</td>
           <td>Classify Disengagement Type</td>
           <td>Safety Case Engineer</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Disengagement event report</td>
           <td>Disengagement classification report</td>
           <td>N/A</td>
@@ -876,7 +876,7 @@
           <td class="step-num">3.1</td>
           <td>Conduct Root Cause Analysis</td>
           <td>Systems Safety Lead</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Disengagement classification report, sensor log analysis report</td>
           <td>Root cause analysis report</td>
           <td>N/A</td>
@@ -936,7 +936,7 @@
           <td class="step-num">5.2</td>
           <td>Monitor Post-Implementation Impact</td>
           <td>Safety Case Engineer</td>
-          <td><span class="sys-tag sys-other">Carcraft (Waymo (internal))</span></td>
+          <td><span class="sys-tag sys-other">AlphaSim (Alpha AV (internal))</span></td>
           <td>Corrective action plan</td>
           <td>Impact analysis report</td>
           <td>Disengagements per mile / per 1,000 miles (rate) [pattern]</td>
@@ -954,7 +954,7 @@
         <div class="card-header">&#x1F4CA; KPIs &amp; Risk Register</div>
         <div class="card-body">
           <p class="mb-8"><strong>KPIs</strong></p>
-          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Waymo AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span></div>
+          <div class="kpi-list mb-8"><span class="kpi-pill">Disengagements per mile / per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Remote assistance events per 1,000 miles (rate) [pattern]</span> <span class="kpi-pill">Rider-only mile share (%) [pattern]</span> <span class="kpi-pill">Fleet availability / vehicles in revenue service (count) [measured] = ~2,500 Alpha AV AVs as of Nov 2025, expanding toward 3,500+</span> <span class="kpi-pill">Geofence coverage area (sq miles) [measured] = Nashville launched at a 60-square-mile service area</span></div>
           <p class="mb-8 mt-16"><strong>Key Risks</strong></p>
           <div class="kpi-list"><span class="risk-pill">Regulatory non-compliance due to incomplete disengagement reporting.</span> <span class="risk-pill">Safety risks from undiagnosed software issues leading to frequent disengagements.</span> <span class="risk-pill">Operational disruptions caused by prolonged analysis and corrective action implementation.</span> <span class="risk-pill">Commercial impact from high disengagement rates affecting rider trust and service availability.</span> <span class="risk-pill">Technical challenges in interpreting complex sensor data for accurate root cause analysis.</span></div>
           <p class="mb-8 mt-16"><strong>Swim Lanes</strong></p><div class="kpi-list"><span class="lane-pill">Safety Case Engineer &middot; 1.1, 1.2, 4.1</span> <span class="lane-pill">AV Depot Technician &middot; 2.1</span> <span class="lane-pill">Autonomous Specialist &middot; 2.2</span> <span class="lane-pill">Systems Safety Lead &middot; 3.1</span> <span class="lane-pill">Remote Assistance Operator &middot; 3.2</span> <span class="lane-pill">Regulatory Affairs Manager - AV &middot; 4.2</span> <span class="lane-pill">AV Deployment Manager &middot; 5.1</span> <span class="lane-pill">Safety Case Engineer &middot; 5.2</span></div>
@@ -962,7 +962,7 @@
       </div>
 
       <footer class="wiki-footer">
-        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by Uber, Lyft, Waymo, DoorDash, Bird, Lime, Bolt, Joby Aviation, Archer Aviation, Wisk, Zipline, Wing, or Amazon &mdash; illustrative of mobility and micromobility industry archetypes.</p>
+        <p>Independently compiled from public sources. Not affiliated with, sponsored by, or endorsed by any company &mdash; illustrative of mobility and micromobility industry archetypes.</p>
         <p class="footer-meta">Generated 2026-09-12
            &bull; template v1.0.0</p>
       </footer>
