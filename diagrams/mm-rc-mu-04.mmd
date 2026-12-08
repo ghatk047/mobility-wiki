@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Notification]
+    Start([Start]) --> NotifyRAD[Notify Regulatory Affairs Director\nPopulus Mobility Manager]
+    NotifyRAD --> AssessImpact[Assess Breach Impact\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Plan Development]
+    AssessImpact --> DevRemPlan[Develop Remediation Plan\nJoyride Fleet Management Dashboard]
+    DevRemPlan --> NotifyCityReg[Notify City Regulatory Body\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Implementation]
+    NotifyCityReg --> ImplementActions[Implement Remediation Actions\nJoyride Fleet Management Dashboard]
+    ImplementActions --> MonitorProgress[Monitor Remediation Progress\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Review and Reporting]
+    MonitorProgress --> ReviewEffectiveness[Review Remediation Effectiveness\nJoyride Fleet Management Dashboard]
+    ReviewEffectiveness --> ReportCityReg[Report to City Regulatory Body\nPopulus Mobility Manager]
+  end
+
+  subgraph P5[Phase 5: Penalty Assessment]
+    ReportCityReg --> AssessPenalties[Assess Penalties and Fines\nJoyride Fleet Management Dashboard]
+    AssessPenalties --> PayFines[Pay Penalties and Fines\nStripe Connect]
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    NotifyRAD --> Reject([Reject])
+    AssessImpact --> Hold([Hold])
+    DevRemPlan --> Escalate([Escalate])
+    ImplementActions --> Suspend([Suspend])
+    MonitorProgress --> RetryMonitor[Retry Monitoring\nJoyride Fleet Management Dashboard]
+    ReviewEffectiveness --> RetryReview[Retry Review\nJoyride Fleet Management Dashboard]
+    AssessPenalties --> RetryAssessment[Retry Assessment\nJoyride Fleet Management Dashboard]
+  end
+
+  Hold --> Start
+  Escalate --> NotifyRAD
+  Suspend --> ImplementActions
+  RetryMonitor --> MonitorProgress
+  RetryReview --> ReviewEffectiveness
+  RetryAssessment --> AssessPenalties
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Suspend fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+
+  style AssessImpact fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DevRemPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ImplementActions fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorProgress fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReviewEffectiveness fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssessPenalties fill:#10b3c6,color:#fff,stroke:#10b3c6

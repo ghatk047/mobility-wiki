@@ -11,17 +11,17 @@ flowchart TB
 
   subgraph MATCHING["📋 Matching and Dispatch"]
     direction TB
-    UberMichelangelo["Uber Michelangelo\nML platform - ~400 active ML projects"]
-    UberDeepETA["Uber DeepETA\nETA residual model - 100M+ parameters"]
-    UberH3["Uber H3\nHexagonal hierarchical geospatial index"]
+    AlphaRideAlphaML["Alpha ML Platform\nML platform - ~400 active ML projects"]
+    AlphaRideAlphaETA["Alpha Ride AlphaETA\nETA residual model - 100M+ parameters"]
+    AlphaRideH3["Alpha Ride H3\nHexagonal hierarchical geospatial index"]
     HotIndexUpdater["Hot-index updater / map-matching service\nConsumes location events, map-snaps points, converts to H3 cell"]
-    MichelangeloOnlinePredictionService["Michelangelo Online Prediction Service\nLow-latency model serving used by ETA, matching, fraud and Eats ranking"]
+    AlphaMLOnlinePredictionService["Alpha ML Platform Online Prediction Service\nLow-latency model serving used by ETA, matching, fraud and Eats ranking"]
   end
 
   subgraph PRICING["💰 Pricing"]
     direction TB
-    UberPricingEngine["Uber Pricing Engine\nDynamic pricing - surge pricing - demand-based pricing"]
-    LyftPricingModel["Lyft Pricing Model\nRevenue-driven pricing - fare optimization"]
+    AlphaRidePricingEngine["Alpha Ride Pricing Engine\nDynamic pricing - surge pricing - demand-based pricing"]
+    AlphaRidePartnerPricingModel["Alpha Ride Partner Pricing Model\nRevenue-driven pricing - fare optimization"]
   end
 
   subgraph PAYMENTS["💳 Payments"]
@@ -40,10 +40,10 @@ flowchart TB
 
   subgraph AVSTRATEGY["🚗 Autonomous Vehicle Strategy"]
     direction TB
-    WaymoAVStrategy["Waymo LLC\nAutonomous vehicle strategy - ~30 AV partners"]
-    UberAVPartnership["Uber Technologies, Inc.\nPartnership-led AV strategy - targeting robotaxi availability in 15 cities by end of 2026"]
-    LyftAVStrategy["Lyft, Inc.\nStated willingness to purchase thousands of AVs outright; adding Waymo vehicles to the Lyft app"]
-    DoorDashAutonomy["DoorDash, Inc.\nLaunched Dot - autonomous delivery robot; partners with Serve Robotics for sidewalk delivery; launched DoorDash Air"]
+    AlphaAVAVStrategy["Alpha AV LLC\nAutonomous vehicle strategy - ~30 AV partners"]
+    AlphaRideAVPartnership["Alpha Ride Technologies, Inc.\nPartnership-led AV strategy - targeting robotaxi availability in 15 cities by end of 2026"]
+    AlphaRidePartnerAVStrategy["Alpha Ride Partner, Inc.\nStated willingness to purchase thousands of AVs outright; adding Alpha AV vehicles to the Alpha Ride Partner app"]
+    AlphaDeliveryAutonomy["Alpha Delivery, Inc.\nLaunched Dot - autonomous delivery robot; partners with Serve Robotics for sidewalk delivery; launched Alpha Delivery Air"]
   end
 
   subgraph MDSAPI["🌐 Mobility Data Specification API"]
@@ -55,28 +55,28 @@ flowchart TB
 
   subgraph DELIVERYPLATFORM["🚚 Delivery Platform"]
     direction TB
-    DoorDashAutonomousDeliveryPlatform["DoorDash Autonomous Delivery Platform\nOrchestration layer routing orders across couriers, robots and drones"]
-    ServeRobotics["Serve Robotics\nThird-party sidewalk delivery robots integrated into the DoorDash marketplace"]
-    DoorDashDot["DoorDash Dot\nAutonomous delivery robot - up to 20 mph, operates in bike lanes, roads and sidewalks"]
-    DoorDashAir["DoorDash Air\nIn-house drone delivery operation under its own FAA Part 135 air carrier certificate"]
+    AlphaDeliveryAutonomousDeliveryPlatform["Alpha Autonomous Delivery Platform\nOrchestration layer routing orders across couriers, robots and drones"]
+    ServeRobotics["Serve Robotics\nThird-party sidewalk delivery robots integrated into the Alpha Delivery marketplace"]
+    AlphaDeliveryDot["Alpha Delivery Dot\nAutonomous delivery robot - up to 20 mph, operates in bike lanes, roads and sidewalks"]
+    AlphaDeliveryAir["Alpha Delivery Air\nIn-house drone delivery operation under its own FAA Part 135 air carrier certificate"]
   end
 
   subgraph MICROMOBILITY["🚴‍♂️ Micromobility"]
     direction TB
-    BoltTechnology["Bolt Technology OÜ\nLargest European scooter operator by city count - AI-equipped e-scooters for compliant-riding enforcement"]
-    LimeNeutronHoldings["Lime Neutron Holdings, Inc.\nNewly public, operationally profitable, but carrying a disclosed going-concern warning"]
-    BirdThirdLaneMobility["Bird brand of Third Lane Mobility, Inc.\nRestructured post-bankruptcy; operates as a brand under a new parent"]
+    AlphaMobilityTechnology["Alpha Mobility Technology OÜ\nLargest European scooter operator by city count - AI-equipped e-scooters for compliant-riding enforcement"]
+    AlphaMicroNeutronHoldings["Alpha Micro Neutron Holdings, Inc.\nNewly public, operationally profitable, but carrying a disclosed going-concern warning"]
+    AlphaScooterThirdLaneMobility["Alpha Scooter brand of Third Lane Mobility, Inc.\nRestructured post-bankruptcy; operates as a brand under a new parent"]
   end
 
-  FAA -->|"NOTAMs - flow programs"| UberDeepETA
+  FAA -->|"NOTAMs - flow programs"| AlphaRideAlphaETA
   WX -->|"meteorological data"| HotIndexUpdater
-  OSM -->|"base map data"| UberH3
-  GMP -->|"geocoding - routing - traffic feeds"| UberMichelangelo
+  OSM -->|"base map data"| AlphaRideH3
+  GMP -->|"geocoding - routing - traffic feeds"| AlphaRideAlphaML
 
-  UberMichelangelo -->|"10M/sec at peak predictions"| MichelangeloOnlinePredictionService
-  UberDeepETA -->|"post-processes routing-engine estimates"| HotIndexUpdater
-  UberH3 -->|"driver-state sharding and supply/demand aggregation"| HotIndexUpdater
-  HotIndexUpdater -->|"writes DriverState and cell membership"| UberMichelangelo
+  AlphaRideAlphaML -->|"10M/sec at peak predictions"| AlphaMLOnlinePredictionService
+  AlphaRideAlphaETA -->|"post-processes routing-engine estimates"| HotIndexUpdater
+  AlphaRideH3 -->|"driver-state sharding and supply/demand aggregation"| HotIndexUpdater
+  HotIndexUpdater -->|"writes DriverState and cell membership"| AlphaRideAlphaML
 
   StripeConnect -->|"payment transactions"| Braintree
   Braintree -->|"card processing"| Twilio
@@ -86,12 +86,12 @@ flowchart TB
   PopulusMobilityManager -->|"city-side ingestion of real-time and historic MDS data"| RideReport
   RideReport -->|"digital policy communication to operators for compliance"| Lacuna
 
-  DoorDashAutonomousDeliveryPlatform -->|"orchestration layer routing orders"| ServeRobotics
-  ServeRobotics -->|"third-party sidewalk delivery robots"| DoorDashDot
-  DoorDashDot -->|"autonomous delivery robot"| DoorDashAir
+  AlphaDeliveryAutonomousDeliveryPlatform -->|"orchestration layer routing orders"| ServeRobotics
+  ServeRobotics -->|"third-party sidewalk delivery robots"| AlphaDeliveryDot
+  AlphaDeliveryDot -->|"autonomous delivery robot"| AlphaDeliveryAir
 
-  BoltTechnology -->|"vertically-integrated vehicle design"| LimeNeutronHoldings
-  LimeNeutronHoldings -->|"newly public, operationally profitable"| BirdThirdLaneMobility
+  AlphaMobilityTechnology -->|"vertically-integrated vehicle design"| AlphaMicroNeutronHoldings
+  AlphaMicroNeutronHoldings -->|"newly public, operationally profitable"| AlphaScooterThirdLaneMobility
 
   classDef ext fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
   classDef match fill:#fff7ed,stroke:#ea580c,color:#7c2d12
@@ -104,10 +104,10 @@ flowchart TB
   classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
 
   class FAA,WX,OSM,GMP ext
-  class UberMichelangelo,UberDeepETA,UberH3,HotIndexUpdater,MichelangeloOnlinePredictionService match
+  class AlphaRideAlphaML,AlphaRideAlphaETA,AlphaRideH3,HotIndexUpdater,AlphaMLOnlinePredictionService match
   class StripeConnect,Braintree,Twilio pay
   class Checkr,RideReport,Lacuna trust
-  class WaymoAVStrategy,UberAVPartnership,LyftAVStrategy,DoorDashAutonomy avstrat
+  class AlphaAVAVStrategy,AlphaRideAVPartnership,AlphaRidePartnerAVStrategy,AlphaDeliveryAutonomy avstrat
   class MDS20,GBFS,PopulusMobilityManager mdsapi
-  class DoorDashAutonomousDeliveryPlatform,ServeRobotics,DoorDashDot,DoorDashAir delivery
-  class BoltTechnology,LimeNeutronHoldings,BirdThirdLaneMobility micromobility
+  class AlphaDeliveryAutonomousDeliveryPlatform,ServeRobotics,AlphaDeliveryDot,AlphaDeliveryAir delivery
+  class AlphaMobilityTechnology,AlphaMicroNeutronHoldings,AlphaScooterThirdLaneMobility micromobility

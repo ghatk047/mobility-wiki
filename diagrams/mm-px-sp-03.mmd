@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Hypothesis Definition]
+    A([Start]) --> B[Define pricing hypotheses\nAlpha ML Platform]
+    B --> C{Data ingestion successful?\n95 percent completeness}
+    C -- No --> B
+    C -- Yes --> D[Develop dynamic pricing models\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Testing and Analysis]
+    D --> E[Conduct A/B testing\nAlpha Autonomous Delivery Platform, Alpha ML Platform]
+    E --> F{Test completed successfully?\n90 percent pass rate}
+    F -- No --> E
+    F -- Yes --> G[Analyze test results\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Model Adjustment and Deployment]
+    G --> H{Strategy generated?\nProjected utilisation above target?}
+    H -- No --> G
+    H -- Yes --> I[Adjust pricing models\nAlpha Autonomous Delivery Platform, Alpha ML Platform]
+    I --> J[Deploy pricing models\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Performance Monitoring and Impact Evaluation]
+    J --> K{Performance monitored?\nWithin tolerance band?}
+    K -- No --> J
+    K -- Yes --> L[Monitor performance\nAlpha Autonomous Delivery Platform, Alpha ML Platform]
+    L --> M{Impact evaluated?\nExceeds expected impact?}
+    M -- No --> L
+    M -- Yes --> N[Evaluate impact\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Iteration and Refinement]
+    N --> O{Iteration required?\nSupply gap closed below 10 percent?}
+    O -- No --> N
+    O -- Yes --> P[Iterate and refine models\nAlpha Autonomous Delivery Platform, Alpha ML Platform]
+    P --> Q[Document findings\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Exception Handling and Escalation]
+    Q --> R{Exception encountered?\nFails to meet target?}
+    R -- No --> Q
+    R -- Yes --> S([Escalate])
+  end
+
+  A --> C
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

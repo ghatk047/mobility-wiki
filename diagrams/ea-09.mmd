@@ -1,0 +1,93 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph EXT["🌐 External Feeds"]
+    direction LR
+    FAA["FAA SWIM\nNOTAMs - TFRs - Slots"]
+    WX["Jeppesen WSI\nWeather - Winds - SIGMETs"]
+  end
+
+  subgraph ORDER_ELIGIBILITY["📋 Order Eligibility"]
+    direction TB
+    ALPHADRONE_ORDER["Alpha Drone Platform 2\nOrder processing - Payload validation"]
+    AMZN_ORDER["Amazon MK30\nOrder processing - Payload validation"]
+    ALPHADRONEDELIVERY_ORDER["Alpha Drone Delivery Aviation LLC\nOrder processing - Payload validation"]
+  end
+
+  subgraph BVLOS_DECONFLICTION["🔒 BVLOS Deconfliction"]
+    direction TB
+    FAA_BVLOS["FAA Part 107\nBVLOS waiver management - Strategic deconfliction"]
+    USS["UAS Service Supplier USS\nStrategic coordination - Conflict detection"]
+    ASTM_USS["ASTM F3548-21\nUTM interoperability - Safety case"]
+  end
+
+  subgraph FLIGHT_PLANNING["✈️ Flight Planning"]
+    direction TB
+    FP_ALPHADRONE["Alpha Drone Platform 2\nFlight plan generation - Route optimization"]
+    FP_AMZN["Amazon MK30\nFlight plan generation - Route optimization"]
+    FP_ALPHADRONEDELIVERY["Alpha Drone Delivery Aviation LLC\nFlight plan generation - Route optimization"]
+  end
+
+  subgraph NOC["🖥 Operations Control"]
+    direction TB
+    SCOUT_ALPHADRONE["Alpha Drone Platform 2\nFlight watch - Gate control"]
+    SCOUT_AMZN["Amazon MK30\nFlight watch - Gate control"]
+    SCOUT_ALPHADRONEDELIVERY["Alpha Drone Delivery Aviation LLC\nFlight watch - Gate control"]
+  end
+
+  subgraph HANDOFF["📦 Package Handoff"]
+    direction TB
+    HANDOFF_ALPHADRONE["Alpha Drone Platform 2\nPackage delivery - Nest operations"]
+    HANDOFF_AMZN["Amazon MK30\nPackage delivery - Nest operations"]
+    HANDOFF_ALPHADRONEDELIVERY["Alpha Drone Delivery Aviation LLC\nPackage delivery - Nest operations"]
+  end
+
+  subgraph REGULATORY_COMPLIANCE["📜 Regulatory Compliance"]
+    direction TB
+    BVLOS_MANAGER["BVLOS Compliance Manager\nRegulatory oversight - Waiver coordination"]
+    FAA_PART135["FAA Part 135\nAir carrier operations - Compliance monitoring"]
+  end
+
+  WX -->|"meteorological data"| SCOUT_ALPHADRONE
+  WX -->|"meteorological data"| SCOUT_AMZN
+  WX -->|"meteorological data"| SCOUT_ALPHADRONEDELIVERY
+
+  FAA -->|"NOTAMs - flow programs"| FP_ALPHADRONE
+  FAA -->|"NOTAMs - flow programs"| FP_AMZN
+  FAA -->|"NOTAMs - flow programs"| FP_ALPHADRONEDELIVERY
+
+  ALPHADRONE_ORDER -->|"order details"| FP_ALPHADRONE
+  AMZN_ORDER -->|"order details"| FP_AMZN
+  ALPHADRONEDELIVERY_ORDER -->|"order details"| FP_ALPHADRONEDELIVERY
+
+  FP_ALPHADRONE -->|"flight plan"| SCOUT_ALPHADRONE
+  FP_AMZN -->|"flight plan"| SCOUT_AMZN
+  FP_ALPHADRONEDELIVERY -->|"flight plan"| SCOUT_ALPHADRONEDELIVERY
+
+  SCOUT_ALPHADRONE -->|"flight status"| HANDOFF_ALPHADRONE
+  SCOUT_AMZN -->|"flight status"| HANDOFF_AMZN
+  SCOUT_ALPHADRONEDELIVERY -->|"flight status"| HANDOFF_ALPHADRONEDELIVERY
+
+  FAA_BVLOS -->|"waiver approval"| USS
+  ASTM_USS -->|"strategic deconfliction"| BVLOS_MANAGER
+
+  classDef ext fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef order_eligibility fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef bvlos_deconfliction fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef flight_planning fill:#f8fafc,stroke:#94a3b8,color:#64748b
+  classDef noc fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef handoff fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef regulatory_compliance fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+
+  class FAA,WX ext
+  class ALPHADRONE_ORDER,AMZN_ORDER,ALPHADRONEDELIVERY_ORDER order_eligibility
+  class FAA_BVLOS,USS,ASTM_USS bvlos_deconfliction
+  class FP_ALPHADRONE,FP_AMZN,FP_ALPHADRONEDELIVERY flight_planning
+  class SCOUT_ALPHADRONE,SCOUT_AMZN,SCOUT_ALPHADRONEDELIVERY noc
+  class HANDOFF_ALPHADRONE,HANDOFF_AMZN,HANDOFF_ALPHADRONEDELIVERY handoff
+  class BVLOS_MANAGER,FAA_PART135 regulatory_compliance
+
+  class FAA_BVLOS sparse
+  class USS sparse
+  class ASTM_USS sparse

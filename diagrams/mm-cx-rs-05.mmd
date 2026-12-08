@@ -1,0 +1,68 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Support]
+    Start([Start]) --> TicketCreation[Initial Support Ticket Creation\nZendesk]
+    TicketCreation --> IssueClassification[Issue Classification and Routing\nZendesk]
+  end
+
+  subgraph P2[Phase 2: Data Collection]
+    IssueClassification --> DataCollection[Data Collection and Analysis\nSnowflake]
+    DataCollection --> PolicyReview[Policy Review and Decision\nWorkday HCM]
+  end
+
+  subgraph P3[Phase 3: Credit Adjustment]
+    PolicyReview --> CreditAdjustment[Credit Adjustment Processing\nStripe Connect]
+    CreditAdjustment --> CustomerNotification[Customer Notification\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Abuse Control]
+    CustomerNotification --> AbuseControl[Abuse Control Review\nPopulus Mobility Manager]
+    AbuseControl --> AbuseReporting[Abuse Reporting and Action\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Post-Resolution]
+    AbuseReporting --> PostResolution[Post-Resolution Follow-up\nZendesk]
+    PostResolution --> ContinuousImprovement[Continuous Improvement Feedback Loop\nDatabricks]
+  end
+
+  subgraph P6[Phase 6: Final Review]
+    ContinuousImprovement --> FinalReview[Final Review and Approval\nWorkday HCM]
+    FinalReview --> End([End])
+  end
+
+  TicketCreation --> Decision1{Ticket creation successful?}
+  Decision1 -- No --> Exception1([Reject])
+  IssueClassification --> Decision2{Issue classified correctly?}
+  Decision2 -- No --> Exception1
+  DataCollection --> Decision3{Data completeness above 90%?}
+  Decision3 -- No --> DataRefill[Backfill missing data\nSnowflake]
+  DataRefill --> DataCollection
+  PolicyReview --> Decision4{Policy review approved?}
+  Decision4 -- No --> ReassignPolicy[Reassign policy review\nWorkday HCM]
+  ReassignPolicy --> PolicyReview
+  CreditAdjustment --> Decision5{Credit adjustment processed successfully?}
+  Decision5 -- No --> Exception2([Escalate])
+  CustomerNotification --> Decision6{Customer notified successfully?}
+  Decision6 -- No --> Exception2
+  AbuseControl --> Decision7{Abuse control review passed?}
+  Decision7 -- No --> ReassignReview[Reassign abuse review\nPopulus Mobility Manager]
+  ReassignReview --> AbuseControl
+  PostResolution --> Decision8{Post-resolution follow-up completed?}
+  Decision8 -- No --> Exception3([Hold])
+  ContinuousImprovement --> Decision9{Feedback loop generated successfully?}
+  Decision9 -- No --> Exception3
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Decision1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision8 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision9 fill:#10b3c6,color:#fff,stroke:#10b3c6

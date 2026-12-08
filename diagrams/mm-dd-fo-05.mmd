@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Anomaly Detection]
+    Start([Start]) --> A[Anomaly detection\nOperator-internal fleet orchestration platforms]
+    A --> B{Anomaly detected?}
+    B -- No --> End([End])
+    B -- Yes --> C[Initiate Return-to-Nest Command\nFAA Part 107 FAA]
+  end
+
+  subgraph P2[Phase 2: Monitor Flight Path]
+    C --> D[Monitor Flight Path\nFAA Part 107 FAA]
+    D --> E{Flight path within tolerance?}
+    E -- No --> F[Reassess flight path\nOperator-internal fleet orchestration platforms]
+    F --> D
+    E -- Yes --> G[Update Nest Operations\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P3[Phase 3: Assess Drone Condition]
+    G --> H[Assess Drone Condition\nOperator-internal fleet orchestration platforms]
+    H --> I{Drone condition above threshold?}
+    I -- No --> J[Schedule Repairs or Maintenance\nOperator-internal fleet orchestration platforms]
+    J --> K[Monitor repair progress\nOperator-internal fleet orchestration platforms]
+    K --> L{Repair complete?}
+    L -- No --> H
+    L -- Yes --> M[Update Regulatory Compliance\nFAA Part 107 FAA]
+  end
+
+  subgraph P4[Phase 4: Notify Stakeholders]
+    M --> N{Regulatory update approved?}
+    N -- No --> O[Escalate to BVLOS Compliance Manager\nOperator-internal fleet orchestration platforms]
+    O --> M
+    N -- Yes --> P[Notify Stakeholders\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P5[Phase 5: Review Incident]
+    P --> Q[Review Incident\nOperator-internal fleet orchestration platforms]
+    Q --> R{Incident reviewed and understood?}
+    R -- No --> S[Reinvestigate incident\nOperator-internal fleet orchestration platforms]
+    S --> Q
+    R -- Yes --> T[Implement Preventive Measures\nOperator-internal fleet orchestration platforms]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

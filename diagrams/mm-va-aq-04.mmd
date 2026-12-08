@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Market Demand Analysis]
+    A([Start]) --> B[Market demand analysis\nSnowflake]
+    B --> C{Demand above threshold?}
+    C -- Yes --> D[Regulatory compliance review\nRide Report]
+    C -- No --> BACKFILL1[Adjust demand forecast\nDatabricks]
+    BACKFILL1 --> B
+  end
+
+  subgraph P2[Phase 2: Regulatory Compliance Review]
+    D --> E{Compliance with UN 38.3?}
+    E -- Yes --> F[Capital allocation planning\nNetSuite]
+    E -- No --> REJECT1([Reject])
+  end
+
+  subgraph P3[Phase 3: Capital Allocation Planning]
+    F --> G{Allocation within budget?}
+    G -- Yes --> H[Fleet sizing determination\nDatabricks]
+    G -- No --> BACKFILL2[Adjust capital allocation\nNetSuite]
+    BACKFILL2 --> F
+  end
+
+  subgraph P4[Phase 4: Fleet Sizing Determination]
+    H --> I{Sized fleet above target?}
+    I -- Yes --> J[Supplier selection\nSalesforce]
+    I -- No --> REJECT1
+  end
+
+  subgraph P5[Phase 5: Supplier Selection]
+    J --> K{Selection approved by committee?}
+    K -- Yes --> L[Vehicle procurement\nKubernetes]
+    K -- No --> BACKFILL3[Re-evaluate supplier criteria\nSalesforce]
+    BACKFILL3 --> J
+  end
+
+  subgraph P6[Phase 6: Vehicle Procurement and Integration]
+    L --> M{Procurement successful?}
+    M -- Yes --> N[Vehicle integration\nJoyride Fleet Management Dashboard]
+    M -- No --> REJECT1
+    N --> O{Integration complete?}
+    O -- Yes --> P[Fleet deployment planning\nPopulus Mobility Manager]
+    O -- No --> BACKFILL4[Re-integrate vehicle\nJoyride Fleet Management Dashboard]
+    BACKFILL4 --> N
+  end
+
+  subgraph P7[Phase 7: Deployment and Monitoring]
+    P --> Q{Deployment successful?}
+    Q -- Yes --> R[Monitoring and adjustment\nSnowflake]
+    Q -- No --> REJECT1
+    R --> S{Adjustments within tolerance?}
+    S -- Yes --> T[Feedback loop\nZendesk]
+    S -- No --> BACKFILL5[Re-evaluate monitoring parameters\nSnowflake]
+    BACKFILL5 --> R
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJECT1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

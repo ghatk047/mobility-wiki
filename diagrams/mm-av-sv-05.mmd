@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Incident Scenarios]
+    A([Start]) --> B[Define Incident Scenarios\nAlphaSim]
+    B --> C{Scenarios defined?}
+    C -- Yes --> D[Configure Simulation Environment\nSimulation City]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Configure Simulation Environment]
+    D --> F{Configuration successful?}
+    F -- Yes --> G[Run Simulation Tests\nSimulation City]
+    F -- No --> E
+  end
+
+  subgraph P3[Phase 3: Run Simulation Tests]
+    G --> H{Tests completed successfully?}
+    H -- Yes --> I[Analyze Test Results\nAlphaSim]
+    H -- No --> J([Hold])
+  end
+
+  subgraph P4[Phase 4: Analyze Test Results]
+    I --> K{Results within tolerance?}
+    K -- Yes --> L[Update Safety Case Documentation\nAlphaSim]
+    K -- No --> J
+  end
+
+  subgraph P5[Phase 5: Update and Review Documentation]
+    L --> M[Review with Regulatory Affairs Manager\nAlphaSim]
+    M --> N{Approval received?}
+    N -- Yes --> O[Implement Changes to AV Software\nProduction AV software stack]
+    N -- No --> J
+  end
+
+  subgraph P6[Phase 6: Field Testing and Reporting]
+    O --> P[Conduct Field Testing\nCastle]
+    P --> Q{Field testing successful?}
+    Q -- Yes --> R[Prepare Disengagement Report\nCA DMV Autonomous Vehicle Disengagement Report]
+    Q -- No --> J
+    R --> S[Submit Report to CA DMV\nCA DMV Autonomous Vehicle Disengagement Report]
+    S --> T{Report accepted?}
+    T -- Yes --> U([End])
+    T -- No --> E
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

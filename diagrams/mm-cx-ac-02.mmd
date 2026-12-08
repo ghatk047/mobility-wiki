@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Reporting]
+    A([Start]) --> B[Receive service animal\npolicy violation report\nZendesk]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence\nDatabricks]
+    C -- Yes --> E[Publish incident to\ninternal ticketing system\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Policy Review and Verification]
+    E --> F{Policy review complete?\nwithin tolerance band?}
+    F -- No --> G[Escalate to senior manager\nZendesk]
+    F -- Yes --> H[Verify incident with\ndriver/courier\nCheckr]
+    H --> I{Verification successful?\nabove 95 percent?}
+    I -- No --> J[Reverify using alternate\nmethod\nCheckr]
+    I -- Yes --> K[Initiate corrective actions\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Corrective Actions and Training]
+    K --> L{Corrective actions successful?\nsupply gap closed below 10 percent?}
+    L -- No --> M[Re-initiate actions\nCheckr]
+    L -- Yes --> N[Train driver/courier on\nnew policy\nWorkday HCM]
+    N --> O{Training and communication\nclearance granted?\nabove target?}
+    O -- No --> P[Reschedule training\nWorkday HCM]
+    O -- Yes --> Q[Incident investigation initiated\nDatabricks]
+  end
+
+  subgraph P4[Phase 4: Incident Investigation and Policy Update]
+    Q --> R{Strategy generated?\nprojected utilisation above target?}
+    R -- No --> S[Retrigger policy review\nSnowflake]
+    R -- Yes --> T[Document findings and\nupdate policy if necessary\nSnowflake]
+    T --> U{Policy update approved?\neligible for implementation?}
+    U -- No --> V[Re-evaluate policy\nSnowflake]
+    U -- Yes --> W[Monitor and report on\npolicy effectiveness\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop and Continuous Improvement]
+    W --> X{Feedback received?\nwithin tolerance band?}
+    X -- No --> Y[Initiate corrective actions\nZendesk]
+    X -- Yes --> Z[End]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

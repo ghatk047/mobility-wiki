@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Demand Forecasting]
+    A([Start]) --> B[Demand Forecasting\nSnowflake]
+    B --> C{Forecast accuracy above\n85 percent?}
+    C -- Yes --> D[Skill Matrix Review\nZendesk]
+    C -- No --> BACKFILL1[Adjust forecast parameters\nand rerun]
+    BACKFILL1 --> B
+  end
+
+  subgraph P2[Phase 2: Scheduling Optimization]
+    D --> E[Scheduling Optimization\nKubernetes]
+    E --> F{Optimization complete?}
+    F -- Yes --> G[Workforce Deployment\nZendesk]
+    F -- No --> BACKFILL2[Adjust optimization parameters\nand rerun]
+    BACKFILL2 --> E
+  end
+
+  subgraph P3[Phase 3: Performance Monitoring]
+    G --> H[Performance Monitoring\nSnowflake]
+    H --> I{Performance within\ntolerance band?}
+    I -- Yes --> J[Escalation Handling\nZendesk]
+    I -- No --> BACKFILL3[Adjust monitoring parameters\nand rerun]
+    BACKFILL3 --> H
+  end
+
+  subgraph P4[Phase 4: Training Needs Assessment]
+    J --> K[Training Needs Assessment\nZendesk]
+    K --> L{Training needs met?}
+    L -- Yes --> M[Agent Training Scheduling\nWorkday HCM]
+    L -- No --> BACKFILL4[Adjust training parameters\nand rerun]
+    BACKFILL4 --> K
+  end
+
+  subgraph P5[Phase 5: Feedback Collection and Improvement Planning]
+    M --> N[Feedback Collection\nZendesk]
+    N --> O{Feedback received?}
+    O -- Yes --> P[Process Improvement Planning\nDatabricks]
+    O -- No --> BACKFILL5[Adjust feedback parameters\nand rerun]
+    BACKFILL5 --> N
+  end
+
+  subgraph P6[Phase 6: Outcome and End]
+    P --> Q([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL5 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

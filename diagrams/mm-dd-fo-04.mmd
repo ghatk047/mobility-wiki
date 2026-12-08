@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Monitor and Assess]
+    Start([Start]) --> MonOps[Monitor Flight Operations\nFAA Part 107]
+    MonOps --> AssWeather[Assess Weather Conditions\nFAA Part 107]
+    AssWeather --> DecWeather{Weather conditions suitable?}
+    DecWeather -- No --> RejWeather([Reject])
+    DecWeather -- Yes --> ReqWaiver[Request BVLOS Waiver\nFAA Part 107]
+  end
+
+  subgraph P2[Phase 2: Coordination and Supervision]
+    ReqWaiver --> DecWaiver{BVLOS waiver approved?}
+    DecWaiver -- No --> RejWeather
+    DecWaiver -- Yes --> CoorAirspace[Coordinate Airspace Usage\nASTM F3548-21]
+    CoorAirspace --> DecAirspace{Airspace coordination successful?}
+    DecAirspace -- No --> RejWeather
+    DecAirspace -- Yes --> SupervisePilots[Supervise Remote Pilots\nFAA Part 107]
+  end
+
+  subgraph P3[Phase 3: Inventory and Management]
+    SupervisePilots --> DecPilot{Remote pilot supervision effective?}
+    DecPilot -- No --> RejWeather
+    DecPilot -- Yes --> ManageInventory[Manage Aircraft Inventory\nOperator-internal fleet orchestration platforms]
+    ManageInventory --> DecInventory{Aircraft inventory within threshold?}
+    DecInventory -- No --> ManageInventory
+    DecInventory -- Yes --> PostFlightReview[Conduct Post-Flight Review\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P4[Phase 4: Update and Ensure]
+    PostFlightReview --> DecPostFlight{Post-flight review completed?}
+    DecPostFlight -- No --> ManageInventory
+    DecPostFlight -- Yes --> UpdateFlightPlans[Update Flight Plans\nOperator-internal fleet orchestration platforms]
+    UpdateFlightPlans --> DecFlightPlan{Flight plans updated successfully?}
+    DecFlightPlan -- No --> PostFlightReview
+    DecFlightPlan -- Yes --> EnsureNestOps[Ensure Nest Operations\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P5[Phase 5: Maintenance and Monitor]
+    EnsureNestOps --> DecNestOps{Nest operations ensured?}
+    DecNestOps -- No --> RejWeather
+    DecNestOps -- Yes --> MonitorUAS[Monitor UAS Maintenance\nOperator-internal fleet orchestration platforms]
+    MonitorUAS --> DecMaintenance{UAS maintenance compliant?}
+    DecMaintenance -- No --> EnsureNestOps
+    DecMaintenance -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RejWeather fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecWeather fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecWaiver fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecAirspace fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPilot fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecInventory fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPostFlight fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecFlightPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecNestOps fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecMaintenance fill:#10b3c6,color:#fff,stroke:#10b3c6

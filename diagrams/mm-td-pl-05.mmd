@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    A([Start]) --> B[Vulnerability Detection\nJoyride Fleet Management Dashboard]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> BACKFILL[Vbackfill from last known state\nand flag degraded confidence\nJoyride Fleet Management Dashboard]
+    C -- Yes --> D[Vulnerability Prioritization\nJoyride Fleet Management Dashboard]
+    D --> E{Projected utilisation above\ntarget?\nabove 80 percent?}
+    E -- No --> F[Re-evaluate and adjust\nstrategy\nJoyride Fleet Management Dashboard]
+    E -- Yes --> G[Patch Development\nAlpha Mobility in-house e-bike platform]
+  end
+
+  subgraph P2[Phase 2: Patch Development]
+    G --> H[Patch Development\nAlpha Mobility in-house e-bike platform]
+    H --> I{Supply gap closed below\n10 percent?\nbelow 5 percent?}
+    I -- No --> J[Re-evaluate and adjust\nsupply gap\nAlpha Mobility in-house e-bike platform]
+    I -- Yes --> K[Patch Testing\nAlpha Mobility in-house e-bike platform]
+  end
+
+  subgraph P3[Phase 3: Patch Testing]
+    K --> L{Forecast error within\ntolerance band?\nwithin ±5%?}
+    L -- No --> M[Retrain model and fall back to baseline\nAlpha Mobility in-house e-bike platform]
+    L -- Yes --> N[Patch Deployment Planning\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Patch Deployment]
+    N --> O[Patch Deployment Execution\nJoyride Fleet Management Dashboard]
+    O --> P{Deployment successful?\nabove 90 percent?}
+    P -- No --> Q[Re-deploy and fix issues\nJoyride Fleet Management Dashboard]
+    P -- Yes --> R[Post-Deployment Monitoring\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Post-Monitoring Response]
+    R --> S{Incidents resolved?\nbelow 10 percent?}
+    S -- No --> T[Incident Response\nJoyride Fleet Management Dashboard]
+    S -- Yes --> U[Patch Documentation\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    U --> V{Improvements implemented?\nabove 70 percent?}
+    V -- No --> W[Re-evaluate and adjust\nprocess\nJoyride Fleet Management Dashboard]
+    V -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

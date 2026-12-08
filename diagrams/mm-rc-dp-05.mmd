@@ -1,0 +1,71 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulation Identification]
+    A([Start]) --> B[Identify relevant regulations\nCPUC Decision 18-05-043]
+    B --> C{Regulations identified?\nabove threshold?}
+    C -- No --> B
+    C -- Yes --> D[Audit data for\ncompliance California Vehicle Code 38750]
+  end
+
+  subgraph P2[Phase 2: Privacy Assessment]
+    D --> E[Assess data privacy implications\nCalifornia AB 5 Labor Code 2775]
+    E --> F{Privacy risks detected?\nbelow tolerance band?}
+    F -- No --> E
+    F -- Yes --> G[Develop data transfer protocols\nMDS 2.0]
+  end
+
+  subgraph P3[Phase 3: Protocol Development and Permission Obtaining]
+    G --> H[Develop data transfer protocols\nStripe Connect, Braintree, Twilio]
+    H --> I{Protocols developed?\nabove threshold?}
+    I -- No --> H
+    I -- Yes --> J[Obtain necessary permissions\nclearly defined boundaries]
+    J --> K{Permissions obtained?\nwithin cap?}
+    K -- No --> J
+    K -- Yes --> L[Monitor data transfer compliance\nMDS 2.0]
+  end
+
+  subgraph P4[Phase 4: Mechanism Implementation and Compliance Monitoring]
+    L --> M[Implement data transfer mechanisms\nBraintree, Twilio]
+    M --> N{Mechanisms implemented?\nabove threshold?}
+    N -- No --> M
+    N -- Yes --> O[Monitor data transfer compliance\nMDS 2.0]
+    O --> P{Compliance breached?\nthreshold exceeded?}
+    P -- No --> O
+    P -- Yes --> Q([Escalate])
+  end
+
+  subgraph P5[Phase 5: Protocol and Permission Review]
+    Q --> R[Update data transfer protocols\nMDS 2.0]
+    R --> S{Protocol updates approved?\nabove threshold?}
+    S -- No --> R
+    S -- Yes --> T[Review and revise permissions\nclearly defined boundaries]
+    T --> U{Permissions revised?\neligible for renewal?}
+    U -- No --> T
+    U -- Yes --> V([End])
+  end
+
+  subgraph P6[Phase 6: Audits and Reporting]
+    V --> W[Conduct audits and inspections\nCPUC Decision 18-05-043]
+    W --> X{Audits completed?\nabove threshold?}
+    X -- No --> W
+    X -- Yes --> Y[Report findings to stakeholders\nMDS 2.0]
+    Y --> Z([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

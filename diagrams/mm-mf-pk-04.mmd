@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Report Intake]
+    Start([Start]) --> NodeA[Report Intake\nRide Report]
+    NodeA --> DecA{Improper parking reported?\nabove threshold?}
+    DecA -- No --> NodeB[Initial Assessment\nPopulus Mobility Manager]
+    DecA -- Yes --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Initial Assessment]
+    NodeB --> DecB{Assessment complete?\nwithin tolerance band?}
+    DecB -- No --> NodeC[Dispatch Field Mechanic\nJoyride Fleet Management Dashboard]
+    DecB -- Yes --> Rej1
+  end
+
+  subgraph P3[Phase 3: Field Response]
+    NodeC --> NodeD[Vehicle Retrieval\nJoyride Fleet Management Dashboard]
+    NodeD --> DecD{Vehicle retrieved?\nwithin time limit?}
+    DecD -- No --> NodeC
+    DecD -- Yes --> NodeE[Update MDS Feed\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Notification and Review]
+    NodeE --> NodeF[Notify Reporting Party\nRide Report]
+    NodeF --> NodeG[Review and Report\nRide Report]
+    NodeG --> DecG{Review complete?\nwithin deadline?}
+    DecG -- No --> NodeF
+    DecG -- Yes --> NodeH[Post-Resolution Review\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Post-Resolution]
+    NodeH --> DecH{Resolution complete?\nbelow rework threshold?}
+    DecH -- No --> NodeD
+    DecH -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6

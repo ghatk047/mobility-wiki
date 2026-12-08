@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    Start([Start]) --> ING[Ingest data from MDS/GBFS feeds\nPopulus Mobility Manager]
+    ING --> QUAL{Feed completeness above 95 percent?}
+    QUAL -- No --> BACKFILL[Backfill missing data points\nand flag degraded confidence]
+    BACKFILL --> ING
+    QUAL -- Yes --> GRID[Generate grid usage report\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Grid Usage Analysis]
+    GRID --> ANALYSE[Analyse grid usage report\nSnowflake]
+    ANALYSE --> USAGE{Grid utilisation above target?}
+    USAGE -- No --> ADJUST[Adjust grid parameters\nJoyride Fleet Management Dashboard]
+    ADJUST --> GRID
+    USAGE -- Yes --> DEMAND[Demand Charge Analysis\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Load Balancing Strategy]
+    DEMAND --> STRATEGY[Develop load balancing strategy\nJoyride Fleet Management Dashboard]
+    STRATEGY --> VALIDATE{Strategy feasible?}
+    VALIDATE -- No --> REWORK[Review and refine strategy\nJoyride Fleet Management Dashboard]
+    REWORK --> STRATEGY
+    VALIDATE -- Yes --> REVIEW[Grid Interconnection Review\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Implementation]
+    REVIEW --> IMPLEMENT[Implement load balancing schedule\nJoyride Fleet Management Dashboard]
+    IMPLEMENT --> MONITOR{Supply gap closed below 10 percent?}
+    MONITOR -- No --> ADJUST2[Adjust supply parameters\nSnowflake]
+    ADJUST2 --> IMPLEMENT
+    MONITOR -- Yes --> REPORT[Review and report to stakeholders\nWorkday HCM]
+  end
+
+  subgraph P5[Phase 5: Continuous Improvement]
+    REPORT --> IMPROVE[Continuous improvement planning\nJoyride Fleet Management Dashboard]
+    IMPROVE --> PLAN{Plan approved?}
+    PLAN -- No --> REWORK2[Revise improvement plan\nJoyride Fleet Management Dashboard]
+    REWORK2 --> IMPROVE
+    PLAN -- Yes --> END([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style END fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style QUAL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style USAGE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VALIDATE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MONITOR fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PLAN fill:#10b3c6,color:#fff,stroke:#10b3c6

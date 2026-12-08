@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Vehicle Registration Request Received\nStripe Connect]
+    B --> C{Data ingestion successful?\n95% completeness threshold}
+    C -- No --> D[Initial Vehicle Inspection Request\nJoyride Fleet Management Dashboard]
+    C -- Yes --> E[Vehicle Inspection Report Submission\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Assessment]
+    E --> F{Vehicle inspection report\nsubmission successful?}
+    F -- No --> G[Initial Vehicle Inspection Request\nJoyride Fleet Management Dashboard]
+    F -- Yes --> H[Permit Compliance Check\nRide Report]
+  end
+
+  subgraph P3[Phase 3: Clearance and Offer]
+    H --> I{Compliance check passed?\nTolerance band threshold}
+    I -- No --> J[Initial Vehicle Inspection Request\nJoyride Fleet Management Dashboard]
+    I -- Yes --> K[Background Check Request\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P4[Phase 4: Onboarding]
+    K --> L{Background check cleared?\nTolerance band threshold}
+    L -- No --> M[Initial Vehicle Inspection Request\nJoyride Fleet Management Dashboard]
+    L -- Yes --> N[Eligibility Verification Completion\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Monitoring and Activation]
+    N --> O[Vehicle Monitoring Setup\nJoyride Fleet Management Dashboard]
+    O --> P{Monitoring setup complete?\n90% threshold}
+    P -- No --> Q[Initial Vehicle Inspection Request\nJoyride Fleet Management Dashboard]
+    P -- Yes --> R[Continuous Compliance Monitoring\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Notification and Activation]
+    R --> S[Vehicle Activation Notification\nTwilio Twilio Inc.]
+    S --> T{Activation notification sent?\nTolerance band threshold}
+    T -- No --> U[Initial Vehicle Inspection Request\nJoyride Fleet Management Dashboard]
+    T -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

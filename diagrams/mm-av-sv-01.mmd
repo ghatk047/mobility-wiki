@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Disengagement]
+    Start([Start]) --> IDEN[Identify Disengagement Event\nCA DMV Autonomous Vehicle Disengagement Report]
+    IDEN --> DEC1{Disengagement detected?}
+    DEC1 -- No --> Start
+    DEC1 -- Yes --> CLASS[Classify Disengagement Type\nAlphaSim Alpha AV internal]
+  end
+
+  subgraph P2[Phase 2: Evidence Capture and Review]
+    CLASS --> CAP[Capture Video Evidence\nN/A]
+    CAP --> DEC2{Video captured successfully?}
+    DEC2 -- No --> CAP
+    DEC2 -- Yes --> REV[Review Sensor Logs\nN/A]
+    REV --> DEC3{Sensor logs reviewed successfully?}
+    DEC3 -- No --> REV
+  end
+
+  subgraph P3[Phase 3: Root Cause Analysis]
+    DEC3 -- Yes --> RCA[Conduct Root Cause Analysis\nAlphaSim Alpha AV internal]
+    RCA --> DEC4{Root cause identified?}
+    DEC4 -- No --> RCA
+    DEC4 -- Yes --> REMOTE[Review Remote Assistance Logs\nN/A]
+  end
+
+  subgraph P4[Phase 4: Report Preparation and Submission]
+    REMOTE --> PREP[Prepare Disengagement Report\nN/A]
+    PREP --> DEC5{Report prepared successfully?}
+    DEC5 -- No --> PREP
+    DEC5 -- Yes --> SUBMIT[Submit to Regulatory Authorities\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P5[Phase 5: Corrective Actions and Monitoring]
+    SUBMIT --> CORRECT[Implement Corrective Actions\nN/A]
+    CORRECT --> DEC6{Actions implemented successfully?}
+    DEC6 -- No --> CORRECT
+    DEC6 -- Yes --> MONITOR[Monitor Post-Implementation Impact\nAlphaSim Alpha AV internal]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DEC1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC6 fill:#10b3c6,color:#fff,stroke:#10b3c6

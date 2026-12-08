@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Market Performance Review]
+    A([Start]) --> B[Metric data ingestion\nAlpha ML Platform]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Market performance review\nStripe Connect]
+    D --> E{Projected utilisation above target?}
+    E -- No --> F([Exception])
+    E -- Yes --> G[Incentive strategy development\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Strategy Development and Planning]
+    G --> H[Budget allocation planning\nBraintree]
+    H --> I{Supply gap closed below 10 percent?}
+    I -- No --> J([Exception])
+    I -- Yes --> K[Incentive program rollout\nTwilio]
+  end
+
+  subgraph P3[Phase 3: Program Rollout and Monitoring]
+    K --> L[Monitor incentive impact\nHot-index updater / map-matching service]
+    L --> M{Forecast error within tolerance band?}
+    M -- No --> N([Exception])
+    M -- Yes --> O[Adjust incentives based on impact\nCheckr]
+  end
+
+  subgraph P4[Phase 4: Review and Optimization]
+    O --> P[Review and optimize\nAlpha Ride AlphaETA]
+    P --> Q{Standards met?}
+    Q -- No --> R([Exception])
+    Q -- Yes --> S[Final approval and implementation\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Post-Implementation Monitoring]
+    S --> T[Monitor market response\nBraintree]
+    T --> U{All clearances received?}
+    U -- No --> V([Exception])
+    U -- Yes --> W[Iterate and improve\nTwilio]
+  end
+
+  subgraph P6[Phase 6: Feedback Loop]
+    W --> X[Adjust incentives based on impact\nCheckr]
+    X --> Y{Supply gap closed below 10 percent?}
+    Y -- No --> Z([Exception])
+    Y -- Yes --> A
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

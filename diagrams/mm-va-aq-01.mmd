@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Requirements Definition]
+    A([Start]) --> B[Fleet requirements defined\nJoyride Fleet Management Dashboard]
+    B --> C{Projected utilisation above\ntarget?}
+    C -- No --> B
+    C -- Yes --> D[Identify potential suppliers\nSalesforce]
+  end
+
+  subgraph P2[Phase 2: Supplier Identification and Request for Proposals]
+    D --> E[Proposals requested from\nsuppliers Salesforce]
+    E --> F{Suppliers identified?\nabove threshold?}
+    F -- No --> D
+    F -- Yes --> G[Request proposals\nSalesforce]
+  end
+
+  subgraph P3[Phase 3: Proposal Evaluation and Supplier Selection]
+    G --> H[Evaluate supplier proposals\nDatabricks]
+    H --> I{Projected utilisation above\ntarget?}
+    I -- No --> H
+    I -- Yes --> J[Select preferred suppliers\nSalesforce]
+  end
+
+  subgraph P4[Phase 4: Negotiation and Procurement Plan Finalization]
+    J --> K[Negotiate terms and conditions\nSalesforce]
+    K --> L{Terms negotiated?\nwithin tolerance?}
+    L -- No --> K
+    L -- Yes --> M[Finalize procurement plan\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Vehicle Production and Delivery]
+    M --> N[Initiate vehicle production and delivery\nSalesforce]
+    N --> O{Supply gap closed below\n10 percent?}
+    O -- No --> N
+    O -- Yes --> P[Monitor fleet performance\nSnowflake]
+  end
+
+  subgraph P6[Phase 6: Strategy Adjustment and Performance Monitoring]
+    P --> Q{Projected utilisation above\ntarget?}
+    Q -- No --> P
+    Q -- Yes --> R[Adjust procurement strategy as needed\nJoyride Fleet Management Dashboard]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

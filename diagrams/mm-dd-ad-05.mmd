@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Threat]
+    Start([Start]) --> Step1_1[Identify Airspace Threat\nFAA Part 107]
+    Step1_1 --> Dec1_1{Threat detected?}
+    Dec1_1 -- No --> Hold1([Hold])
+    Dec1_1 -- Yes --> Step1_2[Evaluate Threat Impact\nFAA Part 107]
+  end
+
+  subgraph P2[Phase 2: Request Restriction]
+    Step1_2 --> Dec2_1{Impact exceeds threshold?}
+    Dec2_1 -- No --> Hold1
+    Dec2_1 -- Yes --> Step2_1[Request Temporary Flight Restriction\nFAA Part 107]
+    Step2_1 --> Dec2_2{Restriction requested successfully?}
+    Dec2_2 -- No --> Reject1([Reject])
+    Dec2_2 -- Yes --> Step2_2[Notify Drone Operators\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P3[Phase 3: Initiate Response]
+    Step2_2 --> Dec3_1{Notification successful?}
+    Dec3_1 -- No --> Reject1
+    Dec3_1 -- Yes --> Step3_1[Initiate Emergency Airspace Response\nFAA Part 107]
+    Step3_1 --> Step3_2[Coordinate with UTM Systems\nASTM F3548-21]
+  end
+
+  subgraph P4[Phase 4: Monitor Conditions]
+    Step3_2 --> Dec4_1{Coordination successful?}
+    Dec4_1 -- No --> Reject1
+    Dec4_1 -- Yes --> Step4_1[Monitor Airspace Conditions\nFAA Part 107]
+    Step4_1 --> Step4_2[Assess Threat Resolution\nFAA Part 107]
+  end
+
+  subgraph P5[Phase 5: Lift Restriction]
+    Step4_2 --> Dec5_1{Threat resolved?}
+    Dec5_1 -- No --> Step4_1
+    Dec5_1 -- Yes --> Step5_1[Lift Temporary Flight Restriction\nFAA Part 107]
+    Step5_1 --> Dec5_2{Lift successful?}
+    Dec5_2 -- No --> Reject1
+    Dec5_2 -- Yes --> Step5_2[Notify Drone Operators of Lift\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P6[Phase 6: Confirm Resolution]
+    Step5_2 --> Dec6_1{Notification successful?}
+    Dec6_1 -- No --> Reject1
+    Dec6_1 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6_1 fill:#10b3c6,color:#fff,stroke:#10b3c6

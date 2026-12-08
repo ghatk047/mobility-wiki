@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    Start([Start]) --> ReqReceived[Request Received\nAlpha ML Platform]
+    ReqReceived --> InitMatchQuery[Initial Matching Query\nAlpha ML Platform]
+    InitMatchQuery --> MatchSuccess{Matching success above\ncertainty threshold?}
+    MatchSuccess -- No --> ReqReceived
+    MatchSuccess -- Yes --> OfferPresentation[Offer Presentation\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: User Acceptance]
+    OfferPresentation --> UserAcceptCheck[User Acceptance Check\nAlpha ML Platform]
+    UserAcceptCheck --> Acceptance{User acceptance rate\nabove threshold?}
+    Acceptance -- No --> TimeoutHandling[Timeout Handling\nSupply Positioning Analyst]
+    Acceptance -- Yes --> FinalDispatchDecision[Final Dispatch Decision\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Timeout and Reoffer]
+    TimeoutHandling --> TimeoutSuccess{Timeout success rate\nabove threshold?}
+    TimeoutSuccess -- No --> ReqReceived
+    TimeoutSuccess -- Yes --> ReofferCascadeInit[Reoffer Cascade Initiation\nAlpha ML Platform]
+    ReofferCascadeInit --> ReofferPresentation[Offer Presentation Reoffer\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: User Acceptance Reoffer]
+    ReofferPresentation --> UserAcceptCheckReoffer[User Acceptance Check Reoffer\nAlpha ML Platform]
+    UserAcceptCheckReoffer --> AcceptanceReoffer{User acceptance rate\nabove threshold?}
+    AcceptanceReoffer -- No --> TimeoutHandling
+    AcceptanceReoffer -- Yes --> FinalDispatchDecision
+  end
+
+  subgraph P5[Phase 5: Final Dispatch]
+    FinalDispatchDecision --> DispatchSuccess{Dispatch success rate\nabove threshold?}
+    DispatchSuccess -- No --> ReqReceived
+    DispatchSuccess -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style MatchSuccess fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Acceptance fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TimeoutSuccess fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AcceptanceReoffer fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DispatchSuccess fill:#10b3c6,color:#fff,stroke:#10b3c6

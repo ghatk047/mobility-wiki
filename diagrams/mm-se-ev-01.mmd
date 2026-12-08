@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Fleet Assessment]
+    A([Start]) --> B[Assess Current Fleet Composition\nSnowflake]
+    B --> C{Fleet electrification potential\nabove threshold?}
+    C -- No --> B
+    C -- Yes --> D[Identify Electrifiable Vehicle Models\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Roadmap and Funding]
+    D --> E[Develop Electrification Roadmap\nWorkday HCM]
+    E --> F{Roadmap feasibility\nabove target?}
+    F -- No --> Rej1([Reject])
+    F -- Yes --> G[Secure Funding and Partnerships\nSalesforce]
+  end
+
+  subgraph P3[Phase 3: Vehicle Design and Testing]
+    G --> H[Design and Test Electric Vehicles\nAlpha Mobility in-house e-bike platform]
+    H --> I{Vehicle design performance\nabove standards?}
+    I -- No --> H
+    I -- Yes --> J[Conduct Regulatory Compliance Review\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Fleet Deployment]
+    J --> K{Regulatory compliance\nmet?}
+    K -- No --> Rej1
+    K -- Yes --> L[Deploy Electric Vehicles\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Performance Monitoring and Optimization]
+    L --> M[Monitor Fleet Performance\nSnowflake]
+    M --> N{Performance metrics\nwithin tolerance?}
+    N -- No --> L
+    N -- Yes --> O[Optimize Charging Infrastructure\nPopulus Mobility Manager]
+  end
+
+  subgraph P6[Phase 6: Battery Recycling]
+    O --> P[Implement Battery Recycling Program\nLacuna Technologies]
+    P --> Q{Recycling program effectiveness\nabove threshold?}
+    Q -- No --> O
+    Q -- Yes --> R([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

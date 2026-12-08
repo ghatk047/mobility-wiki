@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Extract financial data\nSnowflake] --> C{Data ingestion successful?\n95% completeness threshold}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence] --> B
+    C -- Yes --> E[Ingest trip and event data\nDatabricks] --> F{Feed completeness above 95 percent?}
+    F -- No --> G[Backfill from last known state\nand flag degraded confidence] --> E
+    F -- Yes --> H[Generate short-horizon forecast\nAlpha ML Platform online prediction] --> I{Forecast error within tolerance band?}
+    I -- No --> J[Trigger retraining and\nfall back to baseline model] --> H
+    I -- Yes --> K[Feature engineering with Databricks] --> L[Feature transformation\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Financial Close and Analysis]
+    L --> M[Close financial period\nNetSuite] --> N{Financial close successful?\n95% completeness threshold}
+    N -- No --> O[Backfill from last known state\nand flag degraded confidence] --> M
+    N -- Yes --> P[Revenue analysis and reporting\nKubernetes] --> Q{Revenue analysis complete?}
+    Q -- No --> O
+    Q -- Yes --> R[KPI calculation and review\nRay] --> S{Projected utilisation above target?\n90% threshold}
+    S -- No --> T[Adjust supply to meet demand\nDatabricks] --> L
+    S -- Yes --> U[Regulatory compliance check\nZendesk] --> V{Compliance check cleared?}
+    V -- No --> O
+    V -- Yes --> W[Draft earnings report\nWorkday] --> X{Draft approved by FPA manager?\n90% approval threshold}
+    X -- No --> O
+    X -- Yes --> Y[Internal review and approval\nSalesforce] --> Z{Approval received from Controller?}
+    Z -- No --> O
+    Z -- Yes --> AA[Final review and sign-off\nSnowflake] --> AB{Sign-off approved by IR Director?\n90% approval threshold}
+  end
+
+  subgraph P3[Phase 3: Public Disclosure]
+    AB --> AC[Prepare public disclosure document\nApache Kafka] --> AD{Public disclosure successful?\n95% completeness threshold}
+    AD -- No --> AE[Suspend and escalate to IR team] --> Y
+    AD -- Yes --> AF([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AC fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

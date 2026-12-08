@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Violation Detection]
+    A([Start]) --> B[Monitor for violations\nAlpha ML Platform]
+    B --> C{Violation detected?}
+    C -- Yes --> D[Report violation to\nCourier Community Manager]
+    C -- No --> B
+  end
+
+  subgraph P2[Phase 2: Initial Review]
+    D --> E[Review violation report\nStripe Connect]
+    E --> F{Compliance with standards?}
+    F -- No --> Rej1([Reject])
+    F -- Yes --> G[Initiate background check request\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P3[Phase 3: Background Check and Compliance Assessment]
+    G --> H[Perform background check\nCheckr Checkr, Inc.]
+    H --> I{Background check cleared?}
+    I -- No --> Rej1
+    I -- Yes --> J[Conduct compliance assessment\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P4[Phase 4: Account Restriction Decision]
+    J --> K{Compliance with regulations?\nCalifornia Proposition 22, California AB 5 Labor Code 2775}
+    K -- No --> Rej1
+    K -- Yes --> L[Make account restriction decision\nAlpha Mobility AI-equipped e-scooter Alpha Mobility Technology OÜ]
+  end
+
+  subgraph P5[Phase 5: Account Suspension and Notification]
+    L --> M{Restrict account?}
+    M -- Yes --> N[Suspend account\nStripe Connect]
+    M -- No --> Q([End])
+    N --> O[Notify consumer\nTwilio Twilio Inc.]
+  end
+
+  subgraph P6[Phase 6: Appeal Process]
+    O --> P[Initiate appeal process\nJoyride Fleet Management Dashboard Joyride]
+    P --> Q1{Appeal approved?}
+    Q1 -- No --> Rej1
+    Q1 -- Yes --> R[Update account status\nStripe Connect]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q1 fill:#10b3c6,color:#fff,stroke:#10b3c6

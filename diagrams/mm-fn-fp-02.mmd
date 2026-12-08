@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    Start([Start]) --> NodeA[Ingest data from Kafka Streams\nApache Kafka]
+    NodeA --> DecA{Data ingestion successful?}
+    DecA -- No --> Exception1([Exception])
+    DecA -- Yes --> NodeB[Transform and engineer features\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Cost Allocation and Revenue Recognition]
+    NodeB --> DecB{Feature engineering complete?}
+    DecB -- No --> NodeB
+    DecB -- Yes --> NodeC[Allocate costs and recognize revenue\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Contribution Margin Calculation]
+    NodeC --> DecC{Cost allocation successful?}
+    DecC -- No --> Exception1
+    DecC -- Yes --> NodeD[Calculate contribution margin\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Financial Reporting and Analysis]
+    NodeD --> DecD{Contribution margin calculated?}
+    DecD -- No --> NodeD
+    DecD -- Yes --> NodeE[Prepare financial reports\nNetSuite]
+  end
+
+  subgraph P5[Phase 5: Investor Relations Presentation Preparation]
+    NodeE --> DecE{Financial reporting complete?}
+    DecE -- No --> NodeE
+    DecE -- Yes --> NodeF[Prepare IR presentation\nZendesk]
+  end
+
+  subgraph P6[Phase 6: Risk Assessment and Compliance Review]
+    NodeF --> DecF{IR presentation prepared?}
+    DecF -- No --> NodeF
+    DecF -- Yes --> NodeG[Assess risks and plan mitigation\nWorkday HCM]
+    NodeG --> DecG{Risk assessment complete?}
+    DecG -- No --> NodeG
+    DecG -- Yes --> NodeH[Review regulatory compliance\nSalesforce]
+  end
+
+  subgraph P7[Phase 7: Strategic Decision Support and Process Improvement]
+    NodeH --> DecH{Regulatory review complete?}
+    DecH -- No --> NodeH
+    DecH -- Yes --> NodeI[Support strategic decisions\nSnowflake]
+    NodeI --> DecI{Strategic support complete?}
+    DecI -- No --> NodeI
+    DecI -- Yes --> NodeJ[Review and improve process\nDatabricks]
+  end
+
+  subgraph P8[Phase 8: End]
+    NodeJ --> DecJ{Process improvement reviewed?}
+    DecJ -- No --> NodeJ
+    DecJ -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Review]
+    A([Start]) --> B[Review Regulatory Requirements\nOpenStreetMap]
+    B --> C{Regulatory compliance met?}
+    C -- Yes --> D[Prepare Permit Application\nJoyride Fleet Management Dashboard]
+    C -- No --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Submission and Engagement]
+    D --> E[Submit Permit Application\nPopulus Mobility Manager]
+    E --> F{Application submitted successfully?}
+    F -- Yes --> G[Engage Government Relations\nCheckr Checkr, Inc.]
+    F -- No --> Rej1
+    G --> H{Government relations engagement successful?}
+    H -- Yes --> I[Competitive Bid Preparation\nStripe Connect Stripe]
+    H -- No --> Hold1([Hold])
+  end
+
+  subgraph P3[Phase 3: Competitive Bidding]
+    I --> J{Bid preparation complete?}
+    J -- Yes --> K[Submit Competitive Bid\nJoyride Fleet Management Dashboard]
+    J -- No --> Hold1
+    K --> L{Bid submitted successfully?}
+    L -- Yes --> M[Await Permit Decision\nPopulus Mobility Manager]
+    L -- No --> Rej1
+  end
+
+  subgraph P4[Phase 4: Decision Review and Negotiation]
+    M --> N{Permit decision received?}
+    N -- Yes --> O[Review Permit Decision\nJoyride Fleet Management Dashboard]
+    N -- No --> Hold1
+    O --> P{Decision approved?}
+    P -- Yes --> Q[Negotiate Permit Terms\nStripe Connect Stripe]
+    P -- No --> Rej1
+  end
+
+  subgraph P5[Phase 5: Finalization]
+    Q --> R{Negotiation successful?}
+    R -- Yes --> S[Finalize Permit Agreement\nJoyride Fleet Management Dashboard]
+    R -- No --> Hold1
+    S --> T{Agreement finalized successfully?}
+    T -- Yes --> U([End])
+    T -- No --> Rej1
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

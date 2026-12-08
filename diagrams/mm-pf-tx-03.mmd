@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Aggregation]
+    Start([Start]) --> NodeA[Aggregate transaction data\nStripe Connect, Braintree, Snowflake]
+    NodeA --> DecA{Data completeness above 95 percent?}
+    DecA -- No --> ReworkA[Backfill missing transactions\nSnowflake]
+    ReworkA --> NodeA
+    DecA -- Yes --> NodeB[Taxable event identification\nSnowflake, Databricks]
+  end
+
+  subgraph P2[Phase 2: Tax Calculation]
+    NodeB --> NodeC[Calculate tax liability\nDatabricks, Snowflake]
+    NodeC --> DecB{Tax calculation accuracy within tolerance?}
+    DecB -- No --> ReworkB[Re-calculate with updated parameters\nDatabricks]
+    ReworkB --> NodeC
+    DecB -- Yes --> NodeD[Generate 1099 report\nWorkday HCM, Salesforce]
+  end
+
+  subgraph P3[Phase 3: Payout Processing]
+    NodeD --> NodeE[Process payouts\nStripe Connect, Braintree]
+    NodeE --> DecC{Payout processing successful?}
+    DecC -- No --> ReworkC[Retry failed transactions\nStripe Connect, Braintree]
+    ReworkC --> NodeE
+    DecC -- Yes --> NodeF[Audit trail generation\nSnowflake, Databricks]
+  end
+
+  subgraph P4[Phase 4: Tax Report Submission]
+    NodeF --> NodeG[Submit tax report\nWorkday HCM, Salesforce]
+    NodeG --> DecD{Tax report submission successful?}
+    DecD -- No --> ReworkD[Resubmit with corrections\nWorkday HCM, Salesforce]
+    ReworkD --> NodeG
+    DecD -- Yes --> NodeH[Compliance review\nWorkday HCM, Salesforce]
+  end
+
+  subgraph P5[Phase 5: Reporting and Analytics]
+    NodeH --> NodeI[Generate financial reports\nSnowflake, Databricks]
+    NodeI --> DecE{Reporting accuracy within tolerance?}
+    DecE -- No --> ReworkE[Re-generate with updated data\nSnowflake, Databricks]
+    ReworkE --> NodeI
+    DecE -- Yes --> NodeJ[Continuous improvement analysis\nSnowflake, Databricks]
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    NodeJ --> DecF{Compliance issues detected?}
+    DecF -- No --> End([End])
+    DecF -- Yes --> Exception1([Reject])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

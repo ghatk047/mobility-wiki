@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Requirements]
+    Start([Start]) --> IdentifyRegulatoryRequirements[Identify Regulatory Requirements\nPopulus Mobility Manager Populus AI]
+    IdentifyRegulatoryRequirements --> DefineGeofenceBoundaries[Define Geofence Boundaries\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P2[Phase 2: No-Ride Zone Configuration]
+    DefineGeofenceBoundaries --> ConfigureNoRideZones[Configure No-Ride Zones\nJoyride Fleet Management Dashboard Joyride]
+    ConfigureNoRideZones --> ValidateNoRideConfigurations{Validation successful?}
+    ValidateNoRideConfigurations -- Yes --> ConfigureSlowZones[Configure Slow Zones\nJoyride Fleet Management Dashboard Joyride]
+    ValidateNoRideConfigurations -- No --> RetryNoRideConfiguration[Retry No-Ride Configuration]
+    RetryNoRideConfiguration --> ConfigureNoRideZones
+  end
+
+  subgraph P3[Phase 3: Slow Zone Configuration]
+    ConfigureSlowZones --> ValidateSlowConfigurations{Validation successful?}
+    ValidateSlowConfigurations -- Yes --> ConfigureNoParkZones[Configure No-Park Zones\nJoyride Fleet Management Dashboard Joyride]
+    ValidateSlowConfigurations -- No --> RetrySlowConfiguration[Retry Slow Configuration]
+    RetrySlowConfiguration --> ConfigureSlowZones
+  end
+
+  subgraph P4[Phase 4: No-Park Zone Configuration and Validation]
+    ConfigureNoParkZones --> ValidateNoParkConfigurations{Validation successful?}
+    ValidateNoParkConfigurations -- Yes --> DeployGeofenceConfigurations[Deploy Geofence Configurations\nJoyride Fleet Management Dashboard Joyride]
+    ValidateNoParkConfigurations -- No --> RetryNoParkConfiguration[Retry No-Park Configuration]
+    RetryNoParkConfiguration --> ConfigureNoParkZones
+  end
+
+  subgraph P5[Phase 5: Deployment and Monitoring]
+    DeployGeofenceConfigurations --> MonitorGeofenceCompliance{Compliance met?}
+    MonitorGeofenceCompliance -- Yes --> UpdateGeofenceConfigurations[Update Geofence Configurations\nJoyride Fleet Management Dashboard Joyride]
+    MonitorGeofenceCompliance -- No --> RetryMonitoring[Retry Monitoring]
+    RetryMonitoring --> DeployGeofenceConfigurations
+  end
+
+  subgraph P6[Phase 6: Reporting and Compliance Status]
+    UpdateGeofenceConfigurations --> ReportComplianceStatus[Report Compliance Status\nRide Report Ride Report]
+    ReportComplianceStatus --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ValidateNoRideConfigurations fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ValidateSlowConfigurations fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ValidateNoParkConfigurations fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorGeofenceCompliance fill:#10b3c6,color:#fff,stroke:#10b3c6

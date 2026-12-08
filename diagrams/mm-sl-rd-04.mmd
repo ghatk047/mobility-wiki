@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Initiation]
+    A([Start]) --> B[Initiate Account Closure Request\nStripe Connect]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Verify User Identity\nBraintree]
+    D --> E{Identity verified?}
+    E -- No --> D
+    E -- Yes --> F[Notify Affected Parties\nTwilio]
+  end
+
+  subgraph P2[Phase 2: Data Deletion Processing]
+    F --> G[Process Data Deletion Request\nCheckr]
+    G --> H{Strategy generated?\nProjected utilisation above target?}
+    H -- No --> G
+    H -- Yes --> I[Update User Status\nAlpha ML Platform]
+    I --> J{Supply gap closed below 10 percent?\nAdjustment successful?}
+    J -- No --> I
+    J -- Yes --> K[Finalize Account Closure\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Finalization and Notification]
+    K --> L[Notify User of Completion\nTwilio]
+    L --> M{Review and audit cleared?\nCompliance threshold met?}
+    M -- No --> L
+    M -- Yes --> N[Record Deletion in Compliance System\nLacuna]
+    N --> O{Compliance dashboard updated?\nData breach detected?}
+    O -- No --> N
+    O -- Yes --> P([End])
+  end
+
+  subgraph P4[Phase 4: Exception Handling]
+    B --> Q([Reject Request])
+    G --> R([Hold Request])
+    I --> S([Reopen Status Update])
+    L --> T([Escalate Issue])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6

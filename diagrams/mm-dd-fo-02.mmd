@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Pre-flight Inspection]
+    A([Start]) --> B[Pre-flight Inspection Check\nOperator-internal fleet orchestration platforms]
+    B --> C{Battery voltage above threshold?}
+    C -- No --> D[Battery and Propeller Check\nOperator-internal fleet orchestration platforms]
+    D --> E{Propeller RPM within tolerance band?}
+    E -- No --> F[Visual Inspection of Aircraft\nOperator-internal fleet orchestration platforms]
+    F --> G{Aircraft visually inspected?}
+    G -- No --> B
+    C -- Yes --> H[Battery and Propeller Check\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P2[Phase 2: BVLOS Waiver Request]
+    H --> I[BVLOS Waiver Request Submission\nFAA Part 107 FAA]
+    I --> J{Waiver approved?}
+    J -- No --> K([Reject])
+    J -- Yes --> L[Review of Waiver Approval\nFAA Part 107 FAA]
+  end
+
+  subgraph P3[Phase 3: Strategic Deconfliction]
+    L --> M[Strategic Deconfliction Request\nASTM F3548-21 ASTM International]
+    M --> N{Deconfliction status approved?}
+    N -- No --> K
+    N -- Yes --> O[Review of Deconfliction Status\nASTM F3548-21 ASTM International]
+  end
+
+  subgraph P4[Phase 4: Final Pre-flight and Release]
+    O --> P[Final Pre-flight Check\nOperator-internal fleet orchestration platforms]
+    P --> Q{Pre-flight check complete?}
+    Q -- No --> H
+    Q -- Yes --> R[Aircraft Release for Delivery\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P5[Phase 5: Post-flight Inspection and Data Entry]
+    R --> S[Post-flight Inspection Check\nOperator-internal fleet orchestration platforms]
+    S --> T{Inspection passed?}
+    T -- No --> U([Hold])
+    T -- Yes --> V[Data Entry and Analysis\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    V --> W{Data analysis complete?}
+    W -- No --> S
+    W -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trip Completion Detection]
+    A([Start]) --> B[Trip Completion Detection\nAlpha ML Platform]
+    B --> C{Engaged-Time Calculation above threshold?}
+    C -- No --> D[Re-evaluate trip status\nAlpha ML Platform]
+    D --> B
+    C -- Yes --> E[Engaged-Time Calculation\nAlpha Ride AlphaETA]
+  end
+
+  subgraph P2[Phase 2: Earnings Guarantee and Top-Up Calculation]
+    E --> F[Earnings Guarantee Calculation\nStripe Connect]
+    F --> G{Earnings guarantee above minimum?}
+    G -- No --> H[Adjust earnings guarantee\nStripe Connect]
+    H --> F
+    G -- Yes --> I[Top-Up Calculation\nBraintree]
+  end
+
+  subgraph P3[Phase 3: Payment Processing and Notification]
+    I --> J[Payment Processing\nStripe Connect]
+    J --> K{Payment processed successfully?}
+    K -- No --> L[Retry payment processing\nStripe Connect]
+    L --> J
+    K -- Yes --> M[Driver Notification\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Compliance Check and Audit Logging]
+    M --> N[Compliance Check\nCheckr]
+    N --> O{Compliance check passed?}
+    O -- No --> P[Re-evaluate compliance\nCheckr]
+    P --> N
+    O -- Yes --> Q[Audit Logging\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Review and Approval]
+    Q --> R[Review and Approval\nJoyride Fleet Management Dashboard]
+    R --> S{Review approved?}
+    S -- No --> T[Re-evaluate review\nJoyride Fleet Management Dashboard]
+    T --> R
+    S -- Yes --> U[Final Payment Dispatch\nStripe Connect]
+  end
+
+  subgraph P6[Phase 6: Reporting and Continuous Improvement]
+    U --> V[Reporting and Analytics\nAlpha ML Platform]
+    V --> W{Analytics within tolerance?}
+    W -- No --> X[Adjust reporting parameters\nAlpha ML Platform]
+    X --> V
+    W -- Yes --> Y[Continuous Improvement\nAlpha ML Platform]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

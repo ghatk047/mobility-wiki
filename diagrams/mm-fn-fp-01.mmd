@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitiateA[Initiate Annual Operating Plan Process\nWorkday HCM]
+    InitiateA --> MarketAnalysisB[Conduct Market Analysis\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Projections Development]
+    MarketAnalysisB --> DevelopC[Develop Financial Projections\nNetSuite]
+    DevelopC --> ReviewD[Review and Adjust Projections\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Compliance and Analysis]
+    ReviewD --> PrepareE[Prepare Operating Income Analysis\nSnowflake]
+    PrepareE --> IntegrateF[Integrate Regulatory Compliance Requirements\nWorkday HCM]
+  end
+
+  subgraph P4[Phase 4: Finalization and Communication]
+    IntegrateF --> FinalizeG[Finalize Operating Plan\nSalesforce]
+    FinalizeG --> CommunicateH[Communicate Plan to Stakeholders\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Monitoring and Reporting]
+    CommunicateH --> MonitorI[Monitor and Adjust Plan\nSnowflake]
+    MonitorI --> ReportJ[Report on Plan Performance\nNetSuite]
+  end
+
+  subgraph P6[Phase 6: Review and Re-evaluation]
+    ReportJ --> ReviewK{Performance within tolerance band?}
+    ReviewK -- No --> AdjustL[Adjust Projections\nDatabricks]
+    AdjustL --> MonitorI
+    ReviewK -- Yes --> End([End])
+  end
+
+  subgraph P7[Phase 7: Exception Handling]
+    MarketAnalysisB --> DecM{Market analysis completeness above 85 percent?}
+    DecM -- No --> Rej1([Reject])
+    DecM -- Yes --> DevelopC
+
+    ReviewD --> DecN{Forecast error within tolerance band?}
+    DecN -- No --> RetrainO[Retrain model\nDatabricks]
+    RetrainO --> ReviewD
+    DecN -- Yes --> PrepareE
+
+    IntegrateF --> DecP{Compliance integrated successfully?}
+    DecP -- No --> Rej2([Reject])
+    DecP -- Yes --> FinalizeG
+
+    CommunicateH --> DecQ{Stakeholders notified successfully?}
+    DecQ -- No --> RetryR[Retry notification\nZendesk]
+    RetryR --> CommunicateH
+    DecQ -- Yes --> MonitorI
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecM fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecN fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecP fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecQ fill:#10b3c6,color:#fff,stroke:#10b3c6

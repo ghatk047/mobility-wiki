@@ -1,0 +1,69 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Design Review and Submission]
+    Start([Start]) --> DR[Design Review and Submission\nFAA Type Certification Process 5 stages]
+    DR --> DS{Design meets FAA standards?}
+    DS -- No --> Rej1([Reject])
+    DS -- Yes --> FA[Fabrication and Assembly\nReal SYSTEMS]
+  end
+
+  subgraph P2[Phase 2: Fabrication and Assembly]
+    FA --> AS{Assembly completeness above 95 percent?}
+    AS -- No --> FA
+    AS -- Yes --> IT[Initial Flight Testing\nFAA Type Inspection Authorization TIA]
+  end
+
+  subgraph P3[Phase 3: Initial Flight Testing]
+    IT --> IF{Flight test successful?}
+    IF -- No --> Rej1
+    IF -- Yes --> DC[Data Collection and Analysis\nReal SYSTEMS]
+  end
+
+  subgraph P4[Phase 4: Data Collection and Analysis]
+    DC --> DA{Data analysis meets tolerance band?}
+    DA -- No --> DC
+    DA -- Yes --> CF[Certification Flight Testing\nFAA Type Inspection Authorization TIA]
+  end
+
+  subgraph P5[Phase 5: Certification Flight Testing]
+    CF --> CT{Certification test passed?}
+    CT -- No --> Rej1
+    CT -- Yes --> FR[Final Review and Submission\nFAA Type Certification Process 5 stages]
+  end
+
+  subgraph P6[Phase 6: FAA Review and Approval]
+    FR --> AR{Approval received from FAA?}
+    AR -- No --> Rej1
+    AR -- Yes --> PO[Preparation for Commercial Operations\nReal SYSTEMS]
+  end
+
+  subgraph P7[Phase 7: Preparation for Commercial Operations]
+    PO --> PC{Operations readiness above threshold?}
+    PC -- No --> PO
+    PC -- Yes --> DM[Deployment and Monitoring\nSkyports Infrastructure Skyports]
+  end
+
+  subgraph P8[Phase 8: Deployment and Monitoring]
+    DM --> DD{Deployment successful?}
+    DD -- No --> Rej1
+    DD -- Yes --> CI[Continuous Improvement\nReal SYSTEMS]
+  end
+
+  subgraph P9[Phase 9: Continuous Improvement]
+    CI --> IC{Improvement meets target?}
+    IC -- No --> CI
+    IC -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DS fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AS fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style IF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CT fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AR fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style IC fill:#10b3c6,color:#fff,stroke:#10b3c6

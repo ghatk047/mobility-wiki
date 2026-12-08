@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Mission Planning]
+    A([Start]) --> B[Mission Planning\nOperator-internal fleet orchestration platforms]
+    B --> C{Mission plan approved?}
+    C -- No --> B
+    C -- Yes --> D[Launch Authorisation Request\nFAA Part 107]
+  end
+
+  subgraph P2[Phase 2: Launch Authorisation]
+    D --> E{Authorisation granted?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Pre-flight Checks\nAlpha Drone Platform 2]
+  end
+
+  subgraph P3[Phase 3: Pre-flight and Visual Observer]
+    F --> G{Pre-flight checks passed?}
+    G -- No --> F
+    G -- Yes --> H[Visual Observer Deployment\nFAA Part 107]
+    H --> I{Observer deployed successfully?}
+    I -- No --> Rej1
+    I -- Yes --> J[Launch Execution\nAlpha Drone Platform 2]
+  end
+
+  subgraph P4[Phase 4: Launch and Flight Monitoring]
+    J --> K{Launch successful?}
+    K -- No --> H
+    K -- Yes --> L[Flight Monitoring\nOperator-internal fleet orchestration platforms, FAA Part 107]
+    L --> M{Monitoring within parameters?}
+    M -- No --> Rej1
+    M -- Yes --> N[Payload Delivery\nAlpha Drone Platform 2]
+  end
+
+  subgraph P5[Phase 5: Payload Delivery and Post-flight Checks]
+    N --> O{Delivery successful?}
+    O -- No --> L
+    O -- Yes --> P[Post-flight Checks\nAlpha Drone Platform 2]
+    P --> Q{Post-flight checks passed?}
+    Q -- No --> F
+    Q -- Yes --> R[Data Analysis and Reporting\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P6[Phase 6: Feedback Loop]
+    R --> S[Feedback Loop\nOperator-internal fleet orchestration platforms]
+    S --> T{Feedback loop complete?}
+    T -- No --> R
+    T -- Yes --> Q([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,69 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Application Preparation]
+    A([Start]) --> B[Define service area\nand requirements\nZeekr platform]
+    B --> C{Service area defined?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Prepare regulatory application\nCA DMV Autonomous Vehicle Disengagement Report]
+    D --> E{Application submitted?\neligible for review?}
+    E -- No --> D
+    E -- Yes --> F([Submit Permit Application])
+  end
+
+  subgraph P2[Phase 2: Regulatory Review]
+    F --> G[Review and feedback\nRegulatory Affairs Manager - AV, Safety Case Engineer]
+    G --> H{Feedback cleared?\nwithin tolerance band?}
+    H -- No --> G
+    H -- Yes --> I([End])
+  end
+
+  subgraph P3[Phase 3: Internal Testing]
+    B --> J[Conduct internal testing\nSimulation City, Castle]
+    J --> K{Testing completed?\nabove target utilisation?}
+    K -- No --> J
+    K -- Yes --> L[Prepare deployment plan\nZeekr platform]
+  end
+
+  subgraph P4[Phase 4: Deployment and Monitoring]
+    F --> M[Deploy AV fleet\nZeekr platform]
+    M --> N{Deployment successful?\nbelow 10 percent supply gap?}
+    N -- No --> M
+    N -- Yes --> O[Monitor and report disengagements\nCA DMV Autonomous Vehicle Disengagement Report]
+    O --> P{Disengagements within limits?\nin compliance with CPUC Decision 18-05-043?}
+    P -- No --> O
+    P -- Yes --> Q([End])
+  end
+
+  subgraph P5[Phase 5: Performance Evaluation and Optimization]
+    L --> R[Evaluate deployment performance\nZeekr platform]
+    R --> S{Performance met?\nabove target utilisation?}
+    S -- No --> L
+    S -- Yes --> T[Adjust and optimize operations\nZeekr platform]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    T --> U[Evaluate optimization impact\nZeekr platform]
+    U --> V{Impact met?\nabove target utilisation?}
+    V -- No --> T
+    V -- Yes --> W([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

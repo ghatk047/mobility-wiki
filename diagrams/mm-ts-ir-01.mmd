@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Safety Signal Detection]
+    Start([Start]) --> NodeA[Safety Signal Detection\nAlpha ML Platform, Alpha Autonomous Delivery Platform, Joyride Fleet Management Dashboard]
+    NodeA --> DecA{Signal above threshold?}
+    DecA -- No --> NodeA
+    DecA -- Yes --> NodeB[Incident Classification\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Ride Check Triggering]
+    NodeB --> DecB{Classification meets criteria?}
+    DecB -- No --> NodeB
+    DecB -- Yes --> NodeC[Ride Check Triggering\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Ride Check Execution]
+    NodeC --> NodeD[Ride Check Execution\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeD --> DecC{Check passed?}
+    DecC -- No --> NodeC
+    DecC -- Yes --> NodeE[Remote Assistance Request\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Remote Assistance Dispatch]
+    NodeE --> NodeF[Remote Assistance Dispatch\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeF --> DecD{Assistance dispatched?}
+    DecD -- No --> NodeE
+    DecD -- Yes --> NodeG[Incident Reporting\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Compliance Review]
+    NodeG --> NodeH[Compliance Review\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeH --> DecE{Review approved?}
+    DecE -- No --> NodeG
+    DecE -- Yes --> NodeI[Insurance Claim Initiation\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Insurance and Fraud Handling]
+    NodeI --> NodeJ[Insurance Claim Review\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeJ --> DecF{Claim approved?}
+    DecF -- No --> NodeI
+    DecF -- Yes --> NodeK[Fraud Detection\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeK --> DecG{Fraud detected?}
+    DecG -- No --> End([End])
+    DecG -- Yes --> NodeL[Special Investigation\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

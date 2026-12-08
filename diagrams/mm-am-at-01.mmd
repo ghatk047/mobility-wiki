@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Corridor Boundaries]
+    A([Start]) --> B[Define initial corridor\nboundaries FAA UAM ConOps 2.0]
+    B --> C{Corridor boundaries\ndefined above threshold?}
+    C -- Yes --> D[Engage stakeholders for\nfeedback PSU]
+    C -- No --> E[Revisit and refine\ninitial boundaries]
+    E --> B
+  end
+
+  subgraph P2[Phase 2: Detailed Design Development]
+    D --> F[Develop detailed corridor\ndesign FAA UAM ConOps 2.0]
+    F --> G{Detailed design complete?\nwithin tolerance band?}
+    G -- Yes --> H[Submit for FAA\nreview FAA Type Certification Process]
+    G -- No --> I[Revisit and refine\ndetailed design]
+    I --> F
+  end
+
+  subgraph P3[Phase 3: FAA Review and Feedback]
+    H --> J[Submit to FAA for review\nFAA Type Certification Process]
+    J --> K{FAA review cleared?\ncompliant with regulations?}
+    K -- Yes --> L[Revise based on\nFAA feedback FAA UAM ConOps 2.0]
+    K -- No --> M[Revisit and refine\ndetailed design]
+    M --> F
+  end
+
+  subgraph P4[Phase 4: Final Design and Route Structure]
+    L --> N[Finalize corridor design\nand route structure FAA Type Certification Process]
+    N --> O{Projected utilisation\nabove target?}
+    O -- Yes --> P[Obtain FAA approval\nfor final design FAA Type Certification Process]
+    O -- No --> Q[Revisit and refine\ndesign to meet targets]
+    Q --> L
+  end
+
+  subgraph P5[Phase 5: Flight Test Preparation]
+    P --> R[Develop flight test plan\nFIA TIA]
+    R --> S{Flight test plan\ncleared for execution?}
+    S -- Yes --> T[Conduct initial flight tests\nFIA TIA]
+    S -- No --> U[Revisit and refine\nflight test plan]
+    U --> R
+  end
+
+  subgraph P6[Phase 6: Flight Test Analysis and Adjustment]
+    T --> V[Analyze flight test data\nand make adjustments FIA TIA]
+    V --> W{Adjustments made\nto close supply gap below 10%?}
+    W -- Yes --> X[Finalize design and\nroute structure based on tests]
+    W -- No --> Y[Revisit and refine\ndesign to meet targets]
+    Y --> L
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

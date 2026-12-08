@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    Start([Start]) --> NodeA[Ingest supply and demand events\nGBFS feed and trip event stream]
+    NodeA --> QUAL{Feed completeness above 95 percent?}
+    QUAL -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL --> NodeA
+    QUAL -- Yes --> NodeB[Model Performance Monitoring\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Drift Detection and Retraining Trigger]
+    NodeB --> DEC1{Performance degradation detected?}
+    DEC1 -- No --> NodeC[Drift Detection Analysis\nAlpha ML Platform]
+    DEC1 -- Yes --> RETRAIN1[Trigger retraining workflow\nAlpha ML Platform]
+    RETRAIN1 --> NodeB
+    NodeC --> DEC2{Drift detected above threshold?}
+    DEC2 -- No --> NodeD[Model Retraining\nDatabricks]
+    DEC2 -- Yes --> RETRAIN2[Trigger retraining workflow\nAlpha ML Platform]
+    RETRAIN2 --> NodeC
+  end
+
+  subgraph P3[Phase 3: Model Validation and Deployment]
+    NodeD --> NODEF[Model Validation\nAlpha ML Platform]
+    NODEF --> DEC3{Validation error within tolerance band?}
+    DEC3 -- No --> NodeG[Model Retraining\nDatabricks]
+    DEC3 -- Yes --> DEPLOY[Model Deployment\nAlpha ML Platform Online Prediction Service]
+  end
+
+  subgraph P4[Phase 4: Post-Deployment Monitoring]
+    DEPLOY --> NODEH[Post-Deployment Monitoring\nAlpha ML Platform]
+    NODEH --> DEC4{Performance metrics within acceptable range?}
+    DEC4 -- No --> NodeI[Model Retraining\nDatabricks]
+    DEC4 -- Yes --> NODEJ[Regulatory Compliance Check\nOpenStreetMap]
+  end
+
+  subgraph P5[Phase 5: Regulatory and Feedback Loop]
+    NODEJ --> DEC5{Compliance with GDPR?}
+    DEC5 -- No --> Reject([Reject])
+    DEC5 -- Yes --> NODEK[Feedback Loop Integration\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: End]
+    NODEK --> END([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style END fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DEC1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC5 fill:#10b3c6,color:#fff,stroke:#10b3c6

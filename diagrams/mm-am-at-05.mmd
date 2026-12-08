@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Preparation]
+    A([Start]) --> B[Prepare for TIA Testing\nFAA Type Certification Process]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Conduct Pre-Flight Inspections\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: TIA Request and Coordination]
+    D --> E[Request TIA Authorization\nFAA Type Inspection Authorization TIA]
+    E --> F{Authorization granted?\nFAA UAM ConOps 2.0}
+    F -- No --> E
+    F -- Yes --> G[Coordinate with ATC for Test Flights\nFAA UAM ConOps 2.0]
+  end
+
+  subgraph P3[Phase 3: Flight Tests and Data Review]
+    G --> H[Conduct TIA Flight Tests\nFlight operations and MRO software]
+    H --> I{Projected utilisation above\ntarget? FAA Type Certification Process}
+    I -- No --> H
+    I -- Yes --> J[Review Test Flight Data\nFlight operations and MRO software]
+  end
+
+  subgraph P4[Phase 4: Application Submission and Review]
+    J --> K[Submit Certification Application\nFAA Type Certification Process]
+    K --> L{All data compliant?\nFAA Type Certification Process}
+    L -- No --> K
+    L -- Yes --> M[Await FAA Review\nFAA Type Certification Process]
+  end
+
+  subgraph P5[Phase 5: Addressing Comments and Resubmission]
+    M --> N[Address Review Comments\nFAA Type Certification Process]
+    N --> O{Comments addressed?\nFAA Type Certification Process}
+    O -- No --> N
+    O -- Yes --> P[Resubmit Revised Application\nFAA Type Certification Process]
+  end
+
+  subgraph P6[Phase 6: Certification and Operations Preparation]
+    P --> Q[Receive Type Certificate\nFAA Type Certification Process]
+    Q --> R[Prepare for Commercial Operations\nFlight operations and MRO software]
+    R --> S{Fleet cap exceeded?\nFAA 14 CFR Part 135}
+    S -- No --> S
+    S -- Yes --> T([Suspend])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

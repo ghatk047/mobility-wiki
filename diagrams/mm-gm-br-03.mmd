@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    A([Start]) --> B[Identify Crisis Indicators\nZendesk]
+    B --> C{Crisis indicators detected?\nYes} --> D[Evaluate Crisis Severity\nSnowflake] --> E{Severity threshold breached?\nYes} --> F[Develop Crisis Communication Plan\nDatabricks] --> G[Coordinate Internal Response\nWorkday HCM] --> H[Engage External Stakeholders\nSalesforce] --> I[Monitor Media Coverage\nTwitter API]
+    B --> J{Crisis indicators detected?\nNo} --> K([End])
+  end
+
+  subgraph P2[Phase 2: Communication Plan Development]
+    F --> L{Communication plan developed?\nYes} --> M[Adjust Communication Strategy\nDatabricks] --> N{Strategy adjusted?\nYes} --> O[Implement Adjusted Strategy\nKubernetes] --> P([End])
+    F --> Q{Communication plan developed?\nNo} --> R([Escalate]) --> S[Develop Crisis Communication Plan\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Internal Coordination]
+    G --> T{Internal response coordinated?\nYes} --> U[Monitor Media Coverage\nTwitter API] --> V{Media coverage monitored?\nNo} --> W[Engage External Stakeholders\nSalesforce] --> X([End])
+    G --> Y{Internal response coordinated?\nNo} --> Z([Suspend]) --> A
+  end
+
+  subgraph P4[Phase 4: Stakeholder Engagement]
+    H --> AA{External stakeholders engaged?\nYes} --> BB[Monitor Media Coverage\nTwitter API] --> CC{Media coverage monitored?\nNo} --> DD[Engage External Stakeholders\nSalesforce] --> EE([End])
+    H --> FF{External stakeholders engaged?\nNo} --> GG([Escalate]) --> HH[Engage External Stakeholders\nSalesforce]
+  end
+
+  subgraph P5[Phase 5: Strategy Adjustment]
+    M --> II{Strategy adjusted?\nYes} --> JJ[Implement Adjusted Strategy\nKubernetes] --> KK{Strategy implemented?\nNo} --> LL([Suspend]) --> M
+    M --> OO{Strategy adjusted?\nNo} --> PP([End])
+  end
+
+  subgraph P6[Phase 6: Review and Update]
+    P --> QQ{Strategy reviewed?\nYes} --> RR[Update Crisis Management Plan\nDatabricks] --> SS{Plan updated?\nNo} --> TT([Suspend]) --> P
+    P --> UU{Strategy reviewed?\nNo} --> VV([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style II fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style JJ fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style KK fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style LL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style QQ fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RR fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SS fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TT fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UU fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VV fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,45 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    Start([Start]) --> DetectOrder[Detect Undeliverable Order\nAlpha Autonomous Delivery Platform]
+    DetectOrder --> AssessReason[Assess Undeliverable Reason\nAlpha Autonomous Delivery Platform]
+    AssessReason --> NotifyCustomer[Notify Customer\nAlpha Autonomous Delivery Platform]
+    NotifyCustomer --> AttemptRerouting[Attempt Rerouting\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Assessment and Rerouting]
+    AttemptRerouting --> RescheduleDelivery[Reschedule Delivery\nAlpha Autonomous Delivery Platform]
+    RescheduleDelivery --> ReturnToMerchant[Return to Merchant\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Resolution]
+    ReturnToMerchant --> UpdateInventory[Update Merchant Inventory\nToast POS]
+    UpdateInventory --> CloseOrder[System Close Order in System\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Exception Handling]
+    DetectOrder -- No --> Hold([Hold])
+    AssessReason -- Exception --> Escalate([Escalate])
+    NotifyCustomer -- Exception --> Reject([Reject])
+    AttemptRerouting -- No --> DetectOrder
+    RescheduleDelivery -- Exception --> Hold
+    ReturnToMerchant -- No --> AttemptRerouting
+  end
+
+  subgraph P5[Phase 5: Finalization]
+    UpdateInventory -- Exception --> Escalate
+    CloseOrder -- Exception --> Reject
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DetectOrder fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssessReason fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style NotifyCustomer fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AttemptRerouting fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RescheduleDelivery fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReturnToMerchant fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UpdateInventory fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CloseOrder fill:#10b3c6,color:#fff,stroke:#10b3c6

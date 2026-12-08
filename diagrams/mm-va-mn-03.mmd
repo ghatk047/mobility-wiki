@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Telemetry Reception]
+    Start([Start]) --> ReceiveTelemetry[Receive Telemetry Data\nJoyride Fleet Management Dashboard]
+    ReceiveTelemetry --> EvaluateCondition[Evaluate Vehicle Condition\nSnowflake Snowflake]
+  end
+
+  subgraph P2[Phase 2: Repair Feasibility Assessment]
+    EvaluateCondition --> AssessFeasibility[Assess Repair Feasibility\nDatabricks Databricks]
+    AssessFeasibility --> DetermineStrategy[Determine Repair Strategy\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Dispatch and Scheduling]
+    DetermineStrategy --> DispatchFieldTech[Dispatch Field Technician\nJoyride Fleet Management Dashboard]
+    DispatchFieldTech --> ScheduleReturn[Schedule Warehouse Return\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Repair Monitoring]
+    DispatchFieldTech --> MonitorFieldProgress[Monitor Field Repair Progress\nJoyride Fleet Management Dashboard]
+    ScheduleReturn --> MonitorWarehouseProgress[Monitor Warehouse Repair Progress\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Verification and Update]
+    MonitorFieldProgress --> VerifyCompletion[Verify Repair Completion\nJoyride Fleet Management Dashboard]
+    VerifyCompletion --> UpdateStatus[Update Vehicle Status\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Decision and End]
+    EvaluateCondition --> Reject1([Reject])
+    AssessFeasibility --> Reject2([Reject])
+    DispatchFieldTech --> Hold1([Hold])
+    ScheduleReturn --> Hold2([Hold])
+    MonitorFieldProgress --> Escalate1([Escalate])
+    MonitorWarehouseProgress --> Escalate2([Escalate])
+    VerifyCompletion --> Suspend1([Suspend])
+    UpdateStatus --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Suspend1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style EvaluateCondition fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssessFeasibility fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DetermineStrategy fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DispatchFieldTech fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ScheduleReturn fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorFieldProgress fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorWarehouseProgress fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VerifyCompletion fill:#10b3c6,color:#fff,stroke:#10b3c6

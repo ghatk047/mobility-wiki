@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Petition Initiation]
+    Start([Start]) --> InitiatePetition[Initiate Petition\nNone]
+    InitiatePetition --> RegulatoryImpactAssessment[Regulatory Impact Assessment\nNone]
+  end
+
+  subgraph P2[Phase 2: Drafting and Internal Review]
+    RegulatoryImpactAssessment --> Decision1{Regulatory Impact Significant?}
+    Decision1 -- Yes --> DraftPetition[Draft Petition Document\nNone]
+    Decision1 -- No --> Hold([Hold])
+    DraftPetition --> InternalReview[Internal Review and Approval\nCompliance Analyst]
+  end
+
+  subgraph P3[Phase 3: Submission to Regulatory Body]
+    InternalReview --> Decision2{Approval Received?}
+    Decision2 -- Yes --> SubmitToRegulatoryBody[Submission to Regulatory Body\nNone]
+    Decision2 -- No --> Hold
+    SubmitToRegulatoryBody --> RegulatoryBodyReview[Regulatory Body Review\nNone]
+  end
+
+  subgraph P4[Phase 4: Response and Resubmission]
+    RegulatoryBodyReview --> Decision3{Comments Received?}
+    Decision3 -- Yes --> RespondToComments[Response to Review Comments\nRegulatory Affairs Director]
+    Decision3 -- No --> FinalApproval[Final Approval by Regulatory Body\nNone]
+    RespondToComments --> Decision4{Comments Addressed?}
+    Decision4 -- Yes --> ResubmitToRegulatoryBody[Resubmission to Regulatory Body\nNone]
+    Decision4 -- No --> RespondToComments
+  end
+
+  subgraph P5[Phase 5: Final Approval and Implementation Plan]
+    ResubmitToRegulatoryBody --> RegulatoryBodyReview
+    FinalApproval --> Decision5{Approval Granted?}
+    Decision5 -- Yes --> InternalImplementationPlan[Internal Implementation Plan\nRegulatory Affairs Director]
+    Decision5 -- No --> Hold
+  end
+
+  subgraph P6[Phase 6: Completion]
+    InternalImplementationPlan --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Decision1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision5 fill:#10b3c6,color:#fff,stroke:#10b3c6

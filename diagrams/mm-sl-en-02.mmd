@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trip Completion Notification]
+    Start([Start]) --> NodeA[Trip Completion Notification\nAlpha ML Platform]
+    NodeA --> DecA{Trip completion rate above\n85 percent?}
+    DecA -- No --> NodeB[Investigate trip failures\nAlpha ML Platform]
+    NodeB --> DecB{Investigation complete?}
+    DecB -- Yes --> NodeC[Report findings\nAlpha ML Platform]
+    DecB -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Data Aggregation]
+    NodeC --> NodeD[Data Aggregation\nAlpha Ride H3]
+    NodeD --> DecC{Data completeness above\n95 percent?}
+    DecC -- No --> NodeE[Backfill missing data\nAlpha Ride H3]
+    NodeE --> NodeD
+    DecC -- Yes --> NodeF[Behavioral Analysis\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Behavioral and Compliance Checks]
+    NodeF --> NodeG[Compliance Check\nCheckr Checkr, Inc.]
+    NodeG --> DecD{Background check cleared?}
+    DecD -- No --> NodeH[Reschedule background check\nStripe Connect Stripe]
+    NodeH --> NodeG
+    DecD -- Yes --> NodeI[Quality Score Calculation\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Tier Assignment and Notification]
+    NodeI --> NodeJ[Tier Assignment\nStripe Connect Stripe]
+    NodeJ --> DecE{Projected utilisation above\ntarget?}
+    DecE -- No --> NodeK[Adjust supply allocation\nAlpha ML Platform]
+    NodeK --> NodeI
+    DecE -- Yes --> NodeL[Notification of Tier Change\nTwilio Twilio Inc.]
+  end
+
+  subgraph P5[Phase 5: Feedback Collection and Analysis]
+    NodeL --> NodeM[Feedback Collection\nAlpha ML Platform]
+    NodeM --> DecF{Feedback volume above\nthreshold?}
+    DecF -- No --> NodeN[Increase feedback prompts\nAlpha ML Platform]
+    NodeN --> NodeM
+    DecF -- Yes --> NodeO[Feedback Analysis\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Quality Score Adjustment and Final Tier Assignment]
+    NodeO --> NodeP[Quality Score Adjustment\nAlpha ML Platform]
+    NodeP --> DecG{Score adjustment within\ntolerance?}
+    DecG -- No --> NodeQ[Review feedback analysis\nAlpha ML Platform]
+    NodeQ --> NodeO
+    DecG -- Yes --> NodeR[Final Tier Assignment\nStripe Connect Stripe]
+    NodeR --> NodeS[Update System Records\nAlpha ML Platform]
+  end
+
+  Start --> P1
+  P1 --> P2
+  P2 --> P3
+  P3 --> P4
+  P4 --> P5
+  P5 --> P6
+  P6 --> End([End])
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

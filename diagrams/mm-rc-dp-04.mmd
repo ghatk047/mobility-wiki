@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Validation]
+    A([Start]) --> B[Receive law enforcement request\nAlpha ML Platform]
+    B --> C{Request meets legal standards?}
+    C -- Yes --> D[Validate requester credentials\nAlpha ML Platform]
+    D --> E[Verify data access permissions\nAlpha ML Platform]
+    E --> F[Check for existing disclosure\nAlpha ML Platform]
+    F --> G{Disclosure already exists?\nY: Skip to Step 4.1, N: Proceed}
+    G -- No --> H[Initiate data extraction\nJoyride Fleet Management Dashboard]
+    G -- Yes --> P4_1([Skip to Data Transfer])
+  end
+
+  subgraph P2[Phase 2: Data Extraction and Anonymization]
+    H --> I[Extract relevant data\nJoyride Fleet Management Dashboard]
+    I --> J{Data extraction successful?\nY: Proceed, N: Re-extract}
+    J -- No --> H
+    J -- Yes --> K[Anonymize extracted data\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Legal and Compliance Review]
+    K --> L{Data anonymization successful?\nY: Proceed, N: Re-anonymize}
+    L -- No --> K
+    L -- Yes --> M[Legal review for compliance\nAlpha ML Platform]
+    M --> N{Legal review passed?\nY: Proceed, N: Amend and re-review}
+    N -- No --> M
+  end
+
+  subgraph P4[Phase 4: Data Packaging and Transfer]
+    N -- Yes --> O[Package data for transfer\nAlpha ML Platform]
+    O --> P[Transfer packaged data\nAlpha ML Platform]
+    P --> Q{Data transfer successful?\nY: Proceed, N: Retry}
+    Q -- No --> P
+    Q -- Yes --> R[Post-transfer review\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Post-Transfer Review and Audit]
+    R --> S{Post-transfer review passed?\nY: Proceed, N: Amend and re-review}
+    S -- No --> R
+    S -- Yes --> T[Internal audit of disclosure\nAlpha ML Platform]
+    T --> U{Audit findings met standards?\nY: Proceed, N: Correct and re-audit}
+    U -- No --> T
+  end
+
+  subgraph P6[Phase 6: Policy Update and Archiving]
+    U -- Yes --> V[Publish updated policies\nAlpha ML Platform]
+    V --> W[Archive disclosed data\nAlpha ML Platform]
+    W --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P4_1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Receive Non-Smartphone\nRequest Zendesk]
+    B --> C{Data ingestion successful?}
+    C -- Yes --> D[Identify Service Type and Location Snowflake]
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL --> B
+  end
+
+  subgraph P2[Phase 2: Matching and Availability]
+    D --> E{Projected utilisation above\ntarget?}
+    E -- Yes --> F[Match Service Provider Alpha ML Platform]
+    E -- No --> G{Supply gap closed\nbelow 10 percent?}
+    G -- No --> H[Adjust Supply to meet demand\nDatabricks]
+    H --> I[Confirm Service Availability Joyride Fleet Management Dashboard]
+    I --> J{Service provider available?}
+    J -- Yes --> K[Notify Customer of Service Provider Twilio]
+    J -- No --> L{Reassign to another location?}
+    L -- Yes --> D
+    L -- No --> M[Escalate for manual resolution Zendesk]
+  end
+
+  subgraph P3[Phase 3: Progress Tracking and Escalation]
+    K --> N[Track Service Progress Snowflake]
+    N --> O{Forecast error within\ntolerance band?}
+    O -- Yes --> P[Handle Exceptions and Escalations Zendesk]
+    O -- No --> Q[Reassign to another location?]
+    Q -- Yes --> D
+    Q -- No --> R[Escalate for manual resolution Zendesk]
+  end
+
+  subgraph P4[Phase 4: Customer Communication]
+    P --> S{Strategy generated?}
+    S -- Yes --> T[Notify Customer of Service Provider Twilio]
+    S -- No --> U{Supply gap closed\nbelow 10 percent?}
+    U -- No --> V[Reassign to another location?]
+    V -- Yes --> D
+    V -- No --> W[Escalate for manual resolution Zendesk]
+  end
+
+  subgraph P5[Phase 5: Process Review and Improvement]
+    T --> X{Projected utilisation above\ntarget?}
+    X -- No --> Y[Review and Improve Process Databricks]
+    Y --> Z[Implement Process Improvements Zendesk]
+    Z --> A([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6

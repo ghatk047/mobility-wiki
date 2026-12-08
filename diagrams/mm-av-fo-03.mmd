@@ -1,0 +1,39 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Pre-Departure Inspection]
+    Start([Start]) --> Inspect[Pre-Departure Inspection\nNone]
+    Inspect --> Calibrate[Sensor Calibration\nNone]
+    Calibrate --> DecCal{Calibration accuracy\nabove threshold?}
+    DecCal -- No --> ReworkCalibrate[Re-calibrate sensors\nNone]
+    ReworkCalibrate --> Calibrate
+    DecCal -- Yes --> ValidateSoft[Software Validation\nProduction AV software stack]
+  end
+
+  subgraph P2[Phase 2: Software Validation]
+    ValidateSoft --> Simulate[Test Simulation\nAlphaSim Alpha AV internal]
+    Simulate --> FinalReview[Final Review\nNone]
+    FinalReview --> DecReview{Validation results\nwithin tolerance band?}
+    DecReview -- No --> ReworkValidate[Re-validate software\nProduction AV software stack]
+    ReworkValidate --> ValidateSoft
+    DecReview -- Yes --> DrillAssist[Remote Assistance Drill\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P3[Phase 3: Remote Assistance Drill]
+    DrillAssist --> DisengageReport[Disengagement Reporting\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    DisengageReport --> DecDisengage{Disengagement rate\nbelow threshold?}
+    DecDisengage -- No --> ReworkDrill[Re-drill with remote assistance\nRemote assistance / fleet response tooling]
+    ReworkDrill --> DrillAssist
+    DecDisengage -- Yes --> MonitorCont[Continuous Monitoring\nProduction AV software stack]
+  end
+
+  subgraph P4[Phase 4: Continuous Monitoring]
+    MonitorCont --> ComplianceCheck[Regulatory Compliance Check\nNone]
+    ComplianceCheck --> DeployFinal[Final Deployment\nNone]
+    DeployFinal --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecCal fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecReview fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecDisengage fill:#10b3c6,color:#fff,stroke:#10b3c6

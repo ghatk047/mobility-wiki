@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    A([Start]) --> B[Identify improper behavior\nJoyride Fleet Management Dashboard]
+    B --> C{Data ingestion successful?\nFeed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Generate warning notices\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Warning Issuance]
+    D --> E[Send warning notices\nJuicer / Fleet Charger]
+    E --> F{Warning sent successfully?\nFeed completeness above 95 percent?}
+    F -- No --> E
+    F -- Yes --> G[Monitor response\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Progressive Enforcement]
+    G --> H{Forecast validation passed?\nForecast error within tolerance band?}
+    H -- No --> G
+    H -- Yes --> I[Initiate progressive enforcement\nJoyride Fleet Management Dashboard]
+    I --> J{Adjustment successful?\nSupply gap closed below 10 percent?}
+    J -- No --> I
+    J -- Yes --> K[Apply fines or suspensions\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Rider Education]
+    K --> L[Educate riders\nJoyride Fleet Management Dashboard]
+    L --> M{Education completed?\nFeed completeness above 95 percent?}
+    M -- No --> L
+    M -- Yes --> N[Publish education materials\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Compliance Review]
+    N --> O[Review compliance metrics\nJoyride Fleet Management Dashboard]
+    O --> P{Projected utilisation above target?\nFeed completeness above 95 percent?}
+    P -- No --> O
+    P -- Yes --> Q([End])
+  end
+
+  subgraph P6[Phase 6: Strategy Adjustment]
+    Q --> R{Strategy generated?\nProjected utilisation above target?}
+    R -- No --> Q
+    R -- Yes --> S[Adjust enforcement strategies\nJoyride Fleet Management Dashboard]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

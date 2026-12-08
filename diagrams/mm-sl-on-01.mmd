@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Onboarding Initiation]
+    A([Start]) --> B[User Signup\nStripe Connect]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Exception Handling]
+    C -- Yes --> E[Identity Verification Request\nCheckr]
+  end
+
+  subgraph P2[Phase 2: Background and Document Verification]
+    E --> F{Background check cleared?\nwithin tolerance band?}
+    F -- No --> G[Re-Verification Attempt\nCheckr]
+    F -- Yes --> H[Document Upload\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Approval and Training]
+    H --> I{Strategy generated?\nabove target?}
+    I -- No --> J[Adjustment Required\nJoyride Fleet Management Dashboard]
+    I -- Yes --> K[Driver/Courier Approval\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Device and Fleet Assignment]
+    K --> L[Onboarding Training\nAlpha ML Platform]
+    L --> M{Training completed?\nwithin tolerance band?}
+    M -- No --> L
+    M -- Yes --> N[Device Registration\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Trip Assignment and Review]
+    N --> O[Fleet Assignment\nJoyride Fleet Management Dashboard]
+    O --> P{Projected utilisation above target?\nabove threshold?}
+    P -- No --> O
+    P -- Yes --> Q[First Trip Assignment\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Post-Trip Evaluation and Feedback]
+    Q --> R{Review complete?\neligible for rating?}
+    R -- No --> Q
+    R -- Yes --> S[Post-Trip Review\nAlpha ML Platform]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

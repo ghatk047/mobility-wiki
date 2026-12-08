@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Daily Inventory Audit]
+    Start([Start]) --> IAudit[Daily Inventory Audit\nToast POS]
+    IAudit --> IClean{Inventory completeness above 95 percent?}
+    IClean -- No --> IBackfill[Backfill missing inventory data\nToast POS]
+    IBackfill --> IAudit
+    IClean -- Yes --> ReqGen[Replenishment Request Generation\nToast POS]
+  end
+
+  subgraph P2[Phase 2: Replenishment Order Processing]
+    ReqGen --> OProc[Replenishment Order Processing\nSquare POS]
+    OProc --> OValid{Order processing error within tolerance band?}
+    OValid -- No --> ORetry[Retry order processing\nSquare POS]
+    ORetry --> OProc
+    OValid -- Yes --> CDisc[Courier Dispatch for Replenishment\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Inventory Adjustment and Integration]
+    CDisc --> CDispatch{Courier dispatched successfully?}
+    CDispatch -- No --> CRetry[Retry courier dispatch\nAlpha Autonomous Delivery Platform]
+    CRetry --> CDisc
+    CDispatch -- Yes --> IAdj[Inventory Adjustment Based on Sales Data\nToast POS]
+    IAdj --> IValid{Adjustment error within tolerance band?}
+    IValid -- No --> IRetry[Retry inventory adjustment\nToast POS]
+    IRetry --> IAdj
+    IValid -- Yes --> AInt[Autonomous Delivery Integration\nAlpha Delivery Dot]
+  end
+
+  subgraph P4[Phase 4: Urgent and Sidewalk Deliveries]
+    AInt --> DDrone[Drone Delivery for Urgent Orders\nAlpha Delivery Air]
+    DDrone --> DDValid{Drone delivery successful?}
+    DDValid -- No --> DRetry[Retry drone delivery\nAlpha Delivery Air]
+    DRetry --> DDrone
+    DDValid -- Yes --> SSidewalk[Sidewalk Delivery with Serve Robotics\nServe Robotics]
+    SSidewalk --> SValid{Sidewalk delivery successful?}
+    SValid -- No --> SRetry[Retry sidewalk delivery\nServe Robotics]
+    SRetry --> SSidewalk
+    SValid -- Yes --> PCheck[Post-Delivery Inventory Check\nToast POS]
+  end
+
+  subgraph P5[Phase 5: Feedback and Improvement]
+    PCheck --> FLoop[Feedback Loop for Continuous Improvement\nToast POS]
+    FLoop --> FLValid{Improvement feedback loop successful?}
+    FLValid -- No --> FRetry[Retry feedback loop\nToast POS]
+    FRetry --> FLoop
+    FLValid -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style IClean fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style OValid fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CDispatch fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style IValid fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DDValid fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SValid fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FLValid fill:#10b3c6,color:#fff,stroke:#10b3c6

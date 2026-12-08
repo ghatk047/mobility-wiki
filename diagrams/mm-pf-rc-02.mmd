@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Batch Processing]
+    A([Start]) --> B[Transaction Batch Processing\nStripe Connect]
+    B --> C{Batch processing complete?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Data Ingestion into Financial Warehouse\nSnowflake]
+    D --> E{Data ingestion successful?\nabove 90 percent?}
+    E -- No --> D
+    E -- Yes --> F[Revenue Recognition\nSnowflake]
+    F --> G{Revenue recognised?\ntolerance band within?}
+    G -- No --> F
+    G -- Yes --> H[Tax Compliance Check\nWorkday HCM]
+    H --> I{Tax compliance met?\napproved status?}
+    I -- No --> H
+    I -- Yes --> J[Payout Generation\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Discrepancy Detection and Investigation]
+    J --> K[Discrepancy Detection\nDatabricks]
+    K --> L{Discrepancies detected?\neligible for investigation?}
+    L -- No --> M[Payout Generation\nStripe Connect]
+    L -- Yes --> N[Discrepancy Investigation\nSnowflake]
+    N --> O{Investigation complete?\ntarget utilisation above?}
+    O -- No --> N
+    O -- Yes --> P[Discrepancy Resolution\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Reconciliation and Final Review]
+    P --> Q[Tax Compliance Check\nWorkday HCM]
+    Q --> R{Tax compliance met?\napproved status?}
+    R -- No --> Q
+    R -- Yes --> S[Audit Trail Generation\nSnowflake]
+    S --> T{Audit trail complete?\neligible for final review?}
+    T -- No --> S
+    T -- Yes --> U[Final Review and Approval\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Exception Handling]
+    U --> V{Review outcome\nwithin tolerance band?}
+    V -- No --> W([Reject])
+    V -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

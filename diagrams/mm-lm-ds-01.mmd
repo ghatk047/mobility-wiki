@@ -1,0 +1,66 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Site Selection Criteria Definition]
+    A([Start]) --> B[Define site selection criteria\nNone]
+    B --> C{Criteria completeness above\n80 percent?}
+    C -- No --> D[Refine criteria and\ndefine thresholds]
+    D --> C
+    C -- Yes --> E[Identify potential sites\nGoogle Maps API, Yelp Fusion API]
+  end
+
+  subgraph P2[Phase 2: Site Identification and Screening]
+    E --> F{Number of identified sites\nabove minimum threshold?}
+    F -- No --> G[Expand search criteria\nGoogle Maps API, Yelp Fusion API]
+    G --> E
+    F -- Yes --> H[Screen sites against\ncriteria]
+    H --> I{All screening criteria met?}
+    I -- No --> J[Exclude non-compliant sites\nNone]
+    J --> H
+    I -- Yes --> K[Finalize site list\nNone]
+  end
+
+  subgraph P3[Phase 3: Virtual Brand Concept Development]
+    K --> L[Develop virtual brand concept\nNone]
+    L --> M{Concept feasibility above\n75 percent?}
+    M -- No --> N[Revise concept and\ndefine features]
+    N --> L
+    M -- Yes --> O[Design virtual brand identity\nAdobe Creative Suite]
+  end
+
+  subgraph P4[Phase 4: Virtual Brand Design and Launch Plan]
+    O --> P{Design completeness above\n90 percent?}
+    P -- No --> Q[Refine design and\ndefine launch plan]
+    Q --> O
+    P -- Yes --> R[Approve launch plan\nGhost Kitchen Operations Lead]
+    R --> S{Launch plan approved?}
+    S -- No --> T[Resubmit launch plan\nfor approval]
+    T --> R
+    S -- Yes --> U[Prepare for launch\nNone]
+  end
+
+  subgraph P5[Phase 5: Site Lease Negotiation and Finalization]
+    U --> V[Negotiate site lease terms\nNone]
+    V --> W{Lease agreement above\nminimum threshold?}
+    W -- No --> X[Re-negotiate lease terms\nNone]
+    X --> V
+    W -- Yes --> Y[Finalize lease agreement\nNone]
+  end
+
+  subgraph P6[Phase 6: Site Preparation and Setup]
+    Y --> Z[Prepare site for operations\nDark Store Manager]
+    Z --> AA{Setup completion above\n85 percent?}
+    AA -- No --> AB[Re-evaluate setup tasks\nDark Store Manager]
+    AB --> Z
+    AA -- Yes --> AC[Integrate with POS systems\nToast POS, Square POS, Olo]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6

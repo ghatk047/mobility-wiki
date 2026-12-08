@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Assess Regulatory Requirements]
+    Start([Start]) --> Step1[Assess Regulatory Requirements\nNone]
+    Step1 --> Dec1{Regulatory requirements met?}
+    Dec1 -- No --> Hold1([Hold])
+    Dec1 -- Yes --> Step2[Define Data Minimization Policy\nNone]
+  end
+
+  subgraph P2[Phase 2: Implement Data Minimization Measures]
+    Step2 --> Step3[Implement Data Minimization Measures\nJoyride Fleet Management Dashboard]
+    Step3 --> Dec2{Data minimization measures effective?}
+    Dec2 -- No --> Rework1[Review and refine data minimization measures\nNone]
+    Rework1 --> Step3
+    Dec2 -- Yes --> Step4[Train Operational Teams\nNone]
+  end
+
+  subgraph P3[Phase 3: Monitor Data Retention Practices]
+    Step4 --> Step5[Monitor Data Retention Practices\nJoyride Fleet Management Dashboard]
+    Step5 --> Dec3{Retention practices compliant?}
+    Dec3 -- No --> Rework2[Adjust data retention policies\nNone]
+    Rework2 --> Step5
+    Dec3 -- Yes --> Step6[Review and Adjust Policy\nNone]
+  end
+
+  subgraph P4[Phase 4: Conduct Data Privacy Audits]
+    Step6 --> Step7[Conduct Data Privacy Audits\nJoyride Fleet Management Dashboard]
+    Step7 --> Dec4{Audit findings resolved?}
+    Dec4 -- No --> Rework3[Investigate and resolve audit issues\nNone]
+    Rework3 --> Step7
+    Dec4 -- Yes --> Step8[Respond to Data Subject Requests\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Update Compliance Training Materials]
+    Step8 --> Step9[Update Compliance Training Materials\nNone]
+    Step9 --> Dec5{Training materials updated?}
+    Dec5 -- No --> Rework4[Review and update training content\nNone]
+    Rework4 --> Step9
+    Dec5 -- Yes --> Step10[Report to Stakeholders\nNone]
+  end
+
+  subgraph P6[Phase 6: Final Review and Approval]
+    Step10 --> Dec6{Stakeholder approval received?}
+    Dec6 -- No --> Hold2([Hold])
+    Dec6 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6

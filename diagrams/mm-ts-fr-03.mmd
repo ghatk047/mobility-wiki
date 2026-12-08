@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    Start([Start]) --> NodeA[Real-time Location Data Ingestion\nHot-index updater / map-matching service Alpha Ride]
+    NodeA --> DecA{Ingestion successful?}
+    DecA -- Yes --> NodeB[Anomaly Detection\nAlpha ML Platform Alpha Ride]
+    DecA -- No --> Exception1([Exception])
+  end
+
+  subgraph P2[Phase 2: Anomaly Review]
+    NodeB --> DecB{Anomalies detected?}
+    DecB -- Yes --> NodeC[Trip Data Correlation\nAlpha Ride AlphaETA Alpha Ride]
+    DecB -- No --> NodeD[System Update\nAlpha ML Platform Alpha Ride]
+  end
+
+  subgraph P3[Phase 3: Incident Response]
+    NodeC --> DecC{Trip data correlated?}
+    DecC -- Yes --> NodeE[Remote Assistance Request\nRemote assistance / fleet response tooling Alpha AV]
+    DecC -- No --> NodeF[Trip Data Correlation\nAlpha Ride AlphaETA Alpha Ride]
+  end
+
+  subgraph P4[Phase 4: Investigation]
+    NodeE --> DecD{Assistance requested?}
+    DecD -- Yes --> NodeG[Incident Investigation\nCheckr Checkr, Inc.]
+    DecD -- No --> NodeH[System Update\nAlpha ML Platform Alpha Ride]
+  end
+
+  subgraph P5[Phase 5: Review and Reporting]
+    NodeG --> DecE{Investigation complete?}
+    DecE -- Yes --> NodeI[Account Integrity Review\nStripe Connect Stripe]
+    DecE -- No --> NodeJ[Incident Investigation\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P6[Phase 6: Policy Enforcement and Reporting]
+    NodeI --> DecF{Review complete?}
+    DecF -- Yes --> NodeK[Policy Enforcement Notification\nPopulus Mobility Manager Populus AI]
+    DecF -- No --> NodeL[Account Integrity Review\nStripe Connect Stripe]
+    NodeK --> NodeM[Compliance Reporting\nRide Report Ride Report]
+    NodeM --> Feedback[Feedback Loop\nAlpha ML Platform Online Prediction Service Alpha Ride]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Feedback fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

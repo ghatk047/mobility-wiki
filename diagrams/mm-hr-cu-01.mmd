@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Survey Design]
+    A([Start]) --> B[Design survey questions\nWorkday HCM]
+    B --> C{Survey design complete?}
+    C -- Yes --> D[Distribute survey\nWorkday HCM]
+    C -- No --> B
+  end
+
+  subgraph P2[Phase 2: Data Collection and Initial Analysis]
+    D --> E[Collect responses\nSnowflake]
+    E --> F{Data ingestion successful?\nFeed completeness above 95 percent?}
+    F -- Yes --> G[Initial analysis\nDatabricks]
+    F -- No --> H[Re-ingest data\nSnowflake]
+    H --> E
+  end
+
+  subgraph P3[Phase 3: Key Themes and Action Items]
+    G --> I[Identify key themes\nDatabricks]
+    I --> J{Key themes identified?\nProjected utilisation above target?}
+    J -- Yes --> K[Generate action plan\nWorkday HCM]
+    J -- No --> I
+  end
+
+  subgraph P4[Phase 4: Stakeholder Engagement and Plan Review]
+    K --> L[Engage stakeholders for review\nSalesforce]
+    L --> M{Stakeholders approved?\nForecast error within tolerance band?}
+    M -- Yes --> N[Finalise action plan\nWorkday HCM]
+    M -- No --> L
+  end
+
+  subgraph P5[Phase 5: Action Plan Implementation and Monitoring]
+    N --> O[Implement action plan\nWorkday HCM]
+    O --> P{Supply gap closed below 10 percent?\nStrategy generated?}
+    P -- Yes --> Q[Monitor progress\nKubernetes]
+    P -- No --> O
+    Q --> R[Adjustments needed?\nForecast validation passed?]
+    R -- Yes --> O
+    R -- No --> S[Report to leadership\nWorkday HCM]
+  end
+
+  subgraph P6[Phase 6: Post-Implementation and Future Planning]
+    S --> T[Post-implementation survey\nZendesk]
+    T --> U{Survey feedback received?\nLeadership report reviewed?}
+    U -- Yes --> V[Evaluate impact\nNetSuite]
+    U -- No --> T
+    V --> W[Plan for future surveys\nNetSuite]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6

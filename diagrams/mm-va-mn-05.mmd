@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection and Analysis]
+    A([Start]) --> B[Collect vehicle data\nSnowflake]
+    B --> C{Data completeness above\n95 percent?}
+    C -- No --> BACKFILL[Backfill missing data\nfrom last known state]
+    BACKFILL --> B
+    C -- Yes --> D[Analyze capacity needs\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Capacity Assessment]
+    D --> E[Assess current depot capacity\nJoyride Fleet Management Dashboard]
+    E --> F{Capacity sufficient for\nplanned maintenance?}
+    F -- No --> EXPAND[Plan depot expansion\nPopulus Mobility Manager]
+    EXPAND --> G[Review regulatory compliance\nRide Report]
+    G --> H{Compliance met with UN 38.3?}
+    H -- No --> HOLD1([Hold])
+    H -- Yes --> I[Schedule technician shifts\nWorkday HCM]
+  end
+
+  subgraph P3[Phase 3: Technician Scheduling Optimization]
+    I --> J{Scheduling meets productivity\nstandards?}
+    J -- No --> OPTIMIZE[Optimize technician schedule\nWorkday HCM]
+    OPTIMIZE --> I
+    J -- Yes --> K[Allocate resources for\nmaintenance tasks\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Resource Allocation]
+    K --> L{Resource allocation meets\nbudget constraints?}
+    L -- No --> ALLOCATE[Reallocate resources\nNetSuite]
+    ALLOCATE --> K
+    L -- Yes --> M[Develop training needs\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Training Program Development]
+    M --> N{Training program meets\nregulatory standards?}
+    N -- No --> DEVELOP[Revise training program\nSalesforce]
+    DEVELOP --> M
+    N -- Yes --> O[Implement optimized schedule\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Monitoring and Adjustment]
+    O --> P{Schedule meets performance\ngoals?}
+    P -- No --> ADJUST[Adjust schedule based on\nmonitoring data\nSnowflake]
+    ADJUST --> O
+    P -- Yes --> Q([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style HOLD1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

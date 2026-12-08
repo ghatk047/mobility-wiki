@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Preparation]
+    A([Start]) --> B[Order Ready Notification\nToast POS]
+    B --> C{Order ready?}
+    C -- Yes --> D[Route Assignment\nAlpha Autonomous Delivery Platform]
+    C -- No --> E([Reject])
+    D --> F[Pickup Confirmation\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Pickup and Route Optimization]
+    F --> G{Pickup confirmed?}
+    G -- Yes --> H[Delivery Route Optimization\nAlpha Autonomous Delivery Platform]
+    G -- No --> E
+    H --> I[Contactless Drop-Off\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Drop-Off and Photo Proof]
+    I --> J{Drop-off successful?}
+    J -- Yes --> K[Photo Proof Submission\nAlpha Autonomous Delivery Platform]
+    J -- No --> E
+    K --> L{Photo proof submitted?}
+    L -- Yes --> M[Feedback Collection\nAlpha Autonomous Delivery Platform]
+    L -- No --> E
+  end
+
+  subgraph P4[Phase 4: Feedback and Completion]
+    M --> N{Feedback collected?}
+    N -- Yes --> O[Delivery Completion\nAlpha Autonomous Delivery Platform]
+    N -- No --> E
+    O --> P{Delivery completed?}
+    P -- Yes --> Q[Post-Delivery Review\nAlpha Autonomous Delivery Platform]
+    P -- No --> E
+  end
+
+  subgraph P5[Phase 5: Review and Continuous Improvement]
+    Q --> R{Review complete?}
+    R -- Yes --> S[Continuous Improvement\nAlpha Autonomous Delivery Platform]
+    R -- No --> E
+    S --> T{Improvement applied?}
+    T -- Yes --> U([End])
+    T -- No --> V[Revisit Post-Delivery Review\nAlpha Autonomous Delivery Platform]
+    V --> Q
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

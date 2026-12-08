@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Code Freeze Testing]
+    A([Start]) --> B[Code Freeze and Final\nTesting Kubernetes]
+    B --> C{Data ingestion successful?}
+    C -- Yes --> D[Canary Deployment Planning Alpha ML Platform]
+    C -- No --> E[Backfill from last known state\nand flag degraded confidence Kubernetes]
+    E --> B
+  end
+
+  subgraph P2[Phase 2: Canary Rollout]
+    F(DC) --> G[Canary Rollout Execution Kubernetes]
+    G --> H{Forecast error within tolerance band?}
+    H -- Yes --> I[Monitor and Feedback Loop Apache Kafka]
+    H -- No --> J[Retrain and fall back to baseline model Alpha ML Platform]
+    J --> G
+  end
+
+  subgraph P3[Phase 3: Progressive Rollout]
+    K(DC) --> L[Progressive Rollout Planning Snowflake]
+    L --> M{Projected utilisation above target?}
+    M -- Yes --> N[Rollout Execution Kubernetes]
+    M -- No --> O[Adjust strategy and re-plan Snowflake]
+    N --> P[Post-Rollout Monitoring and Support Apache Kafka]
+  end
+
+  subgraph P4[Phase 4: Post-Rollout Feedback Loop]
+    P --> Q{Feedback positive?}
+    Q -- Yes --> R[Continue operations] --> S([End])
+    Q -- No --> T[Adjust strategy and re-plan Snowflake]
+  end
+
+  subgraph P5[Phase 5: Regulatory Compliance Review]
+    U(DC) --> V[Regulatory Compliance Review MDS]
+    V --> W{Compliance met?}
+    W -- Yes --> X[Final Deployment Approval Snowflake]
+    W -- No --> Y[Remediate and re-review MDS]
+  end
+
+  subgraph P6[Phase 6: Final Deployment]
+    X --> Z([Final deployment approved]) --> A1([End])
+    Y --> V
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Report Submission]
+    A([Start]) --> B[Report Submission\nStripe Connect]
+    B --> C{Data ingestion successful?\n95% completeness threshold}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> E[Triage and prioritization\nAlpha Ride H3]
+  end
+
+  subgraph P2[Phase 2: Triage and Prioritization]
+    E --> F{Triage and prioritize incident\nAlpha Ride H3}
+    F --> G{Projected utilisation above target?\n80% threshold}
+    G -- No --> H[Escalate to incident team\nTwilio]
+    G -- Yes --> I[Data collection and analysis\nCheckr]
+  end
+
+  subgraph P3[Phase 3: Data Analysis and Review]
+    I --> J{Feed completeness above 95 percent?\n95% threshold}
+    J -- No --> K[Backfill from last known state\nand flag degraded confidence]
+    J -- Yes --> L[Incident review meeting\nJoyride Fleet Management Dashboard]
+    L --> M{Projected utilisation above target?\n80% threshold}
+    M -- No --> N[Escalate to incident team\nTwilio]
+    M -- Yes --> O[Determine root cause\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Root Cause Analysis and Mitigation]
+    O --> P{Root cause identified?\nThreshold}
+    P -- No --> Q[Backfill from last known state\nand flag degraded confidence]
+    P -- Yes --> R[Develop mitigation plan\nJoyride Fleet Management Dashboard]
+    R --> S{Supply gap closed below 10 percent?\n90% threshold}
+    S -- No --> T[Re-train model and re-run forecast]
+    S -- Yes --> U[Execute mitigation plan\nJoyride Fleet Management Dashboard]
+    U --> V{Supply gap closed below 10 percent?\n90% threshold}
+    V -- No --> U
+    V -- Yes --> W[Close incident case\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Closure and Review]
+    W --> X([End])
+    D --> E
+    K --> L
+    Q --> O
+    T --> R
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

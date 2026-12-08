@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Transaction Capture]
+    A([Start]) --> B[Transaction Capture\nStripe Connect]
+    B --> C{Merchant accepted in time?}
+    C -- Yes --> D[Verify transaction\nStripe Connect]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Fraud Detection Revenue Recognition]
+    D --> F[Fraud Detection\nAlpha ML Platform]
+    F --> G{Disengagement triggered?}
+    G -- Yes --> H([Suspend])
+    G -- No --> I[Revenue Recognition\nSnowflake]
+    I --> J{Conformity finding raised?}
+    J -- Yes --> K([Escalate])
+    J -- No --> L[Payout Calculation\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Tax Compliance Audit Preparation]
+    L --> M[Tax Compliance\nWorkday HCM]
+    M --> N{Geofence violation detected?}
+    N -- Yes --> O([Suspend])
+    N -- No --> P[Audit Preparation\nSnowflake]
+    P --> Q{Redistribution threshold hit?}
+    Q -- Yes --> R[Rebalance vehicles\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Reconciliation Review Final Payout Processing]
+    R --> S[Reconciliation Review\nSnowflake]
+    S --> T{Surge cap breached?}
+    T -- Yes --> U([Suspend])
+    T -- No --> V[Final Payout Processing\nStripe Connect]
+    V --> W[Generate 1099-NEC\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Reporting Analytics]
+    W --> X[Compliance Monitoring\nWorkday HCM]
+    X --> Y{Fleet cap exceeded?}
+    Y -- Yes --> Z([Suspend])
+    Y -- No --> A1([End])
+  end
+
+  subgraph P6[Phase 6: Rework Loops Exception Handling]
+    E --> A
+    U --> S
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

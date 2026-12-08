@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Onboarding Initiation]
+    A([Start]) --> B[Driver/Courier/Rider Signup\nAlpha ML Platform]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Background Check Initiation\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P2[Phase 2: Application and Verification]
+    D --> E[License Application Submission\nJoyride Fleet Management Dashboard Joyride]
+    E --> F{Strategy generated?\nProjected utilisation above target?}
+    F -- No --> E
+    F -- Yes --> G[Permit Verification\nPopulus Mobility Manager Populus AI]
+  end
+
+  subgraph P3[Phase 3: Payment Setup and Training]
+    G --> H[Payment Setup\nStripe Connect Stripe]
+    H --> I{Adjustment successful?\nSupply gap closed below 10 percent?}
+    I -- No --> H
+    I -- Yes --> J[Training and Orientation\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Compliance Review and Activation]
+    J --> K[Final Compliance Review\nRide Report Ride Report]
+    K --> L{Compliance review passed?\nThreshold met?}
+    L -- No --> K
+    L -- Yes --> M[Activation Approval\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P5[Phase 5: Notification and Monitoring]
+    M --> N[Notification of Activation\nTwilio Twilio Inc.]
+    N --> O{Post-activation monitoring\nindicators within tolerance?}
+    O -- No --> N
+    O -- Yes --> P([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

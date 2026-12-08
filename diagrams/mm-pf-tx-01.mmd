@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Aggregation]
+    A([Start]) --> B[Aggregate transaction data\nStripe Connect, Braintree]
+    B --> C{Data aggregation complete?}
+    C -- Yes --> D[Validate aggregated data\nSnowflake, Databricks]
+    C -- No --> E([Exception])
+    D --> F{Validation successful?}
+    F -- Yes --> G[Prepare for compliance check\nWorkday HCM, Salesforce]
+    F -- No --> E
+  end
+
+  subgraph P2[Phase 2: Compliance Check]
+    G --> H[Conduct compliance check\nIRS Form 1099-NEC / 1099-K]
+    H --> I{Compliance met?}
+    I -- Yes --> J[Prepare filing documents\nNetSuite, Zendesk]
+    I -- No --> E
+  end
+
+  subgraph P3[Phase 3: Filing Preparation]
+    J --> K{Filing preparation complete?}
+    K -- Yes --> L[Submit filings to IRS\nIRS e-Services]
+    K -- No --> E
+  end
+
+  subgraph P4[Phase 4: Notification and Audit Log]
+    L --> M[Notify relevant parties\nTwilio, Email Service]
+    M --> N[Generate audit log\nSnowflake, Databricks]
+    N --> O{Audit log complete?}
+    O -- Yes --> P[Review and adjust filings\nWorkday HCM, Salesforce]
+    O -- No --> E
+  end
+
+  subgraph P5[Phase 5: Final Submission]
+    P --> Q{Review successful?}
+    Q -- Yes --> R[Final submission to IRS\nIRS e-Services]
+    Q -- No --> P
+    R --> S[Notify final status\nTwilio, Email Service]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

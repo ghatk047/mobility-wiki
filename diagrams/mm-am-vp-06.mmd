@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Weather Monitoring]
+    A([Start]) --> B(Monitor Weather Conditions\nFAA UAM ConOps S2_0)
+    B --> C{Weather conditions critical?\nFAA UAM ConOps 2.0}
+    C -- Yes --> D(Identify Alternative Routes\nFAA UAM ConOps S2_0)
+    C -- No --> E(Assess Vertiport Capacity\nSkyports Infrastructure)
+  end
+
+  subgraph P2[Phase 2: Route and Capacity Adjustment]
+    E --> F(Identify Alternative Routes\nFAA UAM ConOps S2_0)
+    F --> G{Routes available?\nFAA UAM ConOps 2.0}
+    G -- Yes --> H(Notify Pilots and Ground Teams\nFlight operations and MRO software)
+    G -- No --> I(Assess Vertiport Capacity\nSkyports Infrastructure)
+  end
+
+  subgraph P3[Phase 3: Flight Operations Monitoring]
+    I --> J(Finalise Route Adjustments\nFAA UAM ConOps S2_0)
+    J --> K(Monitor Flight Execution\nFAA UAM ConOps S2_0, Skyports Infrastructure)
+    K --> L{Flight execution on track?\nFAA UAM ConOps 2.0}
+    L -- No --> I
+    L -- Yes --> M(Update Flight Intent Sharing\nFAA UAM ConOps S2_0)
+  end
+
+  subgraph P4[Phase 4: Operations Plan Evaluation]
+    M --> N(Evaluate Impact of Weather and Capacity Reduction\nFlight operations and MRO software, FAA UAM ConOps S2_0)
+    N --> O{Impact within tolerances?\nFlight operations and MRO software}
+    O -- Yes --> P(Adjust Operations Plan\nFlight operations and MRO software, Skyports Infrastructure)
+    O -- No --> Q(Evaluate Impact of Weather and Capacity Reduction\nFlight operations and MRO software, FAA UAM ConOps S2_0)
+  end
+
+  subgraph P5[Phase 5: Process Review]
+    P --> R(Review and Document Process\nFlight operations and MRO software)
+    R --> S{Process reviewed?\nCertification Program Manager, Designated Engineering Representative}
+    S -- No --> Q
+    S -- Yes --> T([End])
+  end
+
+  subgraph P6[Phase 6: Stakeholder Reporting]
+    T --> U(Report to Stakeholders\nFlight operations and MRO software)
+    U --> V{Stakeholders informed?\nVertiport Operations Manager, Chief Pilot}
+    V -- No --> U
+    V -- Yes --> W([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Flight Intent Submission]
+    A([Start]) --> B[Submit flight intent\nFAA UAM ConOps 2.0]
+    B --> C{Intent valid?}
+    C -- No --> E([Reject])
+    C -- Yes --> D[Calculate weight and balance\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: Weight and Balance Pre-flight Inspection]
+    D --> F{Weight within limits?}
+    F -- No --> BACKFILL1[Review flight plan\nFAA UAM ConOps 2.0]
+    BACKFILL1 --> B
+    F -- Yes --> G[Conduct pre-flight inspection\nFlight operations and MRO software]
+    G --> H{Inspection passed?}
+    H -- No --> E
+  end
+
+  subgraph P3[Phase 3: Flight Release Authorization Vertiport Scheduling]
+    H -- Yes --> I[Request flight release authorization\nFAA Type Certification Process 5 stages]
+    I --> J{Authorization granted?}
+    J -- No --> E
+    J -- Yes --> K[Schedule at vertiport\nSkyports Infrastructure]
+    K --> L{Scheduling successful?}
+    L -- No --> BACKFILL2[Notify PSU of delay\nFAA UAM ConOps 2.0]
+    BACKFILL2 --> G
+    L -- Yes --> M[Dispatch notification\nFAA UAM ConOps 2.0]
+  end
+
+  subgraph P4[Phase 4: Takeoff Preparation Execution]
+    M --> N[Prepare for takeoff\nFlight operations and MRO software]
+    N --> O{Takeoff preparations complete?}
+    O -- No --> BACKFILL3[Review takeoff checklist\nFlight operations and MRO software]
+    BACKFILL3 --> N
+    O -- Yes --> P[Execute takeoff\nFlight operations and MRO software]
+    P --> Q{Takeoff successful?}
+    Q -- No --> E
+  end
+
+  subgraph P5[Phase 5: Flight Monitoring Completion]
+    Q -- Yes --> R[Monitor flight\nFAA UAM ConOps 2.0]
+    R --> S{Flight within parameters?}
+    S -- No --> BACKFILL4[Notify PSU of deviation\nFAA UAM ConOps 2.0]
+    BACKFILL4 --> P
+    S -- Yes --> T[Complete flight and generate report\nFAA UAM ConOps 2.0]
+    T --> U{Report submitted?}
+    U -- No --> E
+    U -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

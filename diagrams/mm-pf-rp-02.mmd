@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trip Initiation]
+    S1([Start]) --> A[Trip/Order Initiation\nStripe Connect]
+    A --> B{Data ingestion successful?\nabove 95 percent?}
+    B -- No --> C[Backfill from last known state\nand flag degraded confidence]
+    C --> A
+    B -- Yes --> D[Publish vacancy and\nbuild candidate pipeline]
+  end
+
+  subgraph P2[Phase 2: Driver/Courier Assignment]
+    D --> E[Driver/Courier assignment\nAlpha ML Platform]
+    E --> F{Supply gap closed below\n10 percent?}
+    F -- No --> G[Reassign or cancel trip]
+    F -- Yes --> H[Fleet Management Update\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Payment Capture and Dispatch]
+    H --> I[Payment capture\nBraintree]
+    I --> J{Data ingestion successful?\nabove 95 percent?}
+    J -- No --> K[Backfill from last known state\nand flag degraded confidence]
+    K --> I
+    J -- Yes --> L[Order dispatch\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Trip Completion and Settlement Preparation]
+    L --> M[Trip/Order completion\nStripe Connect]
+    M --> N{Data ingestion successful?\nabove 95 percent?}
+    N -- No --> O[Backfill from last known state\nand flag degraded confidence]
+    O --> M
+    N -- Yes --> P[Settlement preparation\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Settlement Execution and Review]
+    P --> Q[Settlement execution\nStripe Connect]
+    Q --> R{Data ingestion successful?\nabove 95 percent?}
+    R -- No --> S[Backfill from last known state\nand flag degraded confidence]
+    S --> Q
+    R -- Yes --> T[Post-settlement review\nDatabricks]
+  end
+
+  subgraph P6[Phase 6: Audit and Compliance]
+    T --> U[Audit and compliance\nWorkday HCM]
+    U --> V{Compliance breached?\nwithin tolerance band?}
+    V -- No --> W([End])
+    V -- Yes --> X([Escalate])
+  end
+
+  style S1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

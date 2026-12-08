@@ -1,0 +1,48 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Assess Weather Impact]
+    Start([Start]) --> AssessWeather[Assess weather impact\nPopulus Mobility Manager Populus AI]
+    AssessWeather --> WeatherImpact{Severity above critical threshold?}
+    WeatherImpact -- Yes --> NotifyOperations[Notify City Operations Lead\nJoyride Fleet Management Dashboard Joyride]
+    WeatherImpact -- No --> EvaluateUtilization[Evaluate fleet utilization\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P2[Phase 2: Identify Vehicles for Withdrawal]
+    EvaluateUtilization --> Utilization{Fleet utilisation above target?}
+    Utilization -- Yes --> IdentifyVehicles[Identify vehicles for withdrawal\nJoyride Fleet Management Dashboard Joyride]
+    Utilization -- No --> NotifyOperations
+  end
+
+  subgraph P3[Phase 3: Notify Affected Riders]
+    IdentifyVehicles --> NotifyRiders[Notify affected riders\nJoyride Fleet Management Dashboard Joyride]
+    NotifyRiders --> Notification{Notification successful?}
+    Notification -- Yes --> WithdrawVehicles[Withdraw vehicles from service\nJuicer / Fleet Charger]
+    Notification -- No --> NotifyRiders
+  end
+
+  subgraph P4[Phase 4: Update Compliance and Monitor Performance]
+    WithdrawVehicles --> UpdateCompliance[Update fleet cap compliance\nRide Report Ride Report]
+    UpdateCompliance --> Compliance{Fleet cap exceeded?}
+    Compliance -- Yes --> Escalate[Escalate to City Operations Lead\nJoyride Fleet Management Dashboard Joyride]
+    Compliance -- No --> MonitorPerformance[Monitor vehicle performance\nIoT Telemetry Engineer]
+  end
+
+  subgraph P5[Phase 5: Adjust Strategy and Review Report]
+    MonitorPerformance --> Performance{Performance meets standards?}
+    Performance -- Yes --> AdjustStrategy[Adjust fleet strategy\nJoyride Fleet Management Dashboard Joyride]
+    Performance -- No --> MonitorPerformance
+    AdjustStrategy --> ReviewReport[Review and report\nCity Operations Lead]
+    ReviewReport --> Review{Report reviewed?}
+    Review -- Yes --> End([End])
+    Review -- No --> ReviewReport
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style WeatherImpact fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Utilization fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Notification fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Compliance fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Performance fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Review fill:#10b3c6,color:#fff,stroke:#10b3c6

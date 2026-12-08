@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> NodeA[Collect supply and demand data\nAlpha ML Platform]
+    NodeA --> DecA{Feed completeness above 95 percent?}
+    DecA -- No --> BackfillA[Backfill missing data from last known state\nAlpha ML Platform]
+    BackfillA --> NodeA
+    DecA -- Yes --> NodeB[Demand Estimation\nAlpha Ride AlphaETA]
+  end
+
+  subgraph P2[Phase 2: Supply and Demand Analysis]
+    NodeB --> NodeC[Supply Estimation\nAlpha Ride H3]
+    NodeC --> DecB{Projected utilisation above target?}
+    DecB -- No --> AdjustSupply[Adjust supply allocation\nAlpha ML Platform]
+    AdjustSupply --> NodeC
+    DecB -- Yes --> NodeD[Surge Multiplier Calculation\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Zone and Incentive Management]
+    NodeD --> NodeE[Zone Publication\nAlpha ML Platform]
+    NodeE --> DecC{Zone publication successful?}
+    DecC -- No --> RePublishZones[Re-publish zones with adjustments\nAlpha ML Platform]
+    RePublishZones --> NodeE
+    DecC -- Yes --> NodeF[Incentive Program Adjustment\nStripe Connect]
+  end
+
+  subgraph P4[Phase 4: Monitoring and Analysis]
+    NodeF --> NodeG[Promotion Redemption Rate Monitoring\nBraintree]
+    NodeG --> DecD{Redemption rate within tolerance band?}
+    DecD -- No --> AdjustIncentives[Adjust incentive program parameters\nStripe Connect]
+    AdjustIncentives --> NodeF
+    DecD -- Yes --> NodeH[Take Rate Analysis\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Subscription and Review]
+    NodeH --> NodeI[Subscription Attach and Churn Rate Monitoring\nSquare POS]
+    NodeI --> DecE{Churn rate below threshold?}
+    DecE -- No --> RetargetSubscriptions[Retarget high-churn subscriptions\nSquare POS]
+    RetargetSubscriptions --> NodeI
+    DecE -- Yes --> NodeJ[Surge Multiplier Review\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Outcome and End]
+    NodeJ --> DecF{Surge multiplier review approved?}
+    DecF -- No --> ReReviewMultiplier[Re-review surge multiplier adjustments\nAlpha ML Platform]
+    ReReviewMultiplier --> NodeJ
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BackfillA fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RePublishZones fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AdjustSupply fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AdjustIncentives fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RetargetSubscriptions fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ReReviewMultiplier fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

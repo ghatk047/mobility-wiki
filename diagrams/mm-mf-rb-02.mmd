@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion and Analysis]
+    A([Start]) --> B[Ingest data\nPopulus Mobility Manager Populus AI]
+    B --> C{Data ingestion successful?}
+    C -- No --> E([Exception])
+    C -- Yes --> D[Analyse supply and demand\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P2[Phase 2: Demand and Supply Assessment]
+    D --> F{Demand exceeds supply threshold?}
+    F -- No --> G[Monitor for changes\nJoyride Fleet Management Dashboard Joyride]
+    G --> F
+    F -- Yes --> H[Identify rebalancing zones\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P3[Phase 3: Route Planning]
+    H --> I[Plan routes for rebalancing vans\nJoyride Fleet Management Dashboard Joyride]
+    I --> J{Routes planned successfully?}
+    J -- No --> E
+    J -- Yes --> K[Dispatch rebalancing vans\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P4[Phase 4: Vehicle Pickup and Drop-off]
+    K --> L[Vehicle pickup and drop-off\nJoyride Fleet Management Dashboard Joyride]
+    L --> M{Pickup and drop-off completed?}
+    M -- No --> E
+    M -- Yes --> N[Battery swap management\nJuicer / Fleet Charger]
+  end
+
+  subgraph P5[Phase 5: Battery Swap Management]
+    N --> O{Battery swap successful?}
+    O -- No --> E
+    O -- Yes --> P[Post-redistribution analysis\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P6[Phase 6: Feedback Loop and Continuous Improvement]
+    P --> Q{Improvements identified?}
+    Q -- No --> R[Monitor for further changes\nJoyride Fleet Management Dashboard Joyride]
+    R --> Q
+    Q -- Yes --> S([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

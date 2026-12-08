@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Setup]
+    A([Start]) --> B[Initial Account Creation\nStripe Connect]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> E[Background Check Request\nCheckr] --> F{Compliance check passed?\nwithin tolerance band?} --> G([End])
+  end
+
+  subgraph P2[Phase 2: Verification and Setup]
+    D --> H[Payment Setup Confirmation\nBraintree] --> I{Strategy generated?\nabove target?}
+    I -- No --> J[Adjustment required to close supply gap below 10 percent?]
+    I -- Yes --> K[First-Trip Activation\nJoyride Fleet Management Dashboard] --> L{Activation confirmed?\nwithin threshold?} --> G
+  end
+
+  subgraph P3[Phase 3: Onboarding Funnel Recovery]
+    J --> M[Onboarding Funnel Recovery\nPopulus Mobility Manager] --> N{Trip completed successfully?\nabove target?}
+    N -- No --> O[Reactivation attempt\nand rework loop to First-Trip Activation]
+    N -- Yes --> G
+  end
+
+  subgraph P4[Phase 4: Compliance and Confirmation]
+    L --> P[Compliance Check\nRide Report] --> Q{Projected utilisation above target?\ncompliant?}
+    Q -- No --> R[Adjustment required to meet compliance threshold?]
+    Q -- Yes --> S[Final Activation Confirmation\nTwilio] --> T{Activation confirmed?\neligible?} --> G
+  end
+
+  subgraph P5[Phase 5: Monitoring and Feedback]
+    S --> U[First-Trip Monitoring\nAlpha Ride AlphaETA] --> V{Supply gap exceeds threshold?\nabove cap?}
+    V -- No --> W[Post-Trip Feedback Collection\nJoyride Fleet Management Dashboard] --> G
+    V -- Yes --> X[Redistribute resources\nand rework loop to First-Trip Activation]
+  end
+
+  subgraph P6[Phase 6: Exception Handling and Escalation]
+    D --> Y([Reject]) --> G
+    J --> Z([Suspend]) --> G
+    O --> A
+    R --> K
+    X --> L
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

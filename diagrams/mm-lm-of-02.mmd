@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Placement]
+    Start([Start]) --> StepA[Order Placement Confirmation\nToast POS Toast, Inc.]
+    StepA --> DecA{Confirmation received?}
+    DecA -- No --> Exception1([Reject])
+    DecA -- Yes --> StepB[Menu Sync Verification\nOlo Olo Inc.]
+  end
+
+  subgraph P2[Phase 2: Routing and Acceptance]
+    StepB --> DecB{Sync successful?}
+    DecB -- No --> Exception1
+    DecB -- Yes --> StepC[Order Routing Decision\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+    StepC --> DecC{Route assigned?}
+    DecC -- No --> StepA
+    DecC -- Yes --> StepD[Courier Acceptance Check\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+  end
+
+  subgraph P3[Phase 3: Pickup Verification]
+    StepD --> DecD{Courier accepted?}
+    DecD -- No --> Exception1
+    DecD -- Yes --> StepE[Pickup Verification at Restaurant\nToast POS Toast, Inc.]
+    StepE --> DecE{Pickup verified?}
+    DecE -- No --> StepC
+    DecE -- Yes --> StepF[Autonomous Robot Pickup\nAlpha Delivery Dot Alpha Delivery Labs in-house]
+  end
+
+  subgraph P4[Phase 4: Handoff and Delivery]
+    StepF --> DecF{Robot pickup successful?}
+    DecF -- No --> Exception1
+    DecF -- Yes --> StepG[Order Handoff to Drone\nAlpha Delivery Air Alpha Delivery]
+    StepG --> DecG{Handoff confirmed?}
+    DecG -- No --> StepE
+    DecG -- Yes --> StepH[Drone Delivery Confirmation\nAlpha Delivery Air Alpha Delivery]
+  end
+
+  subgraph P5[Phase 5: Completion and Review]
+    StepH --> DecH{Delivery confirmed?}
+    DecH -- No --> Exception1
+    DecH -- Yes --> StepI[Order Completion and Feedback\nToast POS Toast, Inc.]
+    StepI --> DecI{Feedback received?}
+    DecI -- No --> StepG
+    DecI -- Yes --> StepJ[Post-Delivery Review\nToast POS Toast, Inc.]
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    StepJ --> DecJ{Review complete?}
+    DecJ -- No --> StepI
+    DecJ -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

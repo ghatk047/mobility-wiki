@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Parameters]
+    Start([Start]) --> NodeA[Define Incentive Program Parameters\nAlpha ML Platform]
+    NodeA --> DecA{Parameters defined correctly?}
+    DecA -- Yes --> NodeB[Collect Historical Data\nStripe Connect]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Segment and Test]
+    NodeB --> DecB{Data collection complete?}
+    DecB -- Yes --> NodeC[Segment Data by Archetype\nAlpha Ride H3]
+    DecB -- No --> NodeB
+    NodeC --> NodeD[Run Incrementality Tests\nAlpha ML Platform Online Prediction Service]
+  end
+
+  subgraph P3[Phase 3: Analyze and Identify]
+    NodeD --> DecC{Tests completed successfully?}
+    DecC -- Yes --> NodeE[Analyze Incremental Impact\nGoogle Maps Platform]
+    DecC -- No --> NodeD
+    NodeE --> NodeF[Identify Cost-Effective Incentives\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P4[Phase 4: Deploy and Monitor]
+    NodeF --> DecD{Incentives identified?}
+    DecD -- Yes --> NodeG[Deploy Optimized Incentives\nStripe Connect]
+    DecD -- No --> NodeE
+    NodeG --> NodeH[Monitor Incentive Performance\nBraintree PayPal]
+  end
+
+  subgraph P5[Phase 5: Adjust and Document]
+    NodeH --> DecE{Performance data available?}
+    DecE -- Yes --> NodeI[Adjust Incentives Based on Performance\nTwilio Twilio Inc.]
+    DecE -- No --> NodeH
+    NodeI --> NodeJ[Document Findings and Recommendations\nOpenStreetMap OSM Foundation]
+  end
+
+  subgraph P6[Phase 6: End]
+    NodeJ --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

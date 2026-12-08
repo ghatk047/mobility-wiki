@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest data\nGBFS feed and trip event stream] 
+    B --> C{Data ingestion successful?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    D --> B
+    C -- Yes --> E[Generate short-horizon forecast\nAlpha ML Platform online prediction]
+  end
+
+  subgraph P2[Phase 2: Forecast Validation]
+    E --> F{Forecast error within tolerance band?}
+    F -- No --> G[Trigger retraining and\nfall back to baseline model]
+    G --> E
+    F -- Yes --> H[Publish positioning guidance\nto supply heat map]
+  end
+
+  subgraph P3[Phase 3: Swap Request Generation]
+    H --> I[Battery swap prioritized?\nProjected utilisation above target?]
+    I -- No --> J[Generate battery swap request\nJoyride Fleet Management Dashboard]
+    J --> K[Charging station availability check\nPopulus Mobility Manager] 
+    K --> L{Station available?}
+    L -- No --> M[Notify fleet operations manager\nfor manual intervention]
+    L -- Yes --> N[Battery swap execution\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Swap Execution and Inspection]
+    N --> O[Post-swap vehicle inspection\nJoyride Fleet Management Dashboard]
+    O --> P{Inspection passed?}
+    P -- No --> Q[Notify field mechanic for repair\nand re-swapping]
+    P -- Yes --> R[Update fleet management dashboard\nJoyride Fleet Management Dashboard] 
+  end
+
+  subgraph P5[Phase 5: Compliance and Reporting]
+    R --> S[Generate compliance report\nRide Report]
+    S --> T{Compliance report generated?}
+    T -- No --> U[Notify city operations lead for review]
+    T -- Yes --> V([End])
+  end
+
+  subgraph P6[Phase 6: Review and Adjust]
+    V --> W[Review and adjust prioritization\nJoyride Fleet Management Dashboard] 
+    W --> X{Strategy generated?}
+    X -- No --> Y[Adjust prioritization algorithm\nJoyride Fleet Management Dashboard]
+    X -- Yes --> Z([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6

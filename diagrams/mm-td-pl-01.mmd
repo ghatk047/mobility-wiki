@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define SLOs]
+    Start([Start]) --> NodeA[Define Initial SLOs\nSnowflake]
+    NodeA --> DecA{SLOs defined above target?}
+    DecA -- Yes --> NodeB[Align SLOs with Regulatory Requirements\nOpenStreetMap]
+    DecA -- No --> Rework1[Adjust initial SLOs\nData Platform Architect]
+    Rework1 --> NodeA
+  end
+
+  subgraph P2[Phase 2: Set Error Budgets]
+    NodeB --> NodeC[Set Error Budgets\nAlpha ML Platform]
+    NodeC --> DecB{Error budgets set within tolerance?}
+    DecB -- Yes --> NodeD[Review and Validate SLOs\nKubernetes]
+    DecB -- No --> Rework2[Re-evaluate error budget thresholds\nML Platform Engineer]
+    Rework2 --> NodeC
+  end
+
+  subgraph P3[Phase 3: Communicate and Monitor]
+    NodeD --> NodeE[Communicate SLOs to Stakeholders\nSalesforce]
+    NodeE --> DecC{Stakeholder communication complete?}
+    DecC -- Yes --> NodeF[Implement Monitoring and Alerts\nApache Kafka]
+    DecC -- No --> Rework3[Re-communicate SLOs\nTelematics Engineer]
+    Rework3 --> NodeE
+  end
+
+  subgraph P4[Phase 4: Review and Adjust]
+    NodeF --> NodeG[Review and Adjust SLOs\nAlpha Ride H3]
+    NodeG --> DecD{SLO adjustments met?}
+    DecD -- Yes --> NodeH[Document and Archive Process\nZendesk]
+    DecD -- No --> Rework4[Re-adjust SLOs\nMapping Operations Manager]
+    Rework4 --> NodeF
+  end
+
+  subgraph P5[Phase 5: Train and Monitor Compliance]
+    NodeH --> NodeI[Train Operators on New SLOs\nJoyride Fleet Management Dashboard]
+    NodeI --> DecE{Operators trained?}
+    DecE -- Yes --> NodeJ[Monitor Compliance with New SLOs\nDatabricks]
+    DecE -- No --> Rework5[Re-train operators\nTelematics Engineer]
+    Rework5 --> NodeI
+  end
+
+  subgraph P6[Phase 6: Final Review and End]
+    NodeJ --> DecF{Compliance met?}
+    DecF -- Yes --> End([End])
+    DecF -- No --> Reject([Reject])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

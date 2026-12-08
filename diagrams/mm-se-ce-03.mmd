@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: End-of-Life Detection]
+    Start([Start]) --> NodeA[Component end-of-life detection\nJoyride Fleet Management Dashboard]
+    NodeA --> DecA{Battery health below\n20 percent?}
+    DecA -- Yes --> NodeB[Initiate disposal process\nSnowflake]
+    DecA -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Disposal Assessment]
+    NodeB --> NodeC[Conduct disposal assessment\nSnowflake]
+    NodeC --> DecB{Disposal cost below\nbudget threshold?}
+    DecB -- Yes --> NodeD[Record disposal details\nSnowflake]
+    DecB -- No --> Hold1
+  end
+
+  subgraph P3[Phase 3: Collection and Sorting]
+    NodeD --> NodeE[Collect components\nJoyride Fleet Management Dashboard]
+    NodeE --> NodeF[Sort components by type\nDatabricks]
+    NodeF --> DecC{Sorting accuracy above\n90 percent?}
+    DecC -- Yes --> NodeG[Inspect components\nDatabricks]
+    DecC -- No --> NodeH[Re-sort components\nDatabricks]
+    NodeH --> NodeF
+  end
+
+  subgraph P4[Phase 4: Refurbishment Planning and Execution]
+    NodeG --> DecD{Inspection defects below\n10 percent?}
+    DecD -- Yes --> NodeI[Plan refurbishment steps\nSnowflake]
+    DecD -- No --> Hold1
+    NodeI --> NodeJ[Execute refurbishment\nAlpha Mobility in-house e-bike platform]
+    NodeJ --> DecE{Refurbishment cost below\nbudget threshold?}
+    DecE -- Yes --> NodeK[Verify component functionality\nJoyride Fleet Management Dashboard]
+    DecE -- No --> Hold1
+  end
+
+  subgraph P5[Phase 5: Testing and Reintegration Planning]
+    NodeK --> DecF{Component performance above\n80 percent?}
+    DecF -- Yes --> NodeL[Plan reintegration\nSnowflake]
+    DecF -- No --> Hold1
+  end
+
+  subgraph P6[Phase 6: Reintegration Execution and Monitoring]
+    NodeL --> NodeM[Integrate component back into fleet\nJoyride Fleet Management Dashboard]
+    NodeM --> NodeN[Monitor component performance\nSnowflake]
+    NodeN --> DecG{Performance metrics within\ntolerance band?}
+    DecG -- Yes --> End([End])
+    DecG -- No --> Hold1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

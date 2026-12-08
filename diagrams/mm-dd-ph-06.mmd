@@ -1,0 +1,91 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Classification and Compliance]
+    S1([Start]) --> A[Item Classification\nOperator-internal fleet orchestration platforms]
+    A --> B{Feed completeness\nabove 95 percent?}
+    B -- No --> A
+    B -- Yes --> C[Regulatory Compliance Check\nFAA Part 107]
+    C --> D{BVLOS waiver approved?\nFAA 14 CFR Part 108 proposed}
+    D -- No --> E([Reject])
+    D -- Yes --> F[Continue to Phase 2]
+  end
+
+  subgraph P2[Phase 2: Temperature Control Setup and Packaging Check]
+    F --> G[Temperature Control System Setup\nAlpha Drone Platform 2 P2]
+    G --> H{Setup successful?\nThreshold exceeded?}
+    H -- No --> G
+    H -- Yes --> I[Hazardous Material Packaging Check\nOperator-internal fleet orchestration platforms]
+    I --> J{Packaging compliant?\nFAA 14 CFR Part 107}
+    J -- No --> K([Reject])
+    J -- Yes --> L[Continue to Phase 3]
+  end
+
+  subgraph P3[Phase 3: Dispatch and Flight Path Planning]
+    L --> M[Drone Dispatch\nAlpha Drone Platform 2 P2]
+    M --> N{Supply gap closed?\nBelow 10 percent?}
+    N -- No --> M
+    N -- Yes --> O[Flight Path Planning\nASTM F3548-21]
+    O --> P{Projected utilisation above\ntarget?\nFAA 14 CFR Part 107}
+    P -- No --> O
+    P -- Yes --> Q[Continue to Phase 4]
+  end
+
+  subgraph P4[Phase 4: Loading and Safety Check]
+    Q --> R[Item Loading onto Drone\nAlpha Drone Platform 2 P2]
+    R --> S{Load successful?\nThreshold exceeded?}
+    S -- No --> R
+    S -- Yes --> T[Pre-flight Safety Check\nOperator-internal fleet orchestration platforms]
+    T --> U{Safety checks passed?\nFAA 14 CFR Part 107}
+    U -- No --> T
+    U -- Yes --> V[Continue to Phase 5]
+  end
+
+  subgraph P5[Phase 5: Flight and Unloading]
+    V --> W[Drone Takeoff and Flight\nAlpha Drone Platform 2 P2]
+    W --> X{Flight path feasible?\nFAA 14 CFR Part 107}
+    X -- No --> W
+    X -- Yes --> Y[Item Unloading at Destination\nAlpha Drone Platform 2 P2]
+    Y --> Z{Unloading successful?\nThreshold exceeded?}
+    Z -- No --> Y
+    Z -- Yes --> AA([End])
+  end
+
+  subgraph P6[Phase 6: Rework and Exception Handling]
+    G --> BB[Backfill from last known state\nand flag degraded confidence]
+    BB --> G
+    T --> CC[Recheck safety checks\nOperator-internal fleet orchestration platforms]
+    CC -- No --> T
+    CC -- Yes --> DD([Suspend])
+  end
+
+  style S1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DD fill:#0f2a5c,color:#fff,stroke:#0f2a5c

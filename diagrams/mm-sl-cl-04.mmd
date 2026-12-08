@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Accident Report Reception]
+    Start([Start]) --> StepA[Accident Report Reception\nAlpha ML Platform]
+    StepA --> DecA{Report received?}
+    DecA -- No --> Rej1([Reject])
+    DecA -- Yes --> StepB[Initial Assessment\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P2[Phase 2: Claim Notification and Documentation]
+    StepB --> DecB{Assessment complete?\nBackground check cleared?}
+    DecB -- No --> Rej1
+    DecB -- Yes --> StepC[Claim Notification\nStripe Connect Stripe]
+    StepC --> DecC{Notification sent?}
+    DecC -- No --> Rej1
+    DecC -- Yes --> StepD[Claim Documentation\nBraintree PayPal]
+  end
+
+  subgraph P3[Phase 3: Claim Investigation and Approval]
+    StepD --> DecD{Documentation complete?}
+    DecD -- No --> Rej1
+    DecD -- Yes --> StepE[Claim Investigation\nJoyride Fleet Management Dashboard Joyride]
+    StepE --> DecE{Investigation complete?\nFacts gathered?}
+    DecE -- No --> StepE
+    DecE -- Yes --> StepF[Claim Approval\nLacuna Lacuna Technologies]
+  end
+
+  subgraph P4[Phase 4: Compensation Notification and Payment]
+    StepF --> DecF{Approval complete?\nCompensation determined?}
+    DecF -- No --> Rej1
+    DecF -- Yes --> StepG[Compensation Notification\nTwilio Twilio Inc.]
+    StepG --> DecG{Notification sent?}
+    DecG -- No --> Rej1
+    DecG -- Yes --> StepH[Compensation Payment\nStripe Connect Stripe]
+  end
+
+  subgraph P5[Phase 5: Regulatory Reporting and Review]
+    StepH --> DecH{Payment complete?}
+    DecH -- No --> Rej1
+    DecH -- Yes --> StepI[Regulatory Reporting\nIRS Form 1099-NEC / 1099-K]
+    StepI --> DecI{Report submitted?}
+    DecI -- No --> Rej1
+    DecI -- Yes --> StepJ[Post-Accident Review\nOpenStreetMap OSM Foundation]
+    StepJ --> DecJ{Review complete?\nLessons learned identified?}
+    DecJ -- No --> StepJ
+    DecJ -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

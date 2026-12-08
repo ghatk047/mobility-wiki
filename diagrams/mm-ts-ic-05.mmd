@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitReview[Initiate Insurance Review\nAlpha ML Platform]
+    InitReview --> AssessRisk[Assess Risk Exposure\nCheckr Checkr, Inc.]
+    AssessRisk --> Decision1{Risk exposure below threshold?}
+    Decision1 -- No --> Rej1([Reject])
+    Decision1 -- Yes --> EvalPolicy[Evaluate Insurance Policies\nStripe Connect Stripe]
+  end
+
+  subgraph P2[Phase 2: Evaluation]
+    EvalPolicy --> IdentifyGaps[Identify Coverage Gaps\nBraintree PayPal]
+    IdentifyGaps --> NegotiatePolicies[Negotiate New Policies\nTwilio Twilio Inc.]
+    NegotiatePolicies --> ReviewPolicies[Review Proposed Policies\nOpenStreetMap OSM Foundation]
+    ReviewPolicies --> Decision2{Proposed policies approved?}
+    Decision2 -- No --> Rej1
+    Decision2 -- Yes --> FinalizePolicy[Finalize Insurance Policies\nGoogle Maps Platform Google]
+  end
+
+  subgraph P3[Phase 3: Implementation]
+    FinalizePolicy --> ImplementPolicy[Implement New Policies\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+    ImplementPolicy --> Decision3{Implementation successful?}
+    Decision3 -- No --> Rej1
+    Decision3 -- Yes --> MonitorPolicy[Monitor Policy Performance\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P4[Phase 4: Adjustment]
+    MonitorPolicy --> AdjustPolicies[Adjust Policies as Needed\nAlpha Mobility in-house e-bike platform Alpha Mobility Technology OÜ]
+    AdjustPolicies --> Decision4{Adjustments effective?}
+    Decision4 -- No --> MonitorPolicy
+    Decision4 -- Yes --> End([End])
+  end
+
+  subgraph P5[Phase 5: Re-evaluation]
+    Decision1 -- No --> AssessRiskAgain[Reassess Risk Exposure\nCheckr Checkr, Inc.]
+    AssessRiskAgain --> Decision5{Revised risk exposure below threshold?}
+    Decision5 -- No --> Rej1
+    Decision5 -- Yes --> EvalPolicyAgain[Evaluate Insurance Policies Again\nStripe Connect Stripe]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    AdjustPolicies --> MonitorPerformance[Monitor Policy Performance Continuously\nJoyride Fleet Management Dashboard Joyride]
+    MonitorPerformance --> Decision6{Performance meets standards?}
+    Decision6 -- No --> AdjustPoliciesAgain[Adjust Policies as Needed Again\nAlpha Mobility in-house e-bike platform Alpha Mobility Technology OÜ]
+    Decision6 -- Yes --> End
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Decision1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision6 fill:#10b3c6,color:#fff,stroke:#10b3c6

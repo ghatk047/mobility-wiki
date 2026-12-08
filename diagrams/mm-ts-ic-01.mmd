@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    A([Start]) --> B[Collect usage data\nAlpha ML Platform, Checkr]
+    B --> C{Data completeness above threshold?}
+    C -- No --> D[Request additional data\nAlpha ML Platform, Checkr]
+    D --> B
+    C -- Yes --> E[Process collected data\nAlpha ML Platform, Checkr]
+  end
+
+  subgraph P2[Phase 2: Risk Assessment]
+    E --> F[Assess risk level\nAlpha ML Platform, Alpha Ride H3]
+    F --> G{Risk level within acceptable range?}
+    G -- No --> H[Escalate to higher authority\nAlpha ML Platform, Alpha Ride H3]
+    H --> I[Review escalated case\nSafety Incident Responder]
+    I --> J{Risk mitigated?}
+    J -- No --> H
+    J -- Yes --> K[Record risk assessment\nAlpha ML Platform, Alpha Ride H3]
+  end
+
+  subgraph P3[Phase 3: Coverage Determination]
+    K --> L[Determine insurance coverage\nStripe Connect, Braintree]
+    L --> M{Coverage meets policy requirements?}
+    M -- No --> N[Adjust coverage parameters\nStripe Connect, Braintree]
+    N --> L
+    M -- Yes --> O[Issue policy document\nStripe Connect, Braintree]
+  end
+
+  subgraph P4[Phase 4: Fraud Detection]
+    O --> P[Detect potential fraud\nAlpha ML Platform, Alpha Ride AlphaETA]
+    P --> Q{Fraud detected?}
+    Q -- No --> R[Record clean transaction\nAlpha ML Platform, Alpha Ride H3]
+    Q -- Yes --> S[Investigate fraud case\nFraud Investigations Analyst]
+    S --> T{Fraud confirmed?}
+    T -- No --> P
+    T -- Yes --> U[Report fraud to compliance\nAlpha ML Platform, Alpha Ride H3]
+  end
+
+  subgraph P5[Phase 5: Review and Adjust]
+    R --> V[Review transaction for anomalies\nSpecial Investigations Unit Lead]
+    V --> W{Anomalies detected?}
+    W -- No --> X[Finalize transaction record\nStripe Connect, Braintree]
+    W -- Yes --> Y[Adjust transaction parameters\nStripe Connect, Braintree]
+    Y --> V
+  end
+
+  subgraph P6[Phase 6: Communication and Update]
+    X --> Z[Communicate to users\nTwilio, Braintree]
+    Z --> AA[Update internal systems\nStripe Connect, Braintree]
+    AA --> AB{System update successful?}
+    AB -- No --> AC[Retry system update\nStripe Connect, Braintree]
+    AC --> AA
+    AB -- Yes --> AD[Audit transaction for compliance\nAlpha ML Platform, Alpha Ride H3]
+    AD --> AE{Compliance met?}
+    AE -- No --> AF[Escalate to compliance team\nAlpha ML Platform, Alpha Ride H3]
+    AE -- Yes --> AG([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AG fill:#0f2a5c,color:#fff,stroke:#0f2a5c

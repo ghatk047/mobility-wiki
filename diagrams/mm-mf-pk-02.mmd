@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vehicle Arrival Notification]
+    Start([Start]) --> Notify[Fleet Operations Manager\nJoyride Fleet Management Dashboard]
+    Notify --> DecNotify{Notification received within\ntimeframe?}
+    DecNotify -- No --> Exception1([Reject])
+    DecNotify -- Yes --> InitialCheck[Parking Compliance Coordinator\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Initial Compliance Check]
+    InitialCheck --> DecInitial{Compliance level meets\nthreshold?}
+    DecInitial -- No --> Exception1
+    DecInitial -- Yes --> PhotoCapture[Juicer / Fleet Charger\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Photo Capture and Review]
+    PhotoCapture --> DecPhoto{Photo capture quality\nabove threshold?}
+    DecPhoto -- No --> Exception2([Hold])
+    DecPhoto -- Yes --> PhotoReview[Parking Compliance Coordinator\nJoyride Fleet Management Dashboard]
+    PhotoReview --> DecReview{Photo review accuracy\nabove 90 percent?}
+    DecReview -- No --> PhotoCapture
+    DecReview -- Yes --> Adjudication[Fleet Operations Manager\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Compliance Adjudication]
+    Adjudication --> DecAdjudicate{Compliance adjudicated\nwithin tolerance band?}
+    DecAdjudicate -- No --> Exception1
+    DecAdjudicate -- Yes --> NotifyAdjudication[Parking Compliance Coordinator\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Rebalancing and Final Check]
+    NotifyAdjudication --> DecNotifyAdjud{Notification sent successfully?}
+    DecNotifyAdjud -- No --> Exception2
+    DecNotifyAdjud -- Yes --> Rebalancing[Rebalancing Driver\nJoyride Fleet Management Dashboard]
+    Rebalancing --> DecRebalance{Rebalancing completed\nwithin 15 minutes?}
+    DecRebalance -- No --> NotifyAdjudication
+    DecRebalance -- Yes --> FinalCheck[Parking Compliance Coordinator\nPopulus Mobility Manager]
+    FinalCheck --> DecFinal{Final compliance check\nmeets threshold?}
+    DecFinal -- No --> Exception2
+    DecFinal -- Yes --> Reporting[IoT Telemetry Engineer\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Reporting and Continuous Improvement]
+    Reporting --> DecReport{Reporting accuracy\nabove 95 percent?}
+    DecReport -- No --> Exception1
+    DecReport -- Yes --> Improvement[Fleet Operations Manager\nJoyride Fleet Management Dashboard]
+    Improvement --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecNotify fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecInitial fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPhoto fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecReview fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecAdjudicate fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecNotifyAdjud fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecRebalance fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecFinal fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecReport fill:#10b3c6,color:#fff,stroke:#10b3c6

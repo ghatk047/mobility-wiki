@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Scope]
+    Start([Start]) --> Step1_1[Define Safety Case Scope\nZeekr platform]
+    Step1_1 --> Dec1{Scope defined?}
+    Dec1 -- No --> Step1_1
+    Dec1 -- Yes --> Step1_2[Conduct Risk Assessment\nAlphaSim, Simulation City]
+  end
+
+  subgraph P2[Phase 2: Develop Documentation]
+    Step1_2 --> Dec2{Risk assessment complete?}
+    Dec2 -- No --> Step1_2
+    Dec2 -- Yes --> Step2_1[Develop Safety Case Documentation\nZeekr platform, Castle]
+  end
+
+  subgraph P3[Phase 3: Review and Validate]
+    Step2_1 --> Dec3{Documentation developed?}
+    Dec3 -- No --> Step2_1
+    Dec3 -- Yes --> Step2_2[Review and Validate Safety Case\nRegulatory Affairs Manager - AV, Systems Safety Lead]
+  end
+
+  subgraph P4[Phase 4: Submit to Authorities]
+    Step2_2 --> Dec4{Validation complete?}
+    Dec4 -- No --> Step2_2
+    Dec4 -- Yes --> Step3_1[Submit Safety Case to Authorities\nRegulatory Affairs Manager - AV]
+    Step3_1 --> Dec5{Submission accepted?}
+    Dec5 -- No --> Reject([Reject])
+    Dec5 -- Yes --> Step3_2[Monitor Safety Case Compliance\nSafety Case Engineer, Fleet Response Specialist]
+  end
+
+  subgraph P5[Phase 5: Update for New Conditions]
+    Step3_2 --> Dec6{Compliance monitored?}
+    Dec6 -- No --> Step3_2
+    Dec6 -- Yes --> Step4_1[Update Safety Case for New Conditions\nSafety Case Engineer, Autonomous Specialist]
+  end
+
+  subgraph P6[Phase 6: Revalidate and Finalize]
+    Step4_1 --> Dec7{Updates made?}
+    Dec7 -- No --> Step4_1
+    Dec7 -- Yes --> Step4_2[Revalidate Updated Safety Case\nRegulatory Affairs Manager - AV, Systems Safety Lead]
+    Step4_2 --> Dec8{Revalidation complete?}
+    Dec8 -- No --> Step4_2
+    Dec8 -- Yes --> Step5_1[Resubmit Updated Safety Case to Authorities\nRegulatory Affairs Manager - AV]
+    Step5_1 --> Dec9{Resubmission accepted?}
+    Dec9 -- No --> Reject
+    Dec9 -- Yes --> Step5_2[Finalize Safety Case Implementation\nAV Deployment Manager, Fleet Response Specialist]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Step1_1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec9 fill:#10b3c6,color:#fff,stroke:#10b3c6

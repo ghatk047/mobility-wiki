@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trip Event Capture]
+    A([Start]) --> B[Trip completion event\ncaptured in Apache Kafka\nRevenue Accountant]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Backfill missing data from\nlast known state\nRevenue Accountant]
+    C -- Yes --> E[Ingest and transform data\nin Databricks\nFPA Manager]
+    D --> E
+  end
+
+  subgraph P2[Phase 2: Revenue Recognition Criteria Evaluation]
+    E --> F{Relevance of trip events\nto revenue recognition?}
+    F -- No --> G([Reject invalid data\nfor revenue recognition])
+    F -- Yes --> H[Evaluate revenue recognition\ncriteria in Snowflake\nController]
+    G --> A
+    H --> I[Revenue recognised\nif criteria met?\nabove target utilisation?]
+  end
+
+  subgraph P3[Phase 3: Revenue Recognition Decision]
+    I -- No --> J[Reopen for further analysis and\nadjustment by Revenue Accountant]
+    I -- Yes --> K[Generate journal entries in\nNetSuite\nRevenue Accountant]
+  end
+
+  subgraph P4[Phase 4: Revenue Recognition Journal Entries Posting]
+    K --> L{Journal entries posted\ncorrectly?}
+    L -- No --> M[Repost or correct journal\nentries by Controller]
+    L -- Yes --> N[Prepare revenue recognition\nreport in Workday HCM\nInvestor Relations Director]
+  end
+
+  subgraph P5[Phase 5: Revenue Recognition Compliance Review]
+    N --> O{Compliance with ASC 606\ntolerances?}
+    O -- No --> P[Re-evaluate and adjust\nrevenue recognition by FPA Manager]
+    O -- Yes --> Q[Prepare audit documentation in\nDatabricks\nFPA Manager]
+  end
+
+  subgraph P6[Phase 6: Revenue Recognition Audit Execution]
+    Q --> R{Audit findings within\ntolerance band?}
+    R -- No --> S[Audit follow-up by Investor Relations Director]
+    R -- Yes --> T([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

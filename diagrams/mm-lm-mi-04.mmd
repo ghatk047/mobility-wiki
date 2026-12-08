@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Menu Update Initiation]
+    A([Start]) --> B[Initiate menu update\nSquare POS Block, Inc.]
+    B --> C{Menu update complete?}
+    C -- No --> B
+    C -- Yes --> D[Validate menu data\nOlo Olo Inc.]
+  end
+
+  subgraph P2[Phase 2: Menu Data Synchronization]
+    D --> E[Synchronize menu data\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+    E --> F{Data sync complete?}
+    F -- No --> E
+    F -- Yes --> G[Sync prices\nToast POS Toast, Inc.]
+  end
+
+  subgraph P3[Phase 3: Availability and Routing]
+    G --> H[Check availability\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+    H --> I{Availability sufficient?}
+    I -- No --> H
+    I -- Yes --> J[Route orders\nCourier Dispatch Analyst]
+  end
+
+  subgraph P4[Phase 4: Order Batching and Confirmation]
+    J --> K[Batch orders\nCourier Dispatch Analyst]
+    K --> L{Orders batched successfully?}
+    L -- No --> K
+    L -- Yes --> M[Confirm orders\nToast POS Toast, Inc.]
+  end
+
+  subgraph P5[Phase 5: Delivery Execution and Feedback]
+    M --> N[Execute deliveries\nCourier Dispatch Analyst]
+    N --> O{Deliveries completed?}
+    O -- No --> N
+    O -- Yes --> P[Gather feedback\nCourier Dispatch Analyst]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

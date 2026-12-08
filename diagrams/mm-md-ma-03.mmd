@@ -1,0 +1,73 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Classification]
+    A([Start]) --> B[Receive request\nAlpha ML Platform]
+    B --> C{Request valid?}
+    C -- Yes --> D[Classify request\nAlpha ML Platform]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Eligibility Screening]
+    D --> F[VIN check and\nvehicle registration\nAlpha ML Platform]
+    F --> G{Vehicle eligible?}
+    G -- Yes --> H[Check fleet cap\nAlpha ML Platform]
+    G -- No --> I([Reject])
+    H --> J{Fleet cap not exceeded?}
+    J -- Yes --> K[Mixed-fleet assignment\nAlpha ML Platform]
+    J -- No --> I
+  end
+
+  subgraph P3[Phase 3: Assignment and ETA Calculation]
+    K --> L[Mixed-fleet assignment\nAlpha ML Platform]
+    L --> M{Assignment successful?}
+    M -- Yes --> N[ETA calculation\nAlpha Ride AlphaETA]
+    M -- No --> O([Hold])
+  end
+
+  subgraph P4[Phase 4: Notification and State Update]
+    N --> P[Driver/courier notification\nTwilio]
+    P --> Q{Notification sent?}
+    Q -- No --> R[Retry notification\nTwilio]
+    Q -- Yes --> S[Vehicle state update\nJoyride Fleet Management Dashboard]
+    S --> T{State updated?}
+    T -- No --> U([Hold])
+  end
+
+  subgraph P5[Phase 5: Payment Setup and Order Confirmation]
+    U --> V[Payment processing setup\nStripe Connect]
+    V --> W{Setup complete?}
+    W -- No --> X([Suspend])
+  end
+
+  subgraph P6[Phase 6: Fleet Monitoring and Disengagement Reporting]
+    V --> Y[Real-time fleet monitoring\nAlpha ML Platform]
+    Y --> Z{Monitoring active?}
+    Z -- No --> A
+    Z -- Yes --> AA[Disengagement reporting\nCA DMV Autonomous Vehicle Disengagement Report]
+    AA --> AB{Report generated?}
+    AB -- No --> Y
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style I fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style O fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AA fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

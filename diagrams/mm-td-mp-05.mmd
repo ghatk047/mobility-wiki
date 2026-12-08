@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Detect Infrastructure Changes\nOpenStreetMap]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence] --> B
+    C -- Yes --> D[Validate Regulatory Updates\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Data Update and Forecasting]
+    D --> E{Regulatory updates valid?}
+    E -- No --> F([Reject]) --> A
+    E -- Yes --> G[Update Geospatial Data\nAlpha ML Platform] --> H{Data update successful?}
+    H -- No --> BACKFILL --> G
+    H -- Yes --> I[Optimize Fleet Distribution\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Deployment and Monitoring]
+    I --> J{Supply gap closed below\n10 percent?}
+    J -- No --> K([Suspend]) --> A
+    J -- Yes --> L[Deploy Updated Maps\nAlpha Ride H3] --> M{Map deployment successful?}
+    M -- No --> BACKFILL --> L
+    M -- Yes --> N[Monitor Fleet Compliance\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Fleet Adjustment and Management]
+    N --> O{Projected utilisation above\ntarget?}
+    O -- No --> P([Escalate]) --> A
+    O -- Yes --> Q[Adjust Fleet Distribution\nJoyride Fleet Management Dashboard] --> R{Distribution adjustment successful?}
+    R -- No --> BACKFILL --> Q
+    R -- Yes --> S[Update Fleet Management Dashboard\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Review and Planning]
+    S --> T{Supply chain threshold breached?}
+    T -- No --> U([End])
+    T -- Yes --> V[Review Compliance and Performance\nSnowflake] --> W{Performance review completed?}
+    W -- No --> U
+    W -- Yes --> X[Plan Next Update Cycle\nPopulus Mobility Manager]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

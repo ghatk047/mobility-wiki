@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Monitoring]
+    A([Start]) --> B[Monitor FAA Rulemaking Agenda\nFAA Unified Rulemaking Agenda ADS items]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Engage with Government Relations Lead\nInternal communication tools]
+  end
+
+  subgraph P2[Phase 2: Participation and Review]
+    D --> E[Participate in Public Comment Sessions\nFAA public comment portal]
+    E --> F{Forecast error within\ntolerance band?}
+    F -- No --> E
+    F -- Yes --> G[Review Proposed Part 108 Rule\nFAA rulemaking documents]
+  end
+
+  subgraph P3[Phase 3: Strategy Development and Engagement]
+    G --> H[Develop Compliance Strategy\nInternal strategy tools]
+    H --> I{Projected utilisation\nabove target?}
+    I -- No --> H
+    I -- Yes --> J[Engage with Municipal Permitting Manager\nInternal communication tools]
+  end
+
+  subgraph P4[Phase 4: Internal Updates and Analysis]
+    J --> K[Update Data Privacy Officer\nGDPR / CCPA / CPRA compliance tools]
+    K --> L{Compliance plan\ncleared by DPO?}
+    L -- No --> K
+    L -- Yes --> M[Engage with Compliance Analyst\nInternal compliance tools]
+  end
+
+  subgraph P5[Phase 5: Submission and Monitoring]
+    M --> N[Submit Final Compliance Plan to FAA\nFAA submission portal]
+    N --> O{Strategy generated?\nProjected utilisation above target?}
+    O -- No --> N
+    O -- Yes --> P[Monitor FAA Response\nFAA communication tools]
+  end
+
+  subgraph P6[Phase 6: Closure and Reevaluation]
+    P --> Q([End])
+    P --> R{Supply gap closed below\n10 percent?}
+    R -- No --> P
+    R -- Yes --> S[Reevaluate strategy\nInternal strategy tools]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

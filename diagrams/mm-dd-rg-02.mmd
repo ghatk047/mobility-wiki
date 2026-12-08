@@ -1,0 +1,45 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Application Submission]
+    Start([Start]) --> SubmitApp[Submit Initial Application\nFAA Part 135]
+    SubmitApp --> FAAReview{Approval received within\ntimeframe?}
+    FAAReview -- No --> Rej1([Reject])
+    FAAReview -- Yes --> PlanDev[Develop Operational Plan\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P2[Phase 2: Certification and Planning]
+    PlanDev --> UTMCert{UTM USS Interoperability Certification\nASTM F3548-21}
+    UTMCert -- No --> Rej1
+    UTMCert -- Yes --> PilotTest[Conduct Pilot Testing\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P3[Phase 3: Testing and Review]
+    PilotTest --> TestResults{Test successful?\nOperator-internal fleet orchestration platforms}
+    TestResults -- No --> Rej1
+    TestResults -- Yes --> ReviewResults[Review Test Results\nOperator-internal fleet orchestration platforms]
+    ReviewResults --> PlanFinalize{Plan completeness above\ntarget?}
+    PlanFinalize -- No --> PlanDev
+    PlanFinalize -- Yes --> SubmitCertApp[Submit Final Application for Part 135 Certification\nFAA Part 135]
+  end
+
+  subgraph P4[Phase 4: FAA Review and Submission]
+    SubmitCertApp --> FAAReviewCert{Approval received within\ntimeframe?}
+    FAAReviewCert -- No --> Rej1
+    FAAReviewCert -- Yes --> ReadinessReview[Conduct Operational Readiness Review\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P5[Phase 5: Final Approval and End]
+    ReadinessReview --> FinalApproval{Readiness review passed?\nOperator-internal fleet orchestration platforms}
+    FinalApproval -- No --> PlanFinalize
+    FinalApproval -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style FAAReview fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UTMCert fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TestResults fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PlanFinalize fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FAAReviewCert fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalApproval fill:#10b3c6,color:#fff,stroke:#10b3c6

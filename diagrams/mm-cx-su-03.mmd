@@ -1,0 +1,51 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Contact Handling]
+    A([Start]) --> B[Initial Contact Handling\nZendesk]
+    B --> C{Contact quality score above 80?}
+    C -- No --> B
+    C -- Yes --> D[Issue Categorization\nZendesk]
+  end
+
+  subgraph P2[Phase 2: Issue Categorization]
+    D --> E{Categorization accuracy above 90 percent?}
+    E -- No --> D
+    E -- Yes --> F[Live Agent Assignment\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Live Agent Handling]
+    F --> G{Agent response time below 2 minutes?}
+    G -- No --> F
+    G -- Yes --> H[Escalation Assessment\nZendesk]
+  end
+
+  subgraph P4[Phase 4: Escalation Pathways]
+    H --> I{Issue severity exceeds threshold?}
+    I -- No --> J[Agent Initial Response\nZendesk]
+    I -- Yes --> K[Escalation to Specialist\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Resolution and Review]
+    J --> L{Resolution time below 10 minutes?}
+    L -- No --> J
+    L -- Yes --> M[Customer Follow-up\nZendesk]
+    M --> N{Customer satisfaction score above 70?}
+    N -- No --> M
+    N -- Yes --> O[Post-Resolution Review\nZendesk]
+  end
+
+  subgraph P6[Phase 6: Training and Improvement]
+    O --> P{Review findings met standards?}
+    P -- No --> Q[Training Update\nZendesk]
+    P -- Yes --> R([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest payment transactions\nStripe Connect]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> E[Generate short-horizon forecast\nDatabricks]
+    E --> F{Forecast error within\ntolerance band?}
+    F -- No --> G[Trigger retraining and\nfall back to baseline model]
+    F -- Yes --> H[Publish positioning guidance\nto supply heat map]
+  end
+
+  subgraph P2[Phase 2: Revenue Classification]
+    H --> I[Classify revenue types\nSnowflake]
+    I --> J{Revenue classification complete?}
+    J -- No --> I
+    J -- Yes --> K[Subscription reconciliation\nSnowflake]
+    K --> L{Subscription reconciliation complete?}
+    L -- No --> K
+    L -- Yes --> M[Tax reporting preparation\nWorkday HCM]
+  end
+
+  subgraph P3[Phase 3: Deferred Revenue Calculation]
+    M --> N[Calculate deferred revenue\nduring subscription periods\nDatabricks]
+    N --> O{Projected utilisation\nabove target?}
+    O -- No --> N
+    O -- Yes --> P[Adjustment processing\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Financial Close and Reporting]
+    P --> Q[Perform financial close\nNetSuite]
+    Q --> R{Financial close complete?}
+    R -- No --> Q
+    R -- Yes --> S[Revenue recognition review\nSnowflake]
+    S --> T{Revenue recognised?\nwithin tolerance band?}
+    T -- No --> U[Adjustment processing\nSnowflake]
+    T -- Yes --> V[Reporting and communication\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Final Review and Closeout]
+    V --> W[Final review by risk analyst\nSnowflake]
+    W --> X{Risks met?\nwithin tolerance band?}
+    X -- No --> V
+    X -- Yes --> Y([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6

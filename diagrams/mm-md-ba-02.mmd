@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Collection]
+    Start([Start]) --> Step1_1[Collect orders\nStripe Connect]
+    Step1_1 --> Dec1{Orders collected above threshold?}
+    Dec1 -- No --> Exception1([Reject])
+    Dec1 -- Yes --> Step2_1[Validate orders\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Route Planning and Batching Optimization]
+    Step2_1 --> Dec2{Orders valid above tolerance?}
+    Dec2 -- No --> Exception1
+    Dec2 -- Yes --> Step3_1[Plan routes\nGoogle Maps Platform]
+    Step3_1 --> Dec3{Routes planned successfully?}
+    Dec3 -- No --> Exception1
+    Dec3 -- Yes --> Step4_1[Optimize batching\nAlpha Ride H3]
+  end
+
+  subgraph P3[Phase 3: Resource Allocation and Order Assignment]
+    Step4_1 --> Dec4{Batching optimized above target?}
+    Dec4 -- No --> Step2_1
+    Dec4 -- Yes --> Step5_1[Allocate resources\nStripe Connect]
+    Step5_1 --> Dec5{Resources allocated successfully?}
+    Dec5 -- No --> Exception1
+    Dec5 -- Yes --> Step6_1[Assign orders\nBraintree]
+  end
+
+  subgraph P4[Phase 4: Route Execution Monitoring and Adjustment]
+    Step6_1 --> Dec6{Orders assigned above threshold?}
+    Dec6 -- No --> Step3_1
+    Dec6 -- Yes --> Step7_1[Monitor route execution\nAlpha Ride AlphaETA]
+    Step7_1 --> Dec7{Execution within tolerance?}
+    Dec7 -- No --> Exception1
+    Dec7 -- Yes --> Step8_1[Adjust routes\nAlpha Ride H3]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop and Continuous Improvement]
+    Step8_1 --> Dec8{Routes adjusted successfully?}
+    Dec8 -- No --> Step6_1
+    Dec8 -- Yes --> Step9_1[Collect feedback\nAlpha ML Platform]
+    Step9_1 --> Dec9{Feedback collected above threshold?}
+    Dec9 -- No --> Exception1
+    Dec9 -- Yes --> Step10_1[Improve algorithms\nStripe Connect]
+  end
+
+  subgraph P6[Phase 6: End of Process]
+    Step10_1 --> Dec10{Improvements applied successfully?}
+    Dec10 -- No --> Exception1
+    Dec10 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec9 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec10 fill:#10b3c6,color:#fff,stroke:#10b3c6

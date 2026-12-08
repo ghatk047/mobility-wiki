@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Needs Identification]
+    Start([Start]) --> A[Identify Permit Renewal\nNeeds\nPopulus Mobility Manager]
+    A --> B{Projected utilisation\nabove target?}
+    B -- No --> C([Escalate])
+    B -- Yes --> D[Engage City Stakeholders\nTwilio]
+  end
+
+  subgraph P2[Phase 2: Application Preparation]
+    D --> E[Prepare Permit Application\nJoyride Fleet Management Dashboard]
+    E --> F{Application ready?}
+    F -- No --> G([Hold])
+    F -- Yes --> H[Submit Permit Application\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Status Monitoring and Legal Coordination]
+    H --> I[Monitor Permit Status\nPopulus Mobility Manager]
+    I --> J{Status updated?}
+    J -- No --> H
+    J -- Yes --> K[Coordinate with Legal Team\nCheckr]
+  end
+
+  subgraph P4[Phase 4: Onboarding Preparation and Training]
+    K --> L[Prepare for Onboarding\nJoyride Fleet Management Dashboard]
+    L --> M{Onboarding prepared?}
+    M -- No --> K
+    M -- Yes --> N[Conduct Onboarding Training\nTwilio]
+  end
+
+  subgraph P5[Phase 5: Compliance Review and System Update]
+    N --> O[Review and Report Compliance\nJoyride Fleet Management Dashboard]
+    O --> P{Projected utilisation\nabove target?}
+    P -- No --> N
+    P -- Yes --> Q[Update Internal Systems\nPopulus Mobility Manager]
+  end
+
+  subgraph P6[Phase 6: Final Review and End]
+    Q --> R([End])
+    I --> S{Legal coordination\nsuccessful?}
+    S -- No --> K
+    F --> T{Submission successful?}
+    T -- No --> H
+    J --> U{Status updated?\nabove threshold?}
+    U -- No --> I
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

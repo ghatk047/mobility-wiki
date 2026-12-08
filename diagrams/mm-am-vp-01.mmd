@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Site Identification]
+    A([Start]) --> B[Identify Potential Sites\nSkyports Infrastructure]
+    B --> C{Site count meets threshold?}
+    C -- No --> B
+    C -- Yes --> D[Conduct Feasibility Studies\nSkyports Infrastructure]
+  end
+
+  subgraph P2[Phase 2: Design Submission and Feedback]
+    D --> E[Submit Initial Design to FAA\nFAA Type Certification Process 5 stages]
+    E --> F{Design approved by FAA?}
+    F -- No --> G[Revise Design Based on Feedback\nSkyports Infrastructure]
+    G --> H{Revised design meets criteria?}
+    H -- Yes --> I[Apply for FAA Type Certification\nFAA Type Certification Process 5 stages]
+    H -- No --> E
+  end
+
+  subgraph P3[Phase 3: Regulatory Approval and Integration]
+    I --> J{Type certification granted?}
+    J -- No --> K([Reject])
+    J -- Yes --> L[Obtain Type Inspection Authorization TIA\nFAA UAM ConOps 2.0]
+    L --> M{TIA received?}
+    M -- No --> I
+    M -- Yes --> N[Design Ground Handling Procedures\nVertiport scheduling and turnaround systems]
+  end
+
+  subgraph P4[Phase 4: Integration with FAA UAM ConOps 2.0]
+    N --> O[Integrate with FAA UAM ConOps 2.0\nFAA UAM ConOps 2.0]
+    O --> P{Integration successful?}
+    P -- No --> N
+    P -- Yes --> Q[Obtain International Certifications if applicable\nUAE GCAA Restricted Type Certificate RTC programme]
+  end
+
+  subgraph P5[Phase 5: Final Approval and Site Selection]
+    Q --> R{International certifications obtained?}
+    R -- No --> O
+    R -- Yes --> S[Finalize Vertiport Site Approval\nSkyports Infrastructure]
+    S --> T{Site approval finalized?}
+    T -- No --> Q
+    T -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

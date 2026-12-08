@@ -1,0 +1,66 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Risk Identification]
+    Start([Start]) --> NodeA[Identify Service Risk Indicators\nAlpha ML Platform]
+    NodeA --> DecA{Risk indicators above threshold?}
+    DecA -- Yes --> NodeB[Analyze Risk Impact\nAlpha Ride H3]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Batch Break-Up]
+    NodeB --> DecB{Impact analysis complete?}
+    DecB -- Yes --> NodeC[Initiate Batch Break-Up\nAlpha Ride AlphaETA]
+    DecB -- No --> NodeA
+    NodeC --> DecC{Batch break-up initiated?}
+    DecC -- Yes --> NodeD[Assign Resources Individually\nStripe Connect]
+    DecC -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Resource Monitoring]
+    NodeD --> DecD{Resources assigned?}
+    DecD -- Yes --> NodeE[Monitor Resource Utilization\nJoyride Fleet Management Dashboard]
+    DecD -- No --> NodeC
+    NodeE --> DecE{Utilization within limits?}
+    DecE -- Yes --> NodeF[Adjust Fleet Allocation\nAlpha Mobility in-house e-bike platform]
+    DecE -- No --> Exception2([Hold])
+  end
+
+  subgraph P4[Phase 4: Service Recovery]
+    NodeF --> DecF{Allocation adjusted?}
+    DecF -- Yes --> NodeG[Evaluate Service Recovery\nAlpha Autonomous Delivery Platform]
+    DecF -- No --> NodeE
+    NodeG --> DecG{Recovery evaluation complete?}
+    DecG -- Yes --> NodeH[Implement Continuous Improvement\nAlpha ML Platform]
+    DecG -- No --> Exception2
+  end
+
+  subgraph P5[Phase 5: Model Update]
+    NodeH --> DecH{Improvement implemented?}
+    DecH -- Yes --> NodeI[Update Risk Models\nAlpha ML Platform]
+    DecH -- No --> NodeF
+    NodeI --> DecI{Models updated?}
+    DecI -- Yes --> NodeJ[Communicate with Stakeholders\nTwilio]
+    DecI -- No --> Exception3([Escalate])
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    NodeJ --> DecJ{Stakeholders notified?}
+    DecJ -- Yes --> End([End])
+    DecJ -- No --> NodeI
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

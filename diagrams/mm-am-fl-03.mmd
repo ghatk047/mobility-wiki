@@ -1,0 +1,48 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Application and Screening]
+    Start([Start]) --> App[Submit Pilot Type Rating Application\nFAA Type Certification Process]
+    App --> Scr{Application meets FAA standards?}
+    Scr -- No --> Rej1([Reject])
+    Scr -- Yes --> Dev[Develop Pilot Training Curriculum\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: Training Execution]
+    Dev --> Exec[Execute Pilot Training\nFlight operations and MRO software]
+    Exec --> Comp{Training completion rate\nabove 90 percent?}
+    Comp -- No --> Exec
+    Comp -- Yes --> Check[Pilot Currency Check\nFlight operations and MRO software]
+  end
+
+  subgraph P3[Phase 3: Certification Request and Testing]
+    Check --> Req[TIA Request for Pilot Type Inspection Authorization\nFAA Type Certification Process]
+    Req --> Auth{Authorization granted?}
+    Auth -- No --> Rej1
+    Auth -- Yes --> Test[Pilot Certification Flight Testing\nFlight operations and MRO software]
+    Test --> Pass{Flight test pass rate\nabove 95 percent?}
+    Pass -- No --> Test
+    Pass -- Yes --> Rev[Review Training and Currency\nFlight operations and MRO software]
+  end
+
+  subgraph P4[Phase 4: Certification Finalization]
+    Rev --> Cert[Pilot Certification Finalization\nFAA Type Certification Process]
+    Cert --> Clear{Certification cleared?}
+    Clear -- No --> Rej1
+    Clear -- Yes --> Plan[Deploy Planning\nSkyports Infrastructure]
+  end
+
+  subgraph P5[Phase 5: Deployment Execution]
+    Plan --> Exec2[Deploy Execution\nFlight operations and MRO software]
+    Exec2 --> Deploy{Deployment success rate\nabove 80 percent?}
+    Deploy -- No --> Exec2
+    Deploy -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Scr fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Comp fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Pass fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Clear fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Deploy fill:#10b3c6,color:#fff,stroke:#10b3c6

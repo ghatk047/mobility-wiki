@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    Start([Start]) --> IoT_Detect[IoT Telemetry Detection\nJoyride Fleet Management Dashboard]
+    IoT_Detect --> Manual_Verify[Manual Verification\nJoyride Fleet Management Dashboard]
+    Manual_Verify --> Dec_Manual{Verification successful?}
+    Dec_Manual -- No --> Exception1([Reject])
+    Dec_Manual -- Yes --> P2
+  end
+
+  subgraph P2[Phase 2: Alert and Coordination]
+    P2 --> Gen_Security_Alert[Generate Security Alert\nJoyride Fleet Management Dashboard]
+    Gen_Security_Alert --> Coordinate_Recovery[Coordinate Recovery Efforts\nField Mechanic]
+    Coordinate_Recovery --> Dec_Coordinate{Recovery efforts coordinated?}
+    Dec_Coordinate -- No --> Exception1
+    Dec_Coordinate -- Yes --> P3
+  end
+
+  subgraph P3[Phase 3: Deployment and Securing]
+    P3 --> Deploy_Team[Deploy Recovery Team\nRebalancing Driver]
+    Deploy_Team --> Secure_Location[Secure Vehicle Location\nField Mechanic]
+    Secure_Location --> Dec_Secure{Location secured?}
+    Dec_Secure -- No --> Exception1
+    Dec_Secure -- Yes --> P4
+  end
+
+  subgraph P4[Phase 4: Reporting and Updating]
+    P4 --> Report_Authorities[Report to Authorities\nFleet Operations Manager]
+    Report_Authorities --> Update_System[Update Fleet Management System\nIoT Telemetry Engineer]
+    Update_System --> Dec_Update{System updated?}
+    Dec_Update -- No --> Exception1
+    Dec_Update -- Yes --> P5
+  end
+
+  subgraph P5[Phase 5: Review and Improvement]
+    P5 --> Review_Processes[Review and Improve Processes\nFleet Operations Manager]
+    Review_Processes --> Implement_Improvements[Implement Improvements\nField Mechanic]
+    Implement_Improvements --> Dec_Improve{Improvements implemented?}
+    Dec_Improve -- No --> Exception1
+    Dec_Improve -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec_Manual fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec_Coordinate fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec_Secure fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec_Update fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec_Improve fill:#10b3c6,color:#fff,stroke:#10b3c6

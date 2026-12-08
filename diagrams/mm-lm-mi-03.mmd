@@ -1,0 +1,43 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Menu Update Request]
+    Start([Start]) --> Req[Menu Update Request\nToast POS]
+    Req --> Val[Menu Data Validation\nAlpha Autonomous Delivery Platform]
+    Val --> DecVal{Validation completeness above 95 percent?}
+    DecVal -- No --> Rej1([Reject])
+    DecVal -- Yes --> Map[Modifier Mapping\nOlo]
+  end
+
+  subgraph P2[Phase 2: Modifier Mapping and Photo Request]
+    Map --> DecMap{Mapping accuracy above threshold?}
+    DecMap -- No --> Rej1
+    DecMap -- Yes --> ReqPhoto[Photo Enrichment Request\nToast POS]
+    ReqPhoto --> Rev[Photo Review and Approval\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Photo Review and Menu Deployment]
+    Rev --> DecRev{Review approval rate above 80 percent?}
+    DecRev -- No --> Rej1
+    DecRev -- Yes --> Deploy[Menu Deployment\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Order Processing and Assignment]
+    Deploy --> Proc[Order Processing\nCourier Dispatch Analyst]
+    Proc --> Assign[Autonomous Delivery Assignment\nCourier Dispatch Analyst]
+    Assign --> DecAssign{Assignment success rate above 90 percent?}
+    DecAssign -- No --> Rej1
+    DecAssign -- Yes --> Exec[Delivery Execution\nCourier Support Specialist]
+  end
+
+  subgraph P5[Phase 5: Delivery and Feedback]
+    Exec --> Feed[Post-Delivery Feedback\nCourier Dispatch Analyst]
+    Feed --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecVal fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecMap fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecRev fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecAssign fill:#10b3c6,color:#fff,stroke:#10b3c6

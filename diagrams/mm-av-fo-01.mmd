@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Pre-Check]
+    A([Start]) --> B[Pre-Check Inventory and Status Review\nNone]
+    B --> C{Inventory complete?}
+    C -- No --> B
+    C -- Yes --> D[Software Update Verification\nProduction AV software stack perception, prediction, planning, control]
+  end
+
+  subgraph P2[Phase 2: Sensor Calibration]
+    D --> E[Sensor Calibration and Inspection\nNone]
+    E --> F{Sensors calibrated?}
+    F -- No --> BACKFILL[Backfill missing sensor data\nNone]
+    BACKFILL --> E
+    F -- Yes --> G[Simulation Run for Scenario Testing\nAlphaSim Alpha AV internal]
+  end
+
+  subgraph P3[Phase 3: Remote Assistance Check]
+    G --> H[Remote Assistance System Check\nRemote assistance / fleet response tooling]
+    H --> I{Assistance system functional?}
+    I -- No --> HOLD1([Hold])
+    I -- Yes --> J[Safety Case Review and Approval\nNone]
+  end
+
+  subgraph P4[Phase 4: Final Inspection]
+    J --> K[Final Inspection and Readiness Confirmation\nNone]
+    K --> L{Vehicle ready for service?}
+    L -- No --> BACKFILL2[Backfill missing inspection data\nNone]
+    BACKFILL2 --> K
+    L -- Yes --> M[Deployment to Service\nAV Deployment Manager]
+  end
+
+  subgraph P5[Phase 5: Post-Deployment Monitoring]
+    M --> N[Post-Deployment Monitoring\nNone]
+    N --> O{Monitoring within tolerance?}
+    O -- No --> REJECT([Reject])
+    O -- Yes --> P[Disengagement and Collision Reporting\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+  end
+
+  subgraph P6[Phase 6: End]
+    P --> Q([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJECT fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style HOLD1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

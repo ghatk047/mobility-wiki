@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vehicle Data Collection]
+    Start([Start]) --> VDC[Vehicle Data Collection\nAlpha Mobility in-house e-bike platform]
+    VDC --> DPC{Data completeness above\n95 percent?}
+    DPC -- No --> Rework1[Recollect missing data\nAlpha Mobility in-house e-bike platform]
+    Rework1 --> VDC
+    DPC -- Yes --> DP[Data Preprocessing\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Feed Generation and Ingestion]
+    DP --> FG[Feed Generation\nJoyride Fleet Management Dashboard]
+    FG --> DI[Data Ingestion by Populus\nPopulus Mobility Manager]
+    DI --> DII{Ingestion completeness above\n95 percent?}
+    DII -- No --> Rework2[Retry data ingestion\nPopulus Mobility Manager]
+    Rework2 --> DI
+    DII -- Yes --> PC[Policy Communication to Operators\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Policy and Compliance Monitoring]
+    PC --> PCM{Communication success rate above\n90 percent?}
+    PCM -- No --> Hold1([Hold])
+    PCM -- Yes --> PM[Permit Compliance Monitoring\nRide Report]
+    PM --> PMC{Compliance status met?}
+    PMC -- No --> Hold1
+    PMC -- Yes --> RP[Redistribution Planning\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Redistribution Execution]
+    RP --> RPE{Redistribution plan success rate above\n80 percent?}
+    RPE -- No --> Rework3[Adjust redistribution plan\nJoyride Fleet Management Dashboard]
+    Rework3 --> RP
+    RPE -- Yes --> VRE[Vehicle Rebalancing Execution\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Right-of-Way Enforcement]
+    VRE --> VREE{Rebalancing execution success rate above\n80 percent?}
+    VREE -- No --> Rework4[Retry rebalancing execution\nJoyride Fleet Management Dashboard]
+    Rework4 --> VRE
+    VREE -- Yes --> ROWE[Right-of-Way Enforcement\nLacuna Technologies]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement Loop]
+    ROWE --> CIL{Enforcement success rate above\n90 percent?}
+    CIL -- No --> Hold2([Hold])
+    CIL -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DPC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DII fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PCM fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PMC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RPE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VREE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CIL fill:#10b3c6,color:#fff,stroke:#10b3c6

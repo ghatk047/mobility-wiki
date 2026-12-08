@@ -1,0 +1,42 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Defect Identification]
+    Start([Start]) --> DefID[Defect Identification and Reporting\nSnowflake]
+    DefID --> CompRecDec[Component Recall Decision\nWorkday HCM]
+    CompRecDec -- No --> Start
+    CompRecDec -- Yes --> NotifyOps[Notify Affected Operators\nSalesforce]
+  end
+
+  subgraph P2[Phase 2: Operator Response]
+    NotifyOps --> OpRespAck[Operator Response and Acknowledgment\nJoyride Fleet Management Dashboard]
+    OpRespAck -- No --> Hold([Hold])
+    OpRespAck -- Yes --> RemFromService[Vehicle Removal from Service\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Replacement Planning]
+    RemFromService --> CompRepPlan[Component Replacement Planning\nDatabricks]
+    CompRepPlan -- No --> Hold
+    CompRepPlan -- Yes --> ProcComp[Replacement Component Procurement\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Installation]
+    ProcComp --> CompRepInstall[Component Replacement and Installation\nJoyride Fleet Management Dashboard]
+    CompRepInstall -- No --> RemFromService
+    CompRepInstall -- Yes --> WarrantyClaim[Warranty Claim Processing\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Final Verification]
+    WarrantyClaim --> FinalSweep[Final Fleet Sweep and Verification\nJoyride Fleet Management Dashboard]
+    FinalSweep -- No --> Hold
+    FinalSweep -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style CompRecDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style OpRespAck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RemFromService fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CompRepPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CompRepInstall fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalSweep fill:#10b3c6,color:#fff,stroke:#10b3c6

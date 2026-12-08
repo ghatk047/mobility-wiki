@@ -1,0 +1,45 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Potential Delivery Zones]
+    Start([Start]) --> IDZ[Identify Potential Delivery Zones\nOperator-internal fleet orchestration platforms]
+    IDZ --> EvalA{Airspace Availability?\nFAA Part 107, FAA Part 135}
+    EvalA -- No --> Reject1([Reject])
+    EvalA -- Yes --> SiteSurvey
+  end
+
+  subgraph P2[Phase 2: Conduct Site Survey]
+    SiteSurvey[Conduct Site Survey\nOperator-internal fleet orchestration platforms] --> AssessSafety[Assess Drop Point Safety\nASTM F3548-21]
+    AssessSafety --> DevPlan{Site Survey Complete?\nOperator-internal fleet orchestration platforms}
+    DevPlan -- No --> Reject1
+    DevPlan -- Yes --> ObtainApprovals
+  end
+
+  subgraph P3[Phase 3: Develop Delivery Zone Plan]
+    ObtainApprovals[Obtain Regulatory Approvals\nFAA Part 107, FAA Part 135] --> DevZonePlan[Develop Delivery Zone Plan\nOperator-internal fleet orchestration platforms]
+    DevZonePlan --> ImpPlan{Regulatory Approvals Obtained?\nFAA Part 107, FAA Part 135}
+    ImpPlan -- No --> Reject1
+    ImpPlan -- Yes --> ImplementPlan
+  end
+
+  subgraph P4[Phase 4: Implement Delivery Zone Plan]
+    ImplementPlan[Implement Delivery Zone Plan\nOperator-internal fleet orchestration platforms] --> MonitorOps[Monitor and Adjust Operations\nOperator-internal fleet orchestration platforms]
+    MonitorOps --> ReviewUpdate{Operations Monitored?\nOperator-internal fleet orchestration platforms}
+    ReviewUpdate -- No --> Reject1
+    ReviewUpdate -- Yes --> End([End])
+  end
+
+  subgraph P5[Phase 5: Review and Update Plan]
+    ReviewUpdate --> RevPlan[Review and Update Plan\nOperator-internal fleet orchestration platforms]
+    RevPlan --> Complete{Review Complete?\nOperator-internal fleet orchestration platforms}
+    Complete -- No --> Reject1
+    Complete -- Yes --> End
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style EvalA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DevPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ImpPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReviewUpdate fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Complete fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Asset Acquisition]
+    Start([Start]) --> A1[Create Asset Acquisition Record\nWorkday HCM]
+    A1 --> DEC1{Record Creation Successful?}
+    DEC1 -- No --> EXC1([Reject])
+    DEC1 -- Yes --> A2[Serial Number Assignment and Registration\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Depreciation and Permit Compliance]
+    A2 --> B1[Depreciation Calculation and Reporting\nSnowflake]
+    B1 --> DEC2{Depreciation Report Complete?}
+    DEC2 -- No --> EXC1
+    DEC2 -- Yes --> B2[Permit Compliance Monitoring\nRide Report]
+    B2 --> DEC3{Compliance Status?}
+    DEC3 -- Non-Compliant --> EXC1
+    DEC3 -- Compliant --> C1[Maintenance Schedule Generation\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Maintenance Execution]
+    C1 --> DEC4{Maintenance Required?}
+    DEC4 -- No --> D1[End-of-Life Asset Reporting\nJoyride Fleet Management Dashboard]
+    DEC4 -- Yes --> C2[Maintenance Execution and Reporting\nJoyride Fleet Management Dashboard]
+    C2 --> DEC5{Maintenance Completed?}
+    DEC5 -- No --> C1
+    DEC5 -- Yes --> D1
+  end
+
+  subgraph P4[Phase 4: Disposal Planning]
+    D1 --> E1[Disposal Decision and Planning\nSnowflake]
+    E1 --> DEC6{Disposal Approved?}
+    DEC6 -- No --> EXC1
+    DEC6 -- Yes --> E2[Disposal Execution and Reporting\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Audit and Compliance Review]
+    E2 --> F1[Audit and Compliance Review\nSnowflake]
+    F1 --> DEC7{Audit Passed?}
+    DEC7 -- No --> EXC1
+    DEC7 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style EXC1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DEC1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC7 fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,92 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitiateBSR[Initiate Balance Sheet Reconciliation\nNetSuite]
+    InitiateBSR --> ReviewRevenueData[Review and Validate Revenue Data\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Utilization Analysis]
+    ReviewRevenueData --> AnalyzeFleetUtil[Analyze Fleet Utilization Data\nDatabricks]
+    AnalyzeFleetUtil --> IntegrateIoT[Integrate IoT Telemetry Data\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Flux Generation and Approval]
+    IntegrateIoT --> GenerateFluxReport[Generate Flux Analysis Report\nDatabricks]
+    GenerateFluxReport --> ReviewVariance[Review and Approve Variance Report\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Financial Close]
+    ReviewVariance --> UpdateSubledger[Update Financial Close Subledger\nNetSuite]
+    UpdateSubledger --> PrepareSECReporting[Prepare for SEC Reporting\nWorkday]
+  end
+
+  subgraph P5[Phase 5: Final Review and Submission]
+    PrepareSECReporting --> ConductFinalReview[Conduct Final Review\nNetSuite]
+    ConductFinalReview --> SubmitSECF10Q[Submit SEC Form 10-Q\nNetSuite]
+  end
+
+  subgraph Exceptions
+    Reject([Reject])
+    Hold([Hold])
+  end
+
+  ReviewRevenueData --> QUAL{Revenue data completeness above 95 percent?}
+  QUAL -- No --> BACKFILL[Backfill missing revenue data\nSnowflake]
+  BACKFILL --> ReviewRevenueData
+  QUAL -- Yes --> AnalyzeFleetUtil
+
+  AnalyzeFleetUtil --> UTIL{Fleet utilization above target?}
+  UTIL -- No --> RECALCULATE[Recalculate fleet utilization\nDatabricks]
+  RECALCULATE --> AnalyzeFleetUtil
+  UTIL -- Yes --> IntegrateIoT
+
+  IntegrateIoT --> IoTInteg{IoT data integration successful?}
+  IoTInteg -- No --> RETRY[Integrate IoT data again\nSnowflake]
+  RETRY --> IntegrateIoT
+  IoTInteg -- Yes --> GenerateFluxReport
+
+  GenerateFluxReport --> FLUX{Flux analysis within tolerance band?}
+  FLUX -- No --> RECALCULATEFLUX[Recalculate flux analysis\nDatabricks]
+  RECALCULATEFLUX --> GenerateFluxReport
+  FLUX -- Yes --> ReviewVariance
+
+  ReviewVariance --> VARIANCE{Variance report approved?}
+  VARIANCE -- No --> REVISE[Revise variance report\nNetSuite]
+  REVISE --> ReviewVariance
+  VARIANCE -- Yes --> UpdateSubledger
+
+  UpdateSubledger --> SUBLEDGER{Subledger update successful?}
+  SUBLEDGER -- No --> RETRYUPDATE[Retry subledger update\nNetSuite]
+  RETRYUPDATE --> UpdateSubledger
+  SUBLEDGER -- Yes --> PrepareSECReporting
+
+  PrepareSECReporting --> SECprep{SEC reporting preparation approved?}
+  SECprep -- No --> REVISESEC[Revise SEC reporting preparation\nWorkday]
+  REVISESEC --> PrepareSECReporting
+  SECprep -- Yes --> ConductFinalReview
+
+  ConductFinalReview --> FINALREVIEW{Final review passed?}
+  FINALREVIEW -- No --> REWORKFINAL[Rework final review\nNetSuite]
+  REWORKFINAL --> ConductFinalReview
+  FINALREVIEW -- Yes --> SubmitSECF10Q
+
+  QUAL -- No --> Reject
+  UTIL -- No --> Reject
+  IoTInteg -- No --> Reject
+  FLUX -- No --> Reject
+  VARIANCE -- No --> Reject
+  SUBLEDGER -- No --> Reject
+  SECprep -- No --> Reject
+  FINALREVIEW -- No --> Reject
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style QUAL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UTIL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style IoTInteg fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FLUX fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VARIANCE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SUBLEDGER fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SECprep fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FINALREVIEW fill:#10b3c6,color:#fff,stroke:#10b3c6

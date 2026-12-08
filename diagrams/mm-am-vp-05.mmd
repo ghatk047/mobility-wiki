@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vertipad Preparation]
+    A([Start]) --> B[Prepare Vertipad for TIA Testing\nSkyports Infrastructure]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Conduct Pre-Flight Inspections\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: TIA Flight Testing Authorization]
+    D --> E[Authorize TIA Flight Testing\nFAA Type Inspection Authorization TIA]
+    E --> F{Approval granted?}
+    F -- No --> E
+    F -- Yes --> G[Monitor Flight Test Operations\nFlight operations and MRO software]
+  end
+
+  subgraph P3[Phase 3: Operations Plan Update]
+    G --> H[Update Vertiport Operations Plan\nSkyports Infrastructure]
+    H --> I{Projected utilisation above target?}
+    I -- No --> H
+    I -- Yes --> J[Prepare for Commercial Operations\nProvider of Services for UAM PSU]
+  end
+
+  subgraph P4[Phase 4: Deconfliction and Ground Handling Procedures]
+    J --> K[Conduct Strategic Deconfliction Planning\nProvider of Services for UAM PSU]
+    K --> L{Disengagement triggered?}
+    L -- No --> M[Implement Ground Handling Procedures\nVertiport scheduling and turnaround systems]
+    L -- Yes --> N[Escalate deconfliction issues to Airspace Integration Specialist\nProvider of Services for UAM PSU]
+    M --> O[Monitor Early Commercial Operations\nFlight operations and MRO software]
+  end
+
+  subgraph P5[Phase 5: Deployment Readiness]
+    O --> P[Prepare for Early Commercial Deployment\nProvider of Services for UAM PSU]
+    P --> Q{Supply gap closed below 10 percent?}
+    Q -- No --> P
+    Q -- Yes --> R[Monitor Early Commercial Operations\nFlight operations and MRO software]
+  end
+
+  subgraph P6[Phase 6: Confirmation and Closure]
+    R --> S[Probation review and confirmation\nFAA UAM ConOps 2.0]
+    S --> T{Standards met?}
+    T -- No --> R
+    T -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

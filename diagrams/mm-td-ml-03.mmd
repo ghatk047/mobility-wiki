@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest supply and demand events\nGBFS feed and trip event stream] 
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence] --> B
+    C -- Yes --> D[Map matching and H3 indexing\nHot-index updater / map-matching service]
+  end
+
+  subgraph P2[Phase 2: Model Preprocessing]
+    D --> E{Projected utilisation above target?}
+    E -- No --> F[Generate short-horizon forecast\nAlpha ML Platform online prediction] 
+    E -- Yes --> G[Model preprocessing\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Online Prediction Serving]
+    G --> H{Forecast error within tolerance band?} 
+    H -- No --> RETRAIN[Trigger retraining and\nfall back to baseline model] --> G
+    H -- Yes --> I[Online prediction serving\nAlpha ML Platform Online Prediction Service]
+  end
+
+  subgraph P4[Phase 4: Latency Budget Management]
+    I --> J{Supply gap closed below 10 percent?}
+    J -- No --> K[Adjust latency budget and\nrebalance resources] --> I
+    J -- Yes --> L[Compliance monitoring\nRide Report]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop for Model Retraining]
+    L --> M{Projected utilisation above target?}
+    M -- No --> G
+    M -- Yes --> N[Feedback loop for model retraining\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Compliance and Reporting]
+    N --> O{Ride report cleared of errors?} 
+    O -- No --> L
+    O -- Yes --> P[Data analytics and reporting\nSnowflake] --> Q([End])
+  end
+
+  C -- No --> BACKFILL --> B
+  H -- No --> RETRAIN --> G
+  J -- No --> K --> I
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RETRAIN fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6

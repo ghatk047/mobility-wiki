@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Calendar Setup]
+    A([Start]) --> B[Initiate Monthly Close Calendar\nWorkday HCM]
+    B --> C{Calendar setup complete?}
+    C -- Yes --> D[Data Extraction from Snowflake\nSnowflake] --> E[Extract data for the month\nSnowflake]
+    C -- No --> B
+  end
+
+  subgraph P2[Phase 2: Data Processing]
+    E --> F{Data extraction successful?\n95% completeness} --> G[Data Transformation in Databricks\nDatabricks] --> H{Transformation complete?\n100% success} --> I[Load data into NetSuite\nNetSuite] --> J{Load successful?\nNormal operation}
+    E --> K[Extract data for the month\nSnowflake]
+    F -- No --> K
+  end
+
+  subgraph P3[Phase 3: Financial Review]
+    I --> L{Data loaded successfully?\n95% completeness} --> M[Review Financial Statements\nNetSuite] --> N{Statements reviewed?\nCleared for next step}
+    I --> O[Prepare Regulatory Reports\nNetSuite] --> P{Reports prepared?\nNormal operation}
+  end
+
+  subgraph P4[Phase 4: Internal Audit]
+    M --> Q{Financial statements reviewed?\nAudit cleared} --> R[Conduct Internal Audit\nNetSuite] --> S{Audit complete?\nCleared for finalisation}
+  end
+
+  subgraph P5[Phase 5: Finalization and Reporting]
+    R --> T{Internal audit passed?\nFinalised} --> U[Finalize Financial Statements\nNetSuite] --> V{Statements finalized?\nNormal operation}
+    S -- No --> M
+  end
+
+  subgraph P6[Phase 6: Compliance and Submission]
+    U --> W{Financial statements finalised?\nSEC Regulation S-K / Form 10-Q} --> X[Submit SEC Form 10-Q\nNetSuite] --> Y{Form submitted?\nNormal operation}
+    V -- No --> T
+  end
+
+  subgraph P7[Phase 7: Post-Close Review]
+    W --> Z{SEC Form 10-Q submitted?\nReview complete} --> AA[Post-Close Review Meeting\nZoom / Microsoft Teams] --> AB{Meeting held?\nNormal operation}
+    X -- No --> W
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6

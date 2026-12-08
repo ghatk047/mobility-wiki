@@ -1,0 +1,69 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    A([Start]) --> B[Request Reception\nAlpha ML Platform]
+    B --> C{ETA Prediction Accuracy\nabove threshold?}
+    C -- No --> BACKFILL[Backfill with Last Known Data\nAlpha Ride AlphaETA]
+    BACKFILL --> B
+    C -- Yes --> D[Initial ETA Estimation\nAlpha Ride AlphaETA]
+  end
+
+  subgraph P2[Phase 2: Driver/Resource Availability Check]
+    D --> E[Driver/Resource Availability Check\nAlpha Ride H3]
+    E --> F{Availability above threshold?}
+    F -- No --> HOLD1([Hold])
+    F -- Yes --> G[Residual Error Correction\nAlpha Ride AlphaETA]
+  end
+
+  subgraph P3[Phase 3: Dispatch Decision]
+    G --> H{Correction Accuracy\nwithin tolerance?}
+    H -- No --> RETRAIN[Retrain Model and Retry\nAlpha Ride AlphaETA]
+    RETRAIN --> G
+    H -- Yes --> I[Dispatch Decision\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: ETA Communication to User]
+    I --> J{Dispatch Possible?}
+    J -- No --> HOLD2([Hold])
+    J -- Yes --> K[ETA Communication to User\nTwilio]
+  end
+
+  subgraph P5[Phase 5: Real-time Traffic Update Integration]
+    K --> L[Real-time Traffic Update Integration\nGoogle Maps Platform]
+    L --> M{Traffic Data Validity\nabove threshold?}
+    M -- No --> RETRY_TRAFFIC[Integrate Again with Updated Data\nGoogle Maps Platform]
+    RETRY_TRAFFIC --> L
+    M -- Yes --> N[Rebalancing for Micromobility\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Autonomous Vehicle Handling]
+    N --> O{Micromobility Rebalance Success?}
+    O -- No --> HOLD3([Hold])
+    O -- Yes --> P[ETA Adjustment for Autonomous Vehicles\nAlpha Ride AlphaETA]
+    P --> Q{Adjustment Accuracy\nwithin tolerance?}
+    Q -- No --> RETRAIN_AV[Retrain Model and Retry\nAlpha Ride AlphaETA]
+    RETRAIN_AV --> P
+    Q -- Yes --> R[Final Dispatch for Autonomous Vehicles\nAlpha ML Platform]
+  end
+
+  BACKFILL --> D
+  RETRAIN --> I
+  HOLD1 --> J
+  RETRY_TRAFFIC --> N
+  HOLD2 --> K
+  HOLD3 --> P
+  RETRAIN_AV --> R
+  R --> S([End])
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style HOLD1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style HOLD2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style HOLD3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

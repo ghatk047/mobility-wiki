@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Appeal Submission]
+    Start([Start]) --> A[Appeal Submission\nStripe Connect]
+    A --> B{Submission complete?}
+    B -- Yes --> C[Initial Review\nAlpha ML Platform]
+    B -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Initial Review]
+    C --> D{Review completeness above\n80 percent?}
+    D -- Yes --> E[Background Check Request\nCheckr Checkr, Inc.]
+    D -- No --> C
+  end
+
+  subgraph P3[Phase 3: Background Check]
+    E --> F{Background check cleared?}
+    F -- Yes --> G[Legal Consultation\nAlpha ML Platform]
+    F -- No --> Hold2([Hold])
+  end
+
+  subgraph P4[Phase 4: Legal Consultation]
+    G --> H{Consultation approved?}
+    H -- Yes --> I[Final Review and Decision\nAlpha ML Platform]
+    H -- No --> Hold3([Hold])
+  end
+
+  subgraph P5[Phase 5: Final Decision]
+    I --> J{Decision met compliance?\nCalifornia Proposition 22, California AB 5 Labor Code 2775}
+    J -- Yes --> K[Notification to User\nTwilio Twilio Inc.]
+    J -- No --> Hold4([Hold])
+  end
+
+  subgraph P6[Phase 6: Notification and Update]
+    K --> L{Notification sent?}
+    L -- Yes --> M[Update Platform Records\nJoyride Fleet Management Dashboard Joyride]
+    L -- No --> K
+    M --> N{Records updated?}
+    N -- Yes --> O([End])
+    N -- No --> M
+  end
+
+  subgraph P7[Phase 7: Reinstatement Process]
+    Hold4 --> P[Reinstatement Process\nStripe Connect]
+    P --> Q{Reinstatement complete?}
+    Q -- Yes --> R[Post-Reinstatement Support\nAlpha ML Platform]
+    Q -- No --> P
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style O fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

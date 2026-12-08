@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    Start([Start]) --> DetectOOStock[Detect Out-of-Stock or Substitution Need\nAlpha Autonomous Delivery Platform]
+    DetectOOStock --> IdentifySubstitutes[Identify Suitable Substitutes\nToast POS, Square POS]
+    IdentifySubstitutes --> NotifyCustomer[Notify Customer of Substitution or Out-of-Stock\nAlpha Delivery platform]
+  end
+
+  subgraph P2[Phase 2: Notification and Update]
+    NotifyCustomer --> UpdateOrder[Update Order with Substitutes\nAlpha Autonomous Delivery Platform]
+    UpdateOrder --> AssignDeliveryMethod[Assign Delivery Method\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Initiation]
+    AssignDeliveryMethod --> InitiateDelivery[Initiate Delivery\nAlpha Autonomous Delivery Platform, Alpha Delivery Dot, Serve Robotics, Alpha Delivery Air]
+  end
+
+  subgraph P4[Phase 4: Monitoring and Issue Resolution]
+    InitiateDelivery --> MonitorProgress[Monitor Delivery Progress\nAlpha Autonomous Delivery Platform]
+    MonitorProgress --> ResolveIssues[Resolve Any Issues During Delivery\nCourier Dispatch Analyst, Courier Support Specialist]
+  end
+
+  subgraph P5[Phase 5: Confirmation]
+    ResolveIssues --> ConfirmCompletion[Confirm Delivery Completion\nAlpha Autonomous Delivery Platform]
+    ConfirmCompletion --> UpdateInventory[Update Inventory and Order History\nToast POS, Square POS]
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    UpdateInventory --> End([End])
+  end
+
+  DetectOOStock --> DecideSubstitution{Suitable substitutes identified?}
+  DecideSubstitution -- No --> IdentifySubstitutes
+  DecideSubstitution -- Yes --> NotifyCustomer
+
+  AssignDeliveryMethod --> DecideDeliveryMethod{Delivery method assigned?}
+  DecideDeliveryMethod -- No --> AssignDeliveryMethod
+  DecideDeliveryMethod -- Yes --> InitiateDelivery
+
+  MonitorProgress --> DecideProgress{Delivery progress monitored?}
+  DecideProgress -- No --> MonitorProgress
+  DecideProgress -- Yes --> ResolveIssues
+
+  ResolveIssues --> DecideResolution{Issues resolved?}
+  DecideResolution -- No --> ResolveIssues
+  DecideResolution -- Yes --> ConfirmCompletion
+
+  ConfirmCompletion --> DecideCompletion{Delivery confirmed?}
+  DecideCompletion -- No --> ConfirmCompletion
+  DecideCompletion -- Yes --> UpdateInventory
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecideSubstitution fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecideDeliveryMethod fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecideProgress fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecideResolution fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecideCompletion fill:#10b3c6,color:#fff,stroke:#10b3c6

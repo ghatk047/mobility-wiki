@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Objectives]
+    Start([Start]) --> ObjDef[Define Loyalty Programme Objectives\nSnowflake]
+    ObjDef --> ObjDec{Objectives met?\nabove target?}
+    ObjDec -- No --> ObjDef
+    ObjDec -- Yes --> PointStruct[Design Point Structure\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Design Earning and Redemption]
+    PointStruct --> EarnMech[Develop Earning Mechanisms\nAlpha ML Platform Online Prediction Service]
+    EarnMech --> EarnDec{Earnings design\nabove threshold?}
+    EarnDec -- No --> EarnMech
+    EarnDec -- Yes --> RedemOpt[Design Redemption Options\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Implement and Launch]
+    RedemOpt --> SysImpl[Implement Points Economy System\nKubernetes]
+    SysImpl --> SysDec{System implementation\nabove standard?}
+    SysDec -- No --> SysImpl
+    SysDec -- Yes --> ProgLaunch[Launch Loyalty Programme\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Monitor and Adjust]
+    ProgLaunch --> MonPerf[Monitor Programme Performance\nSnowflake]
+    MonPerf --> PerfDec{Performance above\ntarget?}
+    PerfDec -- No --> AdjMech[Adjust Earning and Redemption Mechanisms\nDatabricks]
+    AdjMech --> AdjDec{Adjustments effective?\nbelow tolerance?}
+    AdjDec -- No --> AdjMech
+    AdjDec -- Yes --> EnhanceUX[Enhance User Experience\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Optimize and Finalize]
+    EnhanceUX --> OptRedem[Optimize Redemption Options\nStripe Connect]
+    OptRedem --> OptDec{Optimization successful?\nwithin tolerance?}
+    OptDec -- No --> OptRedem
+    OptDec -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ObjDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style EarnDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SysDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PerfDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AdjDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style OptDec fill:#10b3c6,color:#fff,stroke:#10b3c6

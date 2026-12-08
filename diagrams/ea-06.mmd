@@ -1,0 +1,75 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph EXTERNAL["🌐 External Feeds"]
+    direction LR
+    FAA["FAA SWIM\nNOTAMs - TFRs - Slots"]
+    WX["Jeppesen WSI\nWeather - Winds - SIGMETs"]
+  end
+
+  subgraph BACKGROUND_CHECK["📋 Background Screening"]
+    direction TB
+    Checkr["Checkr\nBackground check API - MVR and criminal screening"]
+    StripeConnect["Stripe Connect\nMarketplace payments and split payouts"]
+  end
+
+  subgraph TRIP_MONITORING["📍 Trip Monitoring"]
+    direction TB
+    AlphaRideAlphaML["Alpha ML Platform\nML platform - ~400 active ML projects"]
+    HotIndexUpdater["Hot-index updater / map-matching service\nConsumes location events, map-snaps points, converts to H3 cell"]
+  end
+
+  subgraph SAFETY_SIGNALS["🚨 Safety Signals"]
+    direction TB
+    MDS["Mobility Data Specification 2.0\nProvider API - Agency API - Policy API"]
+    GBFS["GBFS General Bikeshare Feed Specification\nPublic real-time vehicle availability feed"]
+    PopulusMobilityManager["Populus Mobility Manager\nCity-side ingestion of real-time and historic MDS data"]
+  end
+
+  subgraph INCIDENT_RESPONSE["FirstResponder 🚑 Incident Response"]
+    direction TB
+    RideReport["Ride Report\nCity micromobility permit compliance, fleet-cap monitoring and reporting"]
+    Lacuna["Lacuna\nDigital right-of-way and curb policy enforcement"]
+  end
+
+  subgraph INSURANCE_CLAIMS["💼 Insurance Claims"]
+    direction TB
+    Braintree["Braintree\nCard processing and stored payment credentials"]
+    JoyrideFleetManagementDashboard["Joyride Fleet Management Dashboard\nOperator-side fleet control, IoT vehicle state and MDS/GBFS feed generation"]
+  end
+
+  subgraph FRAUD_INVESTIGATIONS["🔍 Fraud Investigations"]
+    direction TB
+    Twilio["Twilio\nMasked-number voice/SMS between rider and driver"]
+    AlphaMLOnlinePredictionService["Alpha ML Platform Online Prediction Service\nLow-latency model serving used by ETA, matching, fraud and Eats ranking"]
+  end
+
+  FAA -->|"NOTAMs - flow programs"| MDS
+  WX -->|"meteorological data"| PopulusMobilityManager
+  Checkr -->|"background check results"| StripeConnect
+  AlphaRideAlphaML -->|"trip telemetry"| HotIndexUpdater
+  HotIndexUpdater -->|"H3 cell membership"| TRIP_MONITORING
+  MDS -->|"real-time vehicle availability"| SAFETY_SIGNALS
+  GBFS -->|"vehicle availability feed"| PopulusMobilityManager
+  PopulusMobilityManager -->|"compliance data"| INCIDENT_RESPONSE
+  RideReport -->|"permit compliance reports"| Lacuna
+  Braintree -->|"payment transactions"| JoyrideFleetManagementDashboard
+  Twilio -->|"masked communications"| AlphaMLOnlinePredictionService
+
+  classDef ext fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef bgchk fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef tripmon fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef safesign fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+  classDef incresp fill:#ffecb3,stroke:#fbc02d,color:#512da8
+  classDef insclms fill:#e1bee7,stroke:#9c27b0,color:#311b92
+  classDef fraudinv fill:#ffe0b2,stroke:#ffa000,color:#ff6f00
+
+  class FAA,WX ext
+  class Checkr,StripeConnect bgchk
+  class AlphaRideAlphaML,HotIndexUpdater tripmon
+  class MDS,GBFS safesign
+  class RideReport,Lacuna incresp
+  class Braintree,JoyrideFleetManagementDashboard insclms
+  class Twilio,AlphaMLOnlinePredictionService fraudinv
+
+  class PopulusMobilityManager sparse

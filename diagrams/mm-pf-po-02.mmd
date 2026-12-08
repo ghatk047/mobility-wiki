@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest supply and demand events\nStripe Connect, Braintree]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> D[Publish positioning guidance\nto supply heat map]
+    BACKFILL --> B
+  end
+
+  subgraph P2[Phase 2: Eligibility and Calculation]
+    D --> E[Payout eligibility check\nSnowflake, Databricks]
+    E --> F{Eligible for payout?}
+    F -- No --> G[Payout calculation\nStripe Connect, Braintree]
+    F -- Yes --> H[Generate short-horizon forecast\nAlpha ML Platform online prediction]
+    G --> I{Calculation successful?}
+    I -- No --> J[Payout adjustment\nStripe Connect, Braintree]
+    I -- Yes --> H
+  end
+
+  subgraph P3[Phase 3: Disbursement and Compliance]
+    H --> K[Bank disbursement initiation\nStripe Connect, Braintree]
+    K --> L{Initiation successful?}
+    L -- No --> M[Re-initiate bank disbursement\nand flag error]
+    L -- Yes --> N[1099-K generation\nWorkday HCM, Salesforce]
+    M --> K
+  end
+
+  subgraph P4[Phase 4: Review and Dispute Resolution]
+    N --> O[Audit and review\nSnowflake, Databricks]
+    O --> P{Audit cleared?}
+    P -- No --> Q[Dispute resolution\nZendesk, Stripe Connect]
+    P -- Yes --> R[Final payout confirmation\nStripe Connect, Braintree]
+  end
+
+  subgraph P5[Phase 5: Final Confirmation and Submission]
+    R --> S[1099-K submission\nWorkday HCM, Salesforce]
+    S --> T{Form 1099-K submitted?}
+    T -- No --> S
+    T -- Yes --> U[Post-processing review\nSnowflake, Databricks]
+    U --> V{Standards met?}
+    V -- No --> W[Continuous improvement\nDatabricks, Ray]
+    V -- Yes --> X([End])
+  end
+
+  subgraph P6[Phase 6: Continuous Monitoring and Improvement]
+    W --> Y[Monitor payout run performance\ndaily metrics dashboard]
+    Y --> Z{Performance within tolerance?}
+    Z -- No --> W
+    Z -- Yes --> V
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,77 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Monitor Delivery Time]
+    A([Start]) --> B[Monitor delivery time\nAlpha Autonomous Delivery Platform]
+    B --> C{Delivery time within tolerance band?}
+    C -- No --> BACKFILL1[Adjust delivery schedule\nAlpha Autonomous Delivery Platform]
+    BACKFILL1 --> B
+    C -- Yes --> D[Evaluate on-time delivery rate\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Evaluate On-Time Delivery Rate]
+    D --> E{On-time delivery rate above threshold?}
+    E -- No --> BACKFILL2[Implement traffic rerouting\nAlpha Autonomous Delivery Platform]
+    BACKFILL2 --> D
+    E -- Yes --> F[Assess merchant menu sync freshness\nToast POS, Square POS]
+  end
+
+  subgraph P3[Phase 3: Assess Merchant Menu Sync Freshness]
+    F --> G{Menu sync freshness above threshold?}
+    G -- No --> BACKFILL3[Force resync with Toast POS, Square POS]
+    BACKFILL3 --> F
+    G -- Yes --> H[Review order accuracy\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Review Order Accuracy]
+    H --> I{Order accuracy above threshold?}
+    I -- No --> BACKFILL4[Correct order discrepancies\nToast POS, Square POS]
+    BACKFILL4 --> H
+    I -- Yes --> J[Analyze autonomous delivery share\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Analyze Autonomous Delivery Share]
+    J --> K{Autonomous delivery share above target?}
+    K -- No --> BACKFILL5[Increase deployment of robots\nAlpha Delivery Dot, Alpha Autonomous Delivery Platform]
+    BACKFILL5 --> J
+    K -- Yes --> L[Evaluate courier acceptance rate\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Evaluate Courier Acceptance Rate]
+    L --> M{Courier acceptance rate above threshold?}
+    M -- No --> BACKFILL6[Adjust dispatch strategy\nAlpha Autonomous Delivery Platform]
+    BACKFILL6 --> L
+    M -- Yes --> N[Implement remediation actions\nAlpha Autonomous Delivery Platform, Toast POS, Square POS]
+  end
+
+  subgraph P7[Phase 7: Monitor Remediation Impact]
+    N --> O{Remediation impact above threshold?}
+    O -- No --> BACKFILL7[Re-evaluate remediation plan\nAlpha Autonomous Delivery Platform]
+    BACKFILL7 --> N
+    O -- Yes --> P[Adjust merchant support strategies\nToast POS, Square POS]
+  end
+
+  subgraph P8[Phase 8: Adjust Merchant Support Strategies]
+    P --> Q{Support strategies adjusted above threshold?}
+    Q -- No --> BACKFILL8[Review and update support plan\nToast POS, Square POS]
+    BACKFILL8 --> P
+    Q -- Yes --> R([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL5 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL6 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL7 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL8 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

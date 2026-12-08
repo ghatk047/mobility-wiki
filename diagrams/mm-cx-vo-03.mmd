@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Complaint Logging]
+    A([Start]) --> B[Log complaint\nZendesk]
+    B --> C{Feedback completeness\nabove 95 percent?}
+    C -- Yes --> D[Initial assessment\nSnowflake]
+    C -- No --> B
+  end
+
+  subgraph P2[Phase 2: Assessment and Compliance Review]
+    D --> E[Regulatory compliance review\nPopulus Mobility Manager]
+    E --> F{Compliance breached?\nBelow threshold?}
+    F -- Yes --> G([Reject complaint])
+    F -- No --> H[Impact analysis\nDatabricks]
+    H --> I{Impact within tolerance band?}
+    I -- Yes --> J[Mitigation strategy development\nKubernetes]
+    I -- No --> K[Impact exceeds\ntolerance band?]
+    K -- Yes --> L[Implementation planning\nWorkday HCM]
+    K -- No --> H
+  end
+
+  subgraph P3[Phase 3: Strategy and Planning]
+    J --> M[Develop mitigation strategy\nKubernetes]
+    M --> N{Strategy approved?\nAbove target?}
+    N -- Yes --> O[Execution of mitigation strategy\nJoyride Fleet Management Dashboard]
+    N -- No --> M
+    L --> O
+  end
+
+  subgraph P4[Phase 4: Execution and Monitoring]
+    O --> P[Monitor and report\nSnowflake]
+    P --> Q{Monitoring results\nwithin target?}
+    Q -- Yes --> R[Resolution documentation\nZendesk]
+    Q -- No --> P
+  end
+
+  subgraph P5[Phase 5: Resolution and Feedback]
+    R --> S[Document resolution\nZendesk]
+    S --> T{Feedback loop triggered?\nGap exceeds 10 percent?}
+    T -- Yes --> U[Mitigation strategy re-evaluation\nKubernetes]
+    T -- No --> V[End]
+  end
+
+  U --> M
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

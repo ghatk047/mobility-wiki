@@ -1,0 +1,92 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph VEHICLE["🚗 Vehicle Operations"]
+    direction LR
+    Joyride["Joyride Fleet Management Dashboard\nIoT vehicle state - MDS/GBFS feed generation"]
+    Charger["Juicer / Fleet Charger\nBattery charging - Swap cycle time"]
+    Rebalancer["Rebalancing Driver\nRedistribution - Cost per vehicle per day"]
+  end
+
+  subgraph CITY["🏙 City Compliance"]
+    direction TB
+    Populus["Populus Mobility Manager\nReal-time MDS data ingestion - Digital policy communication"]
+    RideReport["Ride Report\nPermit compliance - Fleet-cap monitoring"]
+    Lacuna["Lacuna Technologies\nRight-of-way enforcement - Curb policy"]
+  end
+
+  subgraph OPERATIONS["⚙️ Operations Management"]
+    direction TB
+    FieldMechanic["Field Mechanic\nVehicle maintenance - Durability improvement"]
+    WarehouseSupervisor["Warehouse Supervisor\nInventory management - Supply chain"]
+    IoTTelemetry["IoT Telemetry Engineer\nData collection - Analytics"]
+  end
+
+  subgraph DATA["📊 Data and Reporting"]
+    direction LR
+    MDS["Mobility Data Specification 2.0\nProvider API - Agency API - Policy API"]
+    GBFS["GBFS General Bikeshare Feed Specification\nPublic real-time availability feed"]
+    BlueSystems["Blue Systems\nUrban mobility data platform"]
+  end
+
+  subgraph INTEGRATION["🔗 Integration and APIs"]
+    direction TB
+    AlphaMicroAPI["Alpha Micro Neutron Holdings, Inc.\nRevenue - Fleet size - RVD"]
+    AlphaMobilityAPI["Alpha Mobility Technology OÜ\nVehicle design - AI-equipped e-scooter"]
+    AlphaScooterAPI["Alpha Scooter Third Lane Mobility, Inc.\nFleet compliance - Permit retention"]
+  end
+
+  subgraph REGULATORY["📜 Regulatory Compliance"]
+    direction LR
+    UN38_3["UN 38.3 / IEC 62133\nLithium battery transport and safety standards"]
+    MDSReg["MDS Mobility Data Specification 2.0\nRight-of-way management APIs"]
+    GBFSReg["GBFS General Bikeshare Feed Specification\nPublic real-time availability feed"]
+  end
+
+  Joyride -->|"trip telemetry"| Populus
+  Charger -->|"battery status"| Joyride
+  Rebalancer -->|"rebalance requests"| Joyride
+  Populus -->|"compliance reports"| RideReport
+  Lacuna -->|"right-of-way data"| Populus
+  FieldMechanic -->|"maintenance logs"| Joyride
+  WarehouseSupervisor -->|"inventory updates"| Joyride
+  IoTTelemetry -->|"telemetry data"| Joyride
+  MDS -->|"MDS feed"| Joyride
+  GBFS -->|"GBFS feed"| Joyride
+  BlueSystems -->|"data analytics"| Populus
+  AlphaMicroAPI -->|"financial data"| Joyride
+  AlphaMobilityAPI -->|"vehicle design"| Joyride
+  AlphaScooterAPI -->|"fleet compliance"| Joyride
+  UN38_3 -->|"battery safety"| Charger
+  MDSReg -->|"MDS compliance"| Populus
+  GBFSReg -->|"GBFS compliance"| Joyride
+
+  classDef vehicle fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef city fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef operations fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef data fill:#f8fafc,stroke:#94a3b8,color:#64748b
+  classDef integration fill:#d1e7dd,stroke:#059669,color:#065f46
+  classDef regulatory fill:#fee2e2,stroke:#dc2626,color:#7c2d12
+  classDef hero fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+
+  class Joyride vehicle
+  class Charger vehicle
+  class Rebalancer vehicle
+  class Populus city
+  class RideReport city
+  class Lacuna city
+  class FieldMechanic operations
+  class WarehouseSupervisor operations
+  class IoTTelemetry operations
+  class MDS data
+  class GBFS data
+  class BlueSystems data
+  class AlphaMicroAPI integration
+  class AlphaMobilityAPI integration
+  class AlphaScooterAPI integration
+  class UN38_3 regulatory
+  class MDSReg regulatory
+  class GBFSReg regulatory
+
+  class Joyride hero

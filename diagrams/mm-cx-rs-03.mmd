@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Report and Identification]
+    A([Start]) --> B[Receive Lost Item Report\nZendesk]
+    B --> C{Item reported?\nTier 2 Support Specialist}
+    C -- Yes --> D[Identify Item Type and Archetype\nSnowflake]
+    C -- No --> A
+    D --> E{Archetype identified?\nSupport Operations Manager}
+    E -- Yes --> F[Notify Relevant Team\nZendesk]
+    E -- No --> B
+  end
+
+  subgraph P2[Phase 2: Notification and Initiation]
+    F --> G{Notification sent?\nSupport Operations Manager}
+    G -- Yes --> H[Initiate Search for Lost Item\nApache Kafka]
+    G -- No --> A
+    H --> I{Search initiated?\nTier 2 Support Specialist}
+    I -- Yes --> J[Track Item Location\nJoyride Fleet Management Dashboard]
+    I -- No --> F
+  end
+
+  subgraph P3[Phase 3: Tracking and Coordination]
+    J --> K{Location tracked?\nTier 2 Support Specialist}
+    K -- Yes --> L[Coordinate Recovery Efforts\nStripe Connect]
+    K -- No --> H
+    L --> M{Recovery coordinated?\nSupport Operations Manager}
+    M -- Yes --> N[Return Item to Customer\nTwilio]
+    M -- No --> J
+  end
+
+  subgraph P4[Phase 4: Return and Documentation]
+    N --> O{Item returned?\nTier 2 Support Specialist}
+    O -- Yes --> P[Document Incident for Future Prevention\nDatabricks]
+    O -- No --> L
+    P --> Q{Incident documented?\nSupport Operations Manager}
+    Q -- Yes --> R[Review and Adjust Policies\nSnowflake]
+    Q -- No --> N
+  end
+
+  subgraph P5[Phase 5: Policy Review and Implementation]
+    R --> S{Policies reviewed?\nAccessibility Program Manager}
+    S -- Yes --> T[Implement Policy Changes\nZendesk]
+    S -- No --> P
+    T --> U{Changes implemented?\nSupport Operations Manager}
+    U -- Yes --> V([End])
+    U -- No --> R
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

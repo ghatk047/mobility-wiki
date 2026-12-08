@@ -1,0 +1,90 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Transaction Identification]
+    A([Start]) --> B[Identify transaction\nStripe Connect]
+    B --> C{Transaction valid?}
+    C -- No --> D[Log error and notify\nPayments Operations Manager]
+    D --> E[Retry transaction identification\nStripe Connect]
+    E --> C
+    C -- Yes --> F[Proceed to FX Rate Determination]
+  end
+
+  subgraph P2[Phase 2: FX Rate Determination]
+    F --> G[Determine FX rate\nSnowflake]
+    G --> H{FX rate within tolerance?}
+    H -- No --> I[Log error and notify\nPayout Operations Analyst]
+    I --> J[Retry FX rate determination\nSnowflake]
+    J --> H
+    H -- Yes --> K[Proceed to Cross-Border Payout Preparation]
+  end
+
+  subgraph P3[Phase 3: Cross-Border Payout Preparation]
+    K --> L[Prepare payout document\nNetSuite]
+    L --> M{Payout document complete?}
+    M -- No --> N[Log error and notify\nRevenue Accountant]
+    N --> O[Retry payout preparation\nNetSuite]
+    O --> M
+    M -- Yes --> P[Proceed to Payout Transfer Execution]
+  end
+
+  subgraph P4[Phase 4: Payout Transfer Execution]
+    P --> Q[Execute payout transfer\nStripe Connect]
+    Q --> R{Transfer successful?}
+    R -- No --> S[Log error and notify\nPayments Operations Manager]
+    S --> T[Retry payout transfer\nStripe Connect]
+    T --> R
+    R -- Yes --> U[Proceed to 1099-NEC/1099-K Generation]
+  end
+
+  subgraph P5[Phase 5: 1099-NEC/1099-K Generation and Submission]
+    U --> V[Generate 1099-NEC/1099-K\nWorkday HCM]
+    V --> W{1099-NEC/1099-K generated?}
+    W -- No --> X[Log error and notify\nTax Compliance Manager]
+    X --> Y[Retry 1099-NEC/1099-K generation\nWorkday HCM]
+    Y --> W
+    W -- Yes --> Z[Submit 1099-NEC/1099-K\nSalesforce]
+    Z --> AA{Submission successful?}
+    AA -- No --> AB[Log error and notify\nTax Compliance Manager]
+    AB --> AC[Retry submission\nSalesforce]
+    AC --> AA
+    AA -- Yes --> AD[Proceed to Audit and Compliance Review]
+  end
+
+  subgraph P6[Phase 6: Audit, Risk Assessment, Feedback Loop]
+    AD --> AE[Audit payout transaction\nDatabricks]
+    AE --> AF{Audit passed?}
+    AF -- No --> AG[Log error and notify\nTreasury Analyst]
+    AG --> AH[Retry audit\nDatabricks]
+    AH --> AF
+    AF -- Yes --> AI[Risk assessment and mitigation\nApache Kafka]
+    AI --> AJ{Risk acceptable?}
+    AJ -- No --> AK[Log error and notify\nPayments Risk Analyst]
+    AK --> AL[Retry risk assessment\nApache Kafka]
+    AL --> AJ
+    AJ -- Yes --> AM[Feedback loop and continuous improvement\nZendesk]
+    AM --> AN{Improvement actions taken?}
+    AN -- No --> AO[Log error and notify\nPayments Operations Manager]
+    AO --> AP[Retry feedback loop\nZendesk]
+    AP --> AN
+    AN -- Yes --> AQ([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AQ fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style I fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AG fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AK fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AO fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AJ fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AN fill:#10b3c6,color:#fff,stroke:#10b3c6

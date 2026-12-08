@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Submit Application]
+    Start([Start]) --> NodeA[Submit Type Certification Application\nFAA Type Inspection Authorization TIA]
+    NodeA --> DecA{Application completeness above 90 percent?}
+    DecA -- No --> BACKFILL1[Backfill missing information\nand flag degraded status]
+    BACKFILL1 --> NodeA
+    DecA -- Yes --> NodeB[Conduct Initial Flight Testing\nFlight operations and MRO software undocumented]
+  end
+
+  subgraph P2[Phase 2: Prepare for TIA Testing]
+    NodeB --> DecB{Initial flight test results within safety parameters?}
+    DecB -- No --> REJECT([Reject])
+    DecB -- Yes --> NodeC[Prepare for TIA Testing\nFlight operations and MRO software undocumented]
+  end
+
+  subgraph P3[Phase 3: Conduct TIA Testing]
+    NodeC --> NodeD[Conduct TIA Testing\nFAA pilots]
+    NodeD --> DecC{TIA testing report completeness above 85 percent?}
+    DecC -- No --> BACKFILL2[Backfill missing information\nand flag degraded status]
+    BACKFILL2 --> NodeD
+    DecC -- Yes --> NodeE[Review TIA Testing Report\nFlight operations and MRO software undocumented]
+  end
+
+  subgraph P4[Phase 4: Submit Certification Application]
+    NodeE --> NodeF[Submit Certification Application\nFAA Type Inspection Authorization TIA]
+    NodeF --> DecD{Certification application acceptance rate above 75 percent?}
+    DecD -- No --> REJECT
+    DecD -- Yes --> NodeG[Prepare for Part 135 Certification\nFlight operations and MRO software undocumented]
+  end
+
+  subgraph P5[Phase 5: Conduct Proving Runs]
+    NodeG --> NodeH[Conduct Proving Runs\nChief Pilot]
+    NodeH --> DecE{Proving run data accuracy above 98 percent?}
+    DecE -- No --> BACKFILL3[Backfill missing information\nand flag degraded status]
+    BACKFILL3 --> NodeH
+    DecE -- Yes --> NodeI[Review Proving Run Data\nFlight operations and MRO software undocumented]
+  end
+
+  subgraph P6[Phase 6: Submit Part 135 Certification Application]
+    NodeI --> NodeJ[Submit Part 135 Certification Application\nFAA Type Inspection Authorization TIA]
+    NodeJ --> DecF{Part 135 certification application acceptance rate above 70 percent?}
+    DecF -- No --> REJECT
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJECT fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

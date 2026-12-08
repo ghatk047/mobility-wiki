@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Review]
+    A([Start]) --> B[Review Regulatory Changes\nOpenStreetMap, Google Maps Platform]
+    B --> C{Regulatory changes detected?}
+    C -- No --> B
+    C -- Yes --> D[Fleet Size Audit\nJoyride Fleet Management Dashboard, Alpha Mobility in-house e-bike platform]
+  end
+
+  subgraph P2[Phase 2: Permit Renewal and Data Privacy]
+    D --> E[Permit Renewal Request\nPopulus Mobility Manager, Ride Report]
+    E --> F{Permit renewal successful?}
+    F -- No --> Rej1([Reject])
+    F -- Yes --> G[Data Privacy Review\nGDPR, CCPA / CPRA]
+  end
+
+  subgraph P3[Phase 3: Permit Application and Monitoring]
+    G --> H{Data privacy compliant?}
+    H -- No --> Rej1
+    H -- Yes --> I[Submit Permit Application\nCA DMV Autonomous Vehicle Disengagement Report, FAA Part 107]
+    I --> J{Permit application submitted?}
+    J -- No --> I
+    J -- Yes --> K[Monitor Permit Status\nPopulus Mobility Manager, Ride Report]
+  end
+
+  subgraph P4[Phase 4: Fleet Management and Training]
+    K --> L{Permit status approved?}
+    L -- No --> Rej1
+    L -- Yes --> M[Update Fleet Management System\nJoyride Fleet Management Dashboard, Alpha Mobility in-house e-bike platform]
+    M --> N{Fleet management updated?}
+    N -- No --> M
+    N -- Yes --> O[Conduct Compliance Training\nCheckr, Stripe Connect]
+  end
+
+  subgraph P5[Phase 5: Review and Preparation]
+    O --> P{Training completed?}
+    P -- No --> O
+    P -- Yes --> Q[Review Compliance Reports\nPopulus Mobility Manager, Ride Report]
+    Q --> R{Compliance reports reviewed?}
+    R -- No --> Q
+    R -- Yes --> S[Prepare for Next Review\nJoyride Fleet Management Dashboard, Alpha Mobility in-house e-bike platform]
+  end
+
+  subgraph P6[Phase 6: Completion and End]
+    S --> T{Preparation complete?}
+    T -- No --> S
+    T -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,77 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Anomaly Detection]
+    A([Start]) --> B[Anomaly Detection\nAlpha ML Platform]
+    B --> C{Anomalies detected?}
+    C -- Yes --> D[Initial Review\nCheckr Checkr, Inc.]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Data and Behavior Analysis]
+    D --> F[Data Collection\nStripe Connect Stripe]
+    F --> G{Data collection successful?}
+    G -- Yes --> H[Behavior Analysis\nAlpha ML Platform]
+    G -- No --> F
+    H --> I{Behavior analysis complete?}
+    I -- Yes --> J([End])
+    I -- No --> H
+  end
+
+  subgraph P3[Phase 3: Network and Pattern Recognition]
+    H --> K[Network Mapping\nHot-index updater / map-matching service Alpha Ride internal]
+    K --> L{Mapping successful?}
+    L -- Yes --> M[Pattern Recognition\nAlpha ML Platform]
+    L -- No --> K
+    M --> N{Patterns recognized?}
+    N -- Yes --> O([End])
+    N -- No --> M
+  end
+
+  subgraph P4[Phase 4: Investigation Initiation and Evidence Gathering]
+    D --> P[Investigation Initiation\nStripe Connect Stripe]
+    P --> Q{Investigation initiated?}
+    Q -- Yes --> R[Evidence Gathering\nBraintree PayPal]
+    Q -- No --> P
+    R --> S{Evidence gathered?}
+    S -- Yes --> T([End])
+    S -- No --> R
+  end
+
+  subgraph P5[Phase 5: Fraud Ring Confirmation and Mitigation Plan]
+    R --> U[Fraud Ring Confirmation\nAlpha ML Platform]
+    U --> V{Fraud ring confirmed?}
+    V -- Yes --> W[Mitigation Plan\nStripe Connect Stripe]
+    V -- No --> U
+    W --> X{Mitigation plan ready?}
+    X -- Yes --> Y([End])
+    X -- No --> W
+  end
+
+  subgraph P6[Phase 6: Implementation and Review]
+    W --> Z[Implementation of Mitigation\nStripe Connect Stripe]
+    Z --> AA{Mitigation implemented?}
+    AA -- Yes --> AB[Review and Reporting\nStripe Connect Stripe]
+    AA -- No --> Z
+    AB --> AC{Review complete?}
+    AC -- Yes --> AD([End])
+    AC -- No --> AB
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style O fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AD fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AC fill:#10b3c6,color:#fff,stroke:#10b3c6

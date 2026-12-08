@@ -1,0 +1,72 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph PAY["💳 Payment Processing"]
+    direction LR
+    StripeConnect["Stripe Connect\nMarketplace payments - Split payouts"]
+    Braintree["Braintree\nCard processing - Stored payment credentials"]
+    Checkr["Checkr\nBackground check API"]
+    HotIndexUpdater["Hot-index updater / map-matching service\nConsumes location events - Map-snaps points - Converts to H3 cell"]
+  end
+
+  subgraph ANALYTICS["📊 Analytics and Reporting"]
+    direction TB
+    Snowflake["Snowflake\nAnalytics warehouse for trip, order and fleet telemetry"]
+    Databricks["Databricks\nLakehouse and ML feature engineering"]
+    Ray["Ray\nDistributed compute - Alpha Ride's Alpha ML Platform modernisation runs Ray on Kubernetes"]
+  end
+
+  subgraph INFRASTRUCTURE["🖥 Infrastructure"]
+    direction LR
+    Kafka["Apache Kafka\nEvent streaming backbone for location, trip and order events"]
+    Kubernetes["Kubernetes\nContainer orchestration underpinning platform services"]
+  end
+
+  subgraph MLPLATFORM["🤖 Machine Learning Platform"]
+    direction TB
+    AlphaMLOnlinePredictionService["Alpha ML Platform Online Prediction Service\nLow-latency model serving used by ETA, matching, fraud and Eats ranking"]
+    AlphaRideH3["Alpha Ride H3\nHexagonal hierarchical geospatial index - Driver-state sharding and supply/demand aggregation"]
+  end
+
+  subgraph REGULATORY["⚖️ Regulatory Compliance"]
+    direction LR
+    PopulusMobilityManager["Populus Mobility Manager\nCity-side ingestion of real-time and historic MDS data - Digital policy communication to operators for compliance"]
+    RideReport["Ride Report\nCity micromobility permit compliance, fleet-cap monitoring and reporting - MDS Working Group steering committee"]
+  end
+
+  subgraph OPERATIONS["🔧 Operations Management"]
+    direction TB
+    WorkdayHCM["Workday HCM\nCorporate W2 HR, payroll and talent"]
+    NetSuite["NetSuite\nFinancial close and subledger for smaller operators"]
+    Zendesk["Zendesk\nSupport ticketing and contact handling"]
+  end
+
+  StripeConnect -->|"payment data"| Braintree
+  Braintree -->|"transaction details"| Checkr
+  Checkr -->|"background check results"| HotIndexUpdater
+  HotIndexUpdater -->|"location events"| Snowflake
+  Snowflake -->|"telemetry data"| Databricks
+  Databricks -->|"feature engineering"| Ray
+  Ray -->|"model predictions"| AlphaMLOnlinePredictionService
+  AlphaMLOnlinePredictionService -->|"predictions"| AlphaRideH3
+  AlphaRideH3 -->|"geospatial data"| PopulusMobilityManager
+  PopulusMobilityManager -->|"compliance data"| RideReport
+  RideReport -->|"permit compliance"| WorkdayHCM
+  WorkdayHCM -->|"HR data"| NetSuite
+  NetSuite -->|"financial data"| Zendesk
+
+  classDef pay fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef analytics fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef infrastructure fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef mlplatform fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+  classDef regulatory fill:#d1e7dd,stroke:#059669,color:#16a34a
+  classDef operations fill:#fee2e2,stroke:#dc2626,color:#b91c1c
+
+  class StripeConnect,Braintree,Checkr,HotIndexUpdater pay
+  class Snowflake,Databricks,Ray analytics
+  class Kafka,Kubernetes infrastructure
+  class AlphaMLOnlinePredictionService,AlphaRideH3 mlplatform
+  class PopulusMobilityManager,RideReport regulatory
+  class WorkdayHCM,NetSuite,Zendesk operations
+
+  class Ray hero

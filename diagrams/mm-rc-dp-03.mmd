@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Changes]
+    A([Start]) --> B[Identify regulatory changes\nRegulatory Affairs Director] 
+    B --> C{Regulatory changes identified?\nabove threshold?} 
+    C -- No --> D([Escalate to higher authority])
+    C -- Yes --> E[Engage stakeholder groups\nGovernment Relations Lead]
+  end
+
+  subgraph P2[Phase 2: DPIA and Policy Development]
+    E --> F[DPIA for data sharing\nData Privacy Officer] 
+    F --> G{Projected utilisation above target?\nabove threshold?} 
+    G -- No --> H([Delay implementation])
+    G -- Yes --> I[Develop data sharing policies\nPolicy Counsel]
+  end
+
+  subgraph P3[Phase 3: System Update and Training]
+    I --> J[Update fleet management systems\nJoyride Fleet Management Dashboard] 
+    J --> K{System update successful?\nabove threshold?} 
+    K -- No --> J
+    K -- Yes --> L[Train operators and staff\nRegulatory Affairs Director]
+  end
+
+  subgraph P4[Phase 4: Compliance Audits and Reporting]
+    L --> M[Conduct compliance audits\nCompliance Analyst] 
+    M --> N{Audit findings cleared?\nabove threshold?} 
+    N -- No --> O([Reissue training])
+    N -- Yes --> P[Report findings to regulatory bodies\nGovernment Relations Lead]
+  end
+
+  subgraph P5[Phase 5: Monitoring and Policy Review]
+    P --> Q[Monitor compliance on ongoing basis\nData Privacy Officer] 
+    Q --> R{Compliance met?\nabove threshold?} 
+    R -- No --> S([Revisit DPIA])
+    R -- Yes --> T[Review and revise policies as needed\nPolicy Counsel]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    T --> U[Adjust supply to meet demand\nSupply Chain Management System] 
+    U --> V{Supply gap closed below 10 percent?\nbelow threshold?} 
+    V -- No --> U
+    V -- Yes --> W([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

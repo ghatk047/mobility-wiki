@@ -1,0 +1,65 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Model Submission]
+    A([Start]) --> B[Submit model for governance\nAlpha ML Platform]
+    B --> C{Submission complete?}
+    C -- Yes --> D[Initial Review\nAlpha ML Platform]
+    C -- No --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Initial Review]
+    D --> E{Review approved?}
+    E -- Yes --> F[Fairness Assessment\nAlpha ML Platform]
+    E -- No --> Rej1
+  end
+
+  subgraph P3[Phase 3: Fairness and Compliance]
+    F --> G{Fairness assessment passed?}
+    G -- Yes --> H[Regulatory Compliance Check\nOpenStreetMap]
+    G -- No --> BACKFILL[Fairness Retest\nAlpha ML Platform]
+    BACKFILL --> F
+    H --> I{Compliance check passed?}
+    I -- Yes --> J[Stakeholder Consultation\nSnowflake]
+    I -- No --> Rej1
+  end
+
+  subgraph P4[Phase 4: Stakeholder and Planning]
+    J --> K{Stakeholder consultation approved?}
+    K -- Yes --> L[Deployment Planning\nKubernetes]
+    K -- No --> BACKFILL2[Reconsult stakeholders\nSnowflake]
+    BACKFILL2 --> J
+    L --> M{Planning complete?}
+    M -- Yes --> N[Model Deployment\nAlpha ML Platform Online Prediction Service]
+    M -- No --> Rej1
+  end
+
+  subgraph P5[Phase 5: Deployment and Monitoring]
+    N --> O{Deployment successful?}
+    O -- Yes --> P[Post-Deployment Monitoring\nApache Kafka]
+    O -- No --> BACKFILL3[Redeploy model\nAlpha ML Platform Online Prediction Service]
+    BACKFILL3 --> N
+    P --> Q{Monitoring within thresholds?}
+    Q -- Yes --> R([End])
+    Q -- No --> Rej1
+  end
+
+  subgraph P6[Phase 6: Feedback and Improvement]
+    R --> S[Feedback Loop\nAlpha ML Platform]
+    S --> T{Feedback received?}
+    T -- Yes --> U[Continuous Improvement\nDatabricks]
+    T -- No --> BACKFILL4[Collect more feedback\nAlpha ML Platform]
+    BACKFILL4 --> S
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

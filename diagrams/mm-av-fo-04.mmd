@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    A([Start]) --> B[Receive Passenger Request\nSimulation City Alpha AV internal]
+    B --> C{Data ingestion successful?}
+    C -- Yes --> D[Evaluate Vehicle Availability\nProduction AV software stack perception, prediction, planning, control]
+    C -- No --> E[Backfill from last known state\nand flag degraded confidence]
+    E --> D
+  end
+
+  subgraph P2[Phase 2: Dispatch and Assignment]
+    D --> F{Vehicle available?}
+    F -- Yes --> G[Assign Vehicle to Request\nProduction AV software stack perception, prediction, planning, control]
+    F -- No --> H[Initiate Remote Assistance if Needed\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P3[Phase 3: Journey Monitoring and Support]
+    H --> I[Monitor Vehicle Journey\nProduction AV software stack perception, prediction, planning, control]
+    I --> J{Journey completed successfully?}
+    J -- No --> K[Monitor Vehicle Journey\nProduction AV software stack perception, prediction, planning, control]
+  end
+
+  subgraph P4[Phase 4: Idle Vehicle Staging]
+    K --> L[Stage Idle Vehicles\nCastle Alpha AV internal]
+    L --> M{Idle vehicle count above threshold?}
+    M -- Yes --> N[Perform Vehicle Maintenance Checks\nZeekr platform Geely / Zeekr]
+    M -- No --> O[Backfill from last known state\nand flag degraded confidence]
+  end
+
+  subgraph P5[Phase 5: Fleet Strategy Adjustment]
+    N --> P[Update Simulation Models\nSimulation City Alpha AV internal]
+    P --> Q{Model accuracy above threshold?}
+    Q -- Yes --> R
+    Q -- No --> S[Retrain model and fall back to baseline]
+    S --> P
+  end
+
+  subgraph P6[Phase 6: Compliance and Reporting]
+    R --> T[Review Disengagement Reports\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    T --> U{Disengagements within tolerance band?}
+    U -- Yes --> V[Ensure Compliance with Regulations\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    U -- No --> W[Escalate to regulatory affairs team\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+  end
+
+  subgraph P7[Phase 7: Fleet Strategy and Deployment]
+    V --> X[Adjust Fleet Strategy\nZeekr platform Geely / Zeekr]
+    X --> Y{Strategy approved?}
+    Y -- No --> Z[Re-evaluate fleet strategy\nZeekr platform Geely / Zeekr]
+    Y -- Yes --> A
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

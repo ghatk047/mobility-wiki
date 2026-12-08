@@ -1,0 +1,48 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Potential Partners]
+    Start([Start]) --> ID[Identify Potential Partners\nSalesforce]
+    ID --> DEC1{Potential partners above\nscreening threshold?}
+    DEC1 -- No --> ID
+    DEC1 -- Yes --> ENG[Engage Potential Partners\nZendesk]
+  end
+
+  subgraph P2[Phase 2: Negotiate Partnership Terms]
+    ENG --> NEG[Negotiate Partnership Terms\nNetSuite]
+    NEG --> DEC2{Terms above\nnegotiation threshold?}
+    DEC2 -- No --> NEG
+    DEC2 -- Yes --> STR[Develop Co-Marketing Strategy\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Launch Campaign]
+    STR --> LAU[Launch Co-Marketing Campaign\nTwilio]
+    LAU --> DEC3{Campaign performance\nabove target?}
+    DEC3 -- No --> LAU
+    DEC3 -- Yes --> MON[Monitor Campaign Performance\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Evaluate Impact]
+    MON --> EVAL[Evaluate Partnership Impact\nSalesforce]
+    EVAL --> DEC4{Impact above\nevaluation threshold?}
+    DEC4 -- No --> EVAL
+    DEC4 -- Yes --> RENEW[Renew or Expand Partnership\nNetSuite]
+  end
+
+  subgraph P5[Phase 5: Report Outcomes]
+    RENEW --> REP[Report on Partnership Outcomes\nZendesk]
+    REP --> DEC5{Outcomes above\nreporting threshold?}
+    DEC5 -- No --> REP
+    DEC5 -- Yes --> PLAN[Plan Next Steps\nDatabricks]
+  end
+
+  subgraph P6[Phase 6: Completion and Review]
+    PLAN --> END([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style END fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DEC1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC5 fill:#10b3c6,color:#fff,stroke:#10b3c6

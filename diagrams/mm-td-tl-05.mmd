@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Requirements Definition]
+    A([Start]) --> B[Define telemetry requirements\nJoyride Fleet Management Dashboard]
+    B --> C{Telemetry data volume above\ntarget threshold?}
+    C -- No --> D[Optimize sampling strategy\nAlpha ML Platform]
+    C -- Yes --> E[Implement sampling strategy\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Strategy Implementation]
+    E --> F{Data ingestion successful?\nabove 95 percent?}
+    F -- No --> G[Backfill from last known state\nand flag degraded confidence\nSnowflake]
+    F -- Yes --> H[Monitor data quality and volume\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Analysis and Adjustment]
+    H --> I{Forecast error within\ntolerance band?}
+    I -- No --> J[Retrain model and fall back to baseline\nAlpha ML Platform]
+    I -- Yes --> K[Analyze cost implications\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Strategy Deployment]
+    K --> L{Projected utilisation above\ntarget?}
+    L -- No --> M[Adjust sampling strategy based on analysis\nJoyride Fleet Management Dashboard]
+    L -- Yes --> N[Deploy updated sampling strategy\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Monitoring and Verification]
+    N --> O{Supply gap closed below\n10 percent?}
+    O -- No --> P[Verify implementation and performance\nSnowflake]
+    O -- Yes --> Q[Review and document findings\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Iteration Planning]
+    Q --> R{Projected utilisation above\ntarget?}
+    R -- No --> S[Plan next iteration\nAlpha ML Platform]
+    R -- Yes --> T([End])
+  end
+
+  D --> F
+  G --> H
+  J --> N
+  M --> O
+  P --> Q
+  S --> T
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,41 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    Start([Start]) --> Req[Receive Cancellation Request\nZendesk]
+    Req --> InitAssess[Initial Assessment\nSnowflake]
+    InitAssess --> AssessDec{Projected utilisation above target?}
+    AssessDec -- No --> Rej1([Reject])
+    AssessDec -- Yes --> PolicyRev[Policy Review\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Compliance and Impact]
+    PolicyRev --> RegCheck[Regulatory Compliance Check\nPopulus Mobility Manager]
+    RegCheck --> CompDec{Compliant with ADA Title III?}
+    CompDec -- No --> Rej1
+    CompDec -- Yes --> ImpactAnal[Impact Analysis\nApache Kafka]
+  end
+
+  subgraph P3[Phase 3: Approval and Notification]
+    ImpactAnal --> ApprDec{Impact below tolerance band?}
+    ApprDec -- No --> Rej2([Hold])
+    ApprDec -- Yes --> DecisionAppr[Decision Approval\nZendesk]
+    DecisionAppr --> NotifyCust[Notification to Customer\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Record Update and Review]
+    NotifyCust --> UpdateRec[Update Internal Records\nZendesk]
+    UpdateRec --> RevAudit[Review and Audit\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Closure]
+    RevAudit --> CloseTicket[Close Ticket\nZendesk]
+    CloseTicket --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AssessDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CompDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ApprDec fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Receipt]
+    Start([Start]) --> NodeA[Order Receipt\nAlpha Autonomous Delivery Platform]
+    NodeA --> DecA{Wait time below threshold?}
+    DecA -- No --> Rej1([Reject])
+    DecA -- Yes --> NodeB[Merchant Delay Notification\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Courier Assignment]
+    NodeB --> DecB{Courier availability above minimum?}
+    DecB -- No --> Hold1([Hold])
+    DecB -- Yes --> NodeC[Courier Assignment\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Robot Assignment]
+    NodeC --> DecC{Robot availability above minimum?}
+    DecC -- No --> Rej2([Reject])
+    DecC -- Yes --> NodeD[Autonomous Robot Assignment\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Drone and Routing]
+    NodeD --> NodeE[Drone Assignment\nAlpha Autonomous Delivery Platform]
+    NodeE --> DecD{Routing success rate above 90 percent?}
+    DecD -- No --> NodeA
+    DecD -- Yes --> NodeF[Order Routing\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Order Confirmation and Handoff]
+    NodeF --> DecE{Confirmation within time limit?}
+    DecE -- No --> Rej3([Reject])
+    DecE -- Yes --> NodeG[Order Confirmation\nAlpha Autonomous Delivery Platform]
+    NodeG --> NodeH[Order Handoff\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Order Completion and Review]
+    NodeH --> DecF{Completion within time limit?}
+    DecF -- No --> Rej4([Reject])
+    DecF -- Yes --> NodeI[Order Completion\nAlpha Autonomous Delivery Platform]
+    NodeI --> NodeJ[Post-Delivery Review\nAlpha Autonomous Delivery Platform]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

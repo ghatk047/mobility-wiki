@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Fault Detection and Reporting]
+    A([Start]) --> B[Fault detection\nand reporting\nJoyride Fleet Management Dashboard]
+    B --> C{Data ingestion\nsuccessful?}
+    C -- Yes --> D[Initial triage\nand priority assignment\nJoyride Fleet Management Dashboard]
+    C -- No --> E[Backfill from last known state and flag degraded confidence\nJoyride Fleet Management Dashboard]
+    E --> B
+  end
+
+  subgraph P2[Phase 2: Dispatch and Retrieval]
+    D --> F{Forecast error within\ntolerance band?}
+    F -- Yes --> G[Dispatch repair crew\nJoyride Fleet Management Dashboard]
+    F -- No --> H[Reassign to higher priority task\nJoyride Fleet Management Dashboard]
+    G --> I[Vehicle retrieval and inspection\nJoyride Fleet Management Dashboard]
+    I --> J{Supply gap closed\nbelow 10 percent?}
+    J -- Yes --> K[Repair execution\nAlpha Mobility in-house e-bike platform]
+    J -- No --> L[Redistribute resources to meet demand\nJoyride Fleet Management Dashboard]
+    K --> M[Quality assurance check\nJoyride Fleet Management Dashboard]
+    M --> N{Forecast error within\ntolerance band?}
+    N -- Yes --> O[Vehicle reintegration and testing\nJoyride Fleet Management Dashboard]
+    N -- No --> L
+  end
+
+  subgraph P3[Phase 3: Repair Execution and Testing]
+    O --> P[Return to service notification\nJoyride Fleet Management Dashboard]
+    P --> Q{Projected utilisation above\ntarget?}
+    Q -- Yes --> R[Post-repair analysis and reporting\nSnowflake]
+    Q -- No --> S[Adjustment of repair plan\nAlpha Mobility in-house e-bike platform]
+    S --> K
+  end
+
+  subgraph P4[Phase 4: Post-Repair Analysis and Reporting]
+    R --> T{Conformity finding raised?}
+    T -- Yes --> U[Escalate to senior management\nSnowflake]
+    T -- No --> V[Continuous improvement planning\nDatabricks]
+    V --> W([End])
+  end
+
+  subgraph P5[Phase 5: Continuous Improvement]
+    U --> X{Geofence violation detected?}
+    X -- Yes --> Y[Reassign to compliance monitoring task\nSnowflake]
+    X -- No --> Z([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

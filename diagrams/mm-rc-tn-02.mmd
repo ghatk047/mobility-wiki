@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    A([Start]) --> B[Data Collection from IoT Devices\nJoyride Fleet Management Dashboard]
+    B --> C{Data collection complete?}
+    C -- Yes --> D[Data Validation and Cleaning\nJoyride Fleet Management Dashboard]
+    C -- No --> E([Reject])
+    D --> F{Validation successful?}
+    F -- Yes --> G[Generate Regulatory Report\nJoyride Fleet Management Dashboard]
+    F -- No --> E
+  end
+
+  subgraph P2[Phase 2: Review and Approval]
+    G --> H[Review and Approve Report\nJoyride Fleet Management Dashboard]
+    H --> I{Approval received?}
+    I -- Yes --> J[Submit Report to Municipality\nJoyride Fleet Management Dashboard]
+    I -- No --> E
+  end
+
+  subgraph P3[Phase 3: Monitor Audit Response]
+    J --> K[Monitor Audit Response\nJoyride Fleet Management Dashboard]
+    K --> L{Audit response received?}
+    L -- Yes --> M[Develop Audit Response Plan\nJoyride Fleet Management Dashboard]
+    L -- No --> E
+  end
+
+  subgraph P4[Phase 4: Execute Audit Response Plan]
+    M --> N[Execute Audit Response Plan\nJoyride Fleet Management Dashboard]
+    N --> O{Plan execution complete?}
+    O -- Yes --> P[Review and Report Audit Outcomes\nJoyride Fleet Management Dashboard]
+    O -- No --> E
+  end
+
+  subgraph P5[Phase 5: Update Compliance Policies]
+    P --> Q[Update Compliance Policies\nJoyride Fleet Management Dashboard]
+    Q --> R{Policies updated?}
+    R -- Yes --> S([End])
+    R -- No --> E
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

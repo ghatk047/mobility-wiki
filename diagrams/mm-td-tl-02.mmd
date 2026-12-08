@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Schema Changes]
+    A([Start]) --> B[Identify Schema Changes\nApache Kafka]
+    B --> C{Schema changes detected?}
+    C -- Yes --> D[Review and Approve Schema Changes\nDatabricks]
+    C -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Update and Test in Development]
+    D --> E[Update Schema in Development Environment\nAlpha ML Platform]
+    E --> F{Schema update successful?}
+    F -- Yes --> G[Test Schema Changes in Staging Environment\nKubernetes]
+    F -- No --> BACKFILL1[Rollback to previous schema\nand flag issue]
+    BACKFILL1 --> E
+  end
+
+  subgraph P3[Phase 3: Deploy to Production]
+    G --> H{Testing successful?}
+    H -- Yes --> I[Deploy Schema Changes to Production\nApache Kafka]
+    H -- No --> BACKFILL2[Revert changes in staging\nand flag issue]
+    BACKFILL2 --> G
+  end
+
+  subgraph P4[Phase 4: Monitor Compatibility]
+    I --> J{Deployment successful?}
+    J -- Yes --> K[Monitor Schema Compatibility in Production\nSnowflake]
+    J -- No --> BACKFILL3[Revert changes in production\nand flag issue]
+    BACKFILL3 --> I
+  end
+
+  subgraph P5[Phase 5: Update Device Firmware]
+    K --> L{Compatibility within tolerance?}
+    L -- Yes --> M[Update Device Firmware for New Schema\nJoyride Fleet Management Dashboard]
+    L -- No --> Hold2([Hold])
+  end
+
+  subgraph P6[Phase 6: Deploy and Notify Stakeholders]
+    M --> N{Firmware update successful?}
+    N -- Yes --> O[Deploy Firmware Updates to Devices\nKubernetes]
+    N -- No --> BACKFILL4[Rollback firmware changes\nand flag issue]
+    BACKFILL4 --> M
+    O --> P[Review and Document Schema Changes\nDatabricks]
+    P --> Q{Documentation complete?}
+    Q -- Yes --> R[Notify Stakeholders of Schema Changes\nZendesk]
+    Q -- No --> BACKFILL5[Update documentation\nand flag issue]
+    BACKFILL5 --> P
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

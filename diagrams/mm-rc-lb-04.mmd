@@ -1,0 +1,48 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Monitor Ballot Measures]
+    Start([Start]) --> MonBM[Monitor Local Ordinance Ballot Measures\nPopulus Mobility Manager]
+    MonBM --> DecBM{Ballot measure identified?}
+    DecBM -- No --> MonBM
+    DecBM -- Yes --> EngGRT[Engage Government Relations Team\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Legal Review and Compliance]
+    EngGRT --> CondLR[Conduct Legal Review\nJoyride Fleet Management Dashboard]
+    CondLR --> DecLR{Legal review complete?}
+    DecLR -- No --> CondLR
+    DecLR -- Yes --> PrepCD[Prepare Compliance Documentation\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Stakeholder Engagement and Submission]
+    PrepCD --> EngStk[Engage Stakeholders\nJoyride Fleet Management Dashboard]
+    EngStk --> DecStk{Stakeholder engagement successful?}
+    DecStk -- No --> EngStk
+    DecStk -- Yes --> SubBMR[Submit Ballot Measure Response\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Monitor Litigation and Strategy Preparation]
+    SubBMR --> MonLP[Monitor Litigation Progress\nJoyride Fleet Management Dashboard]
+    MonLP --> DecLP{Litigation in progress?}
+    DecLP -- No --> MonLP
+    DecLP -- Yes --> PrepLS[Prepare Legal Defense Strategy\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Engage Legal Counsel and Finalize Response]
+    PrepLS --> EngLC[Engage Legal Counsel\nJoyride Fleet Management Dashboard]
+    EngLC --> DecLC{Legal counsel engaged?}
+    DecLC -- No --> EngLC
+    DecLC -- Yes --> FinLR[Finalize Litigation Response\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Completion and Review]
+    FinLR --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecBM fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecLR fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecStk fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecLP fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecLC fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Market Analysis]
+    A([Start]) --> B[Mktg analysis\nSnowflake]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Regulatory compliance\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Feasibility Assessment]
+    D --> E[Operational feasibility\nApache Kafka]
+    E --> F{Forecast validation passed?\nwithin tolerance band?}
+    F -- No --> E
+    F -- Yes --> G[Financial projections\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Stakeholder Engagement Risk Assessment]
+    G --> H[Stakeholder engagement\nSalesforce]
+    H --> I{Strategy generated?\nabove target utilisation?}
+    I -- No --> H
+    I -- Yes --> J[Risk assessment\nZendesk]
+  end
+
+  subgraph P4[Phase 4: Final Review Approval]
+    J --> K[Final review and decision\nWorkday HCM]
+    K --> L{Adjustment successful?\nsupply gap below 10 percent?}
+    L -- No --> K
+    L -- Yes --> M[Approval process\nNetSuite]
+  end
+
+  subgraph P5[Phase 5: Implementation Plan Monitoring]
+    M --> N[Implementation plan development\nKubernetes]
+    N --> O{Plan ready?\nabove minimum criteria?}
+    O -- No --> N
+    O -- Yes --> P[Monitoring and adjustment\nSnowflake]
+  end
+
+  subgraph P6[Phase 6: Confirmation]
+    P --> Q[Final review and confirmation\nWorkday HCM]
+    Q --> R{Standards met?\ncompliance check passed?}
+    R -- No --> P
+    R -- Yes --> S([End])
+  end
+
+  B --> D
+  E --> G
+  H --> J
+  K --> M
+  N --> P
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

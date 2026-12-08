@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vehicle Condition Assessment]
+    Start([Start]) --> VCA[Vehicle Condition Assessment\nJoyride Fleet Management Dashboard]
+    VCA --> DCA{Condition score above threshold?}
+    DCA -- No --> Rej1([Reject])
+    DCA -- Yes --> MSG[Maintenance Schedule Generation\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Maintenance Task Assignment]
+    MSG --> MTA[Maintenance Task Assignment\nJoyride Fleet Management Dashboard]
+    MTA --> DMA{Task assignment successful?}
+    DMA -- No --> Rej1
+    DMA -- Yes --> VPT[Vehicle Pickup and Transport\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Maintenance Execution]
+    VPT --> ME[Maintenance Execution\nJoyride Fleet Management Dashboard]
+    ME --> DME{Execution successful?}
+    DME -- No --> Rej1
+    DME -- Yes --> QAC[Quality Assurance Check\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Vehicle Return and Documentation]
+    QAC --> VR[Vehicle Return to Fleet\nJoyride Fleet Management Dashboard]
+    VR --> DVR{Return successful?}
+    DVR -- No --> Rej1
+    DVR -- Yes --> MDU[Maintenance Documentation Update\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Compliance Reporting]
+    MDU --> CR[Compliance Reporting\nRide Report]
+    CR --> DCR{Report compliant?}
+    DCR -- No --> Rej1
+    DCR -- Yes --> End([End])
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    Rej1 --> EH[Exception Handling\nZendesk]
+    EH --> DEH{Exception resolved?}
+    DEH -- No --> Rej1
+    DEH -- Yes --> Start
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+
+  style DCA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DMA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DME fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DVR fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DCR fill:#10b3c6,color:#fff,stroke:#10b3c6

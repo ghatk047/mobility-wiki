@@ -1,0 +1,69 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Preparation]
+    A([Start]) --> B[Prepare Onboarding Materials\nWorkday HCM]
+    B --> C{Materials completeness above\n85 percent?}
+    C -- No --> BACKFILL1[Backfill missing materials\nand flag degraded status]
+    BACKFILL1 --> B
+    C -- Yes --> D[Send Welcome Email and Initial Setup\nZendesk]
+  end
+
+  subgraph P2[Phase 2: Orientation]
+    D --> E[Orientation Session\nZoom / Microsoft Teams]
+    E --> F{Session completion rate above\n90 percent?}
+    F -- No --> BACKFILL2[Repeat orientation session\nand flag attendance issues]
+    BACKFILL2 --> E
+    F -- Yes --> G[Role-Specific Training\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Performance Review]
+    G --> H{Training success rate above\n75 percent?}
+    H -- No --> RETRAIN1[Retrain participants\nand flag training gaps]
+    RETRAIN1 --> G
+    H -- Yes --> I[Performance Review Meeting\nWorkday HCM]
+  end
+
+  subgraph P4[Phase 4: Feedback and Mentorship]
+    I --> J{Review meeting feedback above\n80 percent?}
+    J -- No --> BACKFILL3[Repeat review meeting\nand flag communication issues]
+    BACKFILL3 --> I
+    J -- Yes --> K[Mentor Assignment\nWorkday HCM]
+  end
+
+  subgraph P5[Phase 5: Check-ins and Surveys]
+    K --> L{Mentor assigned above\n90 percent?}
+    L -- No --> RETRAIN2[Reassign mentors\nand flag assignment issues]
+    RETRAIN2 --> K
+    L -- Yes --> M[Monthly Check-ins\nMicrosoft Teams]
+  end
+
+  subgraph P6[Phase 6: Engagement and Action Plan]
+    M --> N{Check-in completion rate above\n85 percent?}
+    N -- No --> BACKFILL4[Repeat check-ins\nand flag engagement issues]
+    BACKFILL4 --> M
+    N -- Yes --> O[Engagement Survey\nSurveyMonkey / Google Forms]
+  end
+
+  subgraph P7[Phase 7: Action Plan Development]
+    O --> P{Survey response rate above\n80 percent?}
+    P -- No --> RETRAIN3[Resend survey\nand flag response issues]
+    RETRAIN3 --> O
+    P -- Yes --> Q[Action Plan Development\nDatabricks]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RETRAIN1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RETRAIN2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RETRAIN3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

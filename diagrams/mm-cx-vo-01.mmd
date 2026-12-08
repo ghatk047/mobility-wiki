@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Feedback Collection]
+    A([Start]) --> B[Collect Customer Feedback\nZendesk]
+    B --> C{Feedback received?}
+    C -- Yes --> D[Classify Feedback\nSnowflake]
+    C -- No --> E([Hold])
+    D --> F{Classification complete?}
+    F -- Yes --> G[Analyze Feedback Trends\nDatabricks]
+    F -- No --> B
+  end
+
+  subgraph P2[Phase 2: Trend Analysis]
+    G --> H{Trends identified?}
+    H -- Yes --> I[Generate Actionable Insights\nSnowflake]
+    H -- No --> G
+    I --> J{Insights generated?}
+    J -- Yes --> K[Develop Improvement Plans\nWorkday HCM]
+    J -- No --> G
+  end
+
+  subgraph P3[Phase 3: Plan Implementation]
+    K --> L{Plans developed?}
+    L -- Yes --> M[Implement Improvement Plans\nKubernetes]
+    L -- No --> I
+    M --> N{Implementation complete?}
+    N -- Yes --> O[Monitor Improvement Impact\nSnowflake]
+    N -- No --> M
+  end
+
+  subgraph P4[Phase 4: Impact Monitoring]
+    O --> P{Impact monitored?}
+    P -- Yes --> Q[Adjust and Iterate\nDatabricks]
+    P -- No --> O
+    Q --> R{Adjustments made?}
+    R -- Yes --> S[Report to Stakeholders\nSalesforce]
+    R -- No --> O
+  end
+
+  subgraph P5[Phase 5: Reporting and Planning]
+    S --> T{Report complete?}
+    T -- Yes --> U[Plan for Future Feedback Collection\nZendesk]
+    T -- No --> Q
+    U --> V{Planning complete?}
+    V -- Yes --> W([End])
+    V -- No --> S
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

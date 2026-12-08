@@ -1,0 +1,43 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Design Review]
+    Start([Start]) --> InitRev[Conduct Initial Design Review\nFAA Type Certification Process]
+    InitRev --> Inspect{Design meets FAA 14 CFR Part 21 standards?}
+    Inspect -- No --> Reject1([Reject])
+    Inspect -- Yes --> PrepScrutiny[Prepare for Physical Hardware Scrutiny\nFAA Type Certification Process]
+  end
+
+  subgraph P2[Phase 2: Factory Inspections]
+    PrepScrutiny --> FactInspection[Conduct Factory Inspections\nFAA Type Certification Process]
+    FactInspection --> SubmitInspReport[Submit Inspection Report to FAA\nFAA Type Certification Process]
+    SubmitInspReport --> InspReport{Inspection report approved by FAA?}
+    InspReport -- No --> Reject2([Reject])
+    InspReport -- Yes --> PrepTIA[Prepare for Type Inspection Authorization TIA Testing\nFAA Type Certification Process]
+  end
+
+  subgraph P3[Phase 3: TIA Testing]
+    PrepTIA --> TIATesting[Conduct TIA Testing\nChief Pilot]
+    TIATesting --> ReviewResults[Review TIA Test Results\nFAA Type Certification Process]
+    ReviewResults --> SubmitTestResults[Submit Test Results to FAA\nFAA Type Certification Process]
+    SubmitTestResults --> TestResults{Test results approved by FAA?}
+    TestResults -- No --> Reject3([Reject])
+    TestResults -- Yes --> PrepFinalReview[Prepare for Final Certification Review\nDesignated Engineering Representative]
+  end
+
+  subgraph P4[Phase 4: Final Certification Review]
+    PrepFinalReview --> SubmitCertApp[Submit Final Certification Application to FAA\nFAA Type Certification Process]
+    SubmitCertApp --> CertApp{Certification application approved by FAA?}
+    CertApp -- No --> Reject4([Reject])
+    CertApp -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Inspect fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style InspReport fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TestResults fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CertApp fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Transaction Identification]
+    Start([Start]) --> NodeA[Identify transaction\nStripe Connect]
+    NodeA --> DecA{Transaction amount\nabove threshold?}
+    DecA -- No --> Rej1([Reject])
+    DecA -- Yes --> NodeB[Geolocation and Tax Code Lookup\nGoogle Maps Platform]
+  end
+
+  subgraph P2[Phase 2: VAT/GST Calculation]
+    NodeB --> NodeC[VAT/GST Calculation\nSnowflake]
+    NodeC --> DecB{VAT/GST rate\nwithin tolerance?}
+    DecB -- No --> Rej1
+    DecB -- Yes --> NodeD[Transaction Adjustment\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Tax Reporting Preparation]
+    NodeD --> NodeE[Tax Reporting Preparation\nWorkday HCM]
+    NodeE --> DecC{Report accuracy\nabove 95 percent?}
+    DecC -- No --> Rej1
+    DecC -- Yes --> NodeF[Tax Payment Scheduling\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Compliance Review]
+    NodeF --> NodeG[Compliance Review\nPopulus Mobility Manager]
+    NodeG --> DecD{Compliance issues\ndetected?}
+    DecD -- No --> NodeH[Compliance Reporting\nSalesforce]
+    DecD -- Yes --> Rej1
+  end
+
+  subgraph P5[Phase 5: Audit Preparation]
+    NodeH --> NodeI[Audit Preparation\nDatabricks]
+    NodeI --> DecE{Audit findings\ncleared?}
+    DecE -- No --> Rej1
+    DecE -- Yes --> NodeJ[Audit Review\nZendesk]
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    NodeJ --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Placement]
+    A([Start]) --> B[Place order\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+    B --> C{Order value above minimum threshold?}
+    C -- No --> B
+    C -- Yes --> D[Validate customer eligibility\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+  end
+
+  subgraph P2[Phase 2: Menu Sync and Validation]
+    D --> E[Sync menu items\nToast POS Toast, Inc.]
+    E --> F{Menu sync completeness above 95 percent?}
+    F -- No --> G[Re-sync menu items\nToast POS Toast, Inc.]
+    G --> E
+    F -- Yes --> H[Validate menu items\nToast POS Toast, Inc.]
+  end
+
+  subgraph P3[Phase 3: Order Assignment]
+    H --> I[Assign order to courier\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+    I --> J{Courier availability above threshold?}
+    J -- No --> K[Reassign order\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+    K --> I
+    J -- Yes --> L[Packaging and temperature control\nOlo Olo Inc.]
+  end
+
+  subgraph P4[Phase 4: Autonomous Delivery Dispatch]
+    L --> M{Temperature stability above tolerance?}
+    M -- No --> N[Adjust packaging\nOlo Olo Inc.]
+    N --> L
+    M -- Yes --> O[Dispatch delivery vehicle\nAlpha Delivery Dot Alpha Delivery Labs in-house]
+  end
+
+  subgraph P5[Phase 5: Courier Pickup]
+    O --> P{Courier pickup confirmation received?}
+    P -- No --> Q[Notify dispatch analyst\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+    Q --> R[Resend pickup request\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+    R --> O
+    P -- Yes --> S[Drone delivery assignment\nAlpha Delivery Air Alpha Delivery]
+  end
+
+  subgraph P6[Phase 6: Final Delivery and Review]
+    S --> T{Delivery confirmation received?}
+    T -- No --> U[Notify dispatch analyst\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+    U --> V[Resend delivery request\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+    V --> S
+    T -- Yes --> W[Post-delivery review\nAlpha Delivery Europe platform Alpha Delivery Europe Alpha Delivery, acquired Oct 2]
+    W --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,74 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection and Integration]
+    A([Start]) --> B[Collect spare parts data\nSnowflake]
+    B --> C{Data collection complete?}
+    C -- Yes --> D[Integrate with existing inventory\nSnowflake]
+    C -- No --> E([Reject])
+    D --> F{Integration successful?}
+    F -- Yes --> G[Update inventory records\nSnowflake]
+    F -- No --> E
+  end
+
+  subgraph P2[Phase 2: Failure Analysis and Root Cause Identification]
+    G --> H[Analyze failure reports\nZendesk]
+    H --> I{Root cause identified?}
+    I -- Yes --> J[Document root cause\nZendesk]
+    I -- No --> K([Hold])
+    J --> L[Update spare parts list\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Demand Forecasting and Inventory Replenishment Plan]
+    L --> M[Forecast demand for spare parts\nDatabricks]
+    M --> N{Forecast accuracy within tolerance?}
+    N -- Yes --> O[Create replenishment plan\nNetSuite]
+    N -- No --> P[Adjust forecasting parameters\nDatabricks]
+    P --> M
+    O --> Q{Replenishment plan feasible?}
+    Q -- Yes --> R[Approve replenishment plan\nProcurement Manager - Vehicles]
+    Q -- No --> K
+  end
+
+  subgraph P4[Phase 4: Purchase Order Execution and Vendor Management]
+    R --> S[Execute purchase orders\nNetSuite]
+    S --> T{Purchase order executed successfully?}
+    T -- Yes --> U[Monitor vendor delivery\nNetSuite]
+    T -- No --> V[Retry purchase order execution\nNetSuite]
+    V --> S
+    U --> W{Vendor delivery on time?}
+    W -- Yes --> X[Update inventory levels\nSnowflake]
+    W -- No --> Y[Escalate to procurement manager\nProcurement Manager - Vehicles]
+  end
+
+  subgraph P5[Phase 5: Inventory Management and Control]
+    X --> Y1[Conduct spare parts audit\nSnowflake]
+    Y1 --> Z{Audit results within tolerance?}
+    Z -- Yes --> AA[Update inventory control records\nSnowflake]
+    Z -- No --> AB[Investigate discrepancies\nDepot Manager]
+  end
+
+  subgraph P6[Phase 6: Maintenance Cost Analysis and Residual Value Assessment]
+    AA --> AC[Analyze maintenance costs\nWorkday HCM]
+    AC --> AD{Cost analysis within budget?}
+    AD -- Yes --> AE[Assess residual value\nWorkday HCM]
+    AD -- No --> AF[Adjust maintenance strategy\nAsset Accountant]
+    AF --> AC
+    AE --> AG{Residual value assessment complete?}
+    AG -- Yes --> AH([End])
+    AG -- No --> K
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AH fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AG fill:#10b3c6,color:#fff,stroke:#10b3c6

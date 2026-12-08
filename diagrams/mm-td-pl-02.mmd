@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Detection]
+    A([Start]) --> B[Detect incident using\nApache Kafka alerts]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Trigger on-call\nresponse via Zendesk]
+  end
+
+  subgraph P2[Phase 2: On-Call Response]
+    D --> E[Notify on-call engineer\nvia Zendesk]
+    E --> F{On-call response\ncleared?\nwithin 30 minutes?}
+    F -- No --> G([Escalate])
+    F -- Yes --> H[Assign incident to\nML Platform Engineer]
+  end
+
+  subgraph P3[Phase 3: Root Cause Analysis]
+    H --> I[Analyze root cause using\nAlpha ML Platform]
+    I --> J{Root cause identified?\nwithin 2 hours?}
+    J -- No --> H
+    J -- Yes --> K[Generate strategy\nto mitigate impact]
+  end
+
+  subgraph P4[Phase 4: Impact Assessment]
+    K --> L[Assess incident impact using\nAlpha Ride H3 geospatial data]
+    L --> M{Impact assessment\ncompleted?\nwithin 1 hour?}
+    M -- No --> L
+    M -- Yes --> N[Communicate to stakeholders\nvia Twilio and Joyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Incident Response]
+    N --> O[Respond to incident using\nJoyride Fleet Management Dashboard]
+    O --> P{Response successful?\nwithin 1 hour?}
+    P -- No --> N
+    P -- Yes --> Q[Document response in\nSnowflake database]
+  end
+
+  subgraph P6[Phase 6: Postmortem Analysis and Continuous Improvement]
+    Q --> R[Conduct postmortem analysis using\nSnowflake]
+    R --> S{Postmortem analysis\ncleared?\nwithin 24 hours?}
+    S -- No --> Q
+    S -- Yes --> T[Implement preventive measures\nusing NetSuite and Databricks]
+  end
+
+  subgraph P7[Phase 7: Review and Documentation]
+    T --> U[Review incident documentation using\nDatabricks]
+    U --> V{Documentation complete?\nwithin 24 hours?}
+    V -- No --> U
+    V -- Yes --> W[Ensure compliance with\nGDPR, CCPA / CPRA]
+  end
+
+  subgraph P8[Phase 8: Continuous Improvement]
+    W --> X[Implement continuous improvement\nmeasures using Kubernetes]
+    X --> Y{Continuous improvement\ncleared?\nwithin 1 week?}
+    Y -- No --> W
+    Y -- Yes --> Z([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

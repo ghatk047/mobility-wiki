@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest data\nApache Kafka]
+    B --> C{Data ingestion successful?}
+    C -- Yes --> D[Map Matching\nHot-index updater / map-matching service]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Change Detection]
+    D --> F[Change Detection\nOpenStreetMap OSM Foundation]
+    F --> G{Changes detected?}
+    G -- Yes --> H[Validation Queue\nAlpha ML Platform Alpha Ride internal]
+    G -- No --> I([Hold])
+  end
+
+  subgraph P3[Phase 3: Manual Validation]
+    H --> J[Manual Validation\nAlpha ML Platform Alpha Ride internal]
+    J --> K{Validation complete?}
+    K -- Yes --> L[Map Update\nOpenStreetMap OSM Foundation]
+    K -- No --> F
+  end
+
+  subgraph P4[Phase 4: Compliance Check]
+    L --> M[Compliance Check\nRide Report Ride Report]
+    M --> N{Compliance met?}
+    N -- Yes --> O[Deployment Planning\nJoyride Fleet Management Dashboard Joyride]
+    N -- No --> J
+  end
+
+  subgraph P5[Phase 5: Map Deployment]
+    O --> P[Map Deployment\nJoyride Fleet Management Dashboard Joyride]
+    P --> Q{Deployment successful?}
+    Q -- Yes --> R[Post-Deployment Monitoring\nApache Kafka]
+    Q -- No --> M
+  end
+
+  subgraph P6[Phase 6: Post-Deployment Monitoring]
+    R --> S{Monitoring complete?}
+    S -- Yes --> T([End])
+    S -- No --> R
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style I fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

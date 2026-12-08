@@ -1,0 +1,84 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    Start([Start]) --> OrderIoTModules[Order IoT Modules\nAlpha Mobility in-house e-bike platform]
+    OrderIoTModules --> ProvisionSIMCards[Provision SIM Cards\nJoyride Fleet Management Dashboard]
+    ProvisionSIMCards --> InstallIoTModules[Install IoT Modules\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Activation and Configuration]
+    InstallIoTModules --> ActivateSIMCards[Activate SIM Cards\nJoyride Fleet Management Dashboard]
+    ActivateSIMCards --> ConfigureIoTModules[Configure IoT Modules\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Verification and Update]
+    ConfigureIoTModules --> VerifyIoTModuleFunctionality[Verify IoT Module Functionality\nField Mechanic]
+    VerifyIoTModuleFunctionality --> UpdateSIMCardInfo[Update SIM Card Information\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Monitoring and Planning]
+    UpdateSIMCardInfo --> MonitorIoTModulePerformance[Monitor IoT Module Performance\nJoyride Fleet Management Dashboard]
+    MonitorIoTModulePerformance --> PlanSIMRenewal[Plan SIM Card Renewal\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Renewal and Completion]
+    PlanSIMRenewal --> RenewSIMCards[Renew SIM Cards\nJoyride Fleet Management Dashboard]
+    RenewSIMCards --> End([End])
+  end
+
+  OrderIoTModules --> DecA{Order successful?}
+  DecA -- Yes --> ProvisionSIMCards
+  DecA -- No --> Reject1([Reject])
+
+  ProvisionSIMCards --> DecB{Provisioning successful?}
+  DecB -- Yes --> InstallIoTModules
+  DecB -- No --> Reject1
+
+  InstallIoTModules --> DecC{Installation successful?}
+  DecC -- Yes --> ActivateSIMCards
+  DecC -- No --> Reject1
+
+  ActivateSIMCards --> DecD{Activation successful?}
+  DecD -- Yes --> ConfigureIoTModules
+  DecD -- No --> Reject1
+
+  ConfigureIoTModules --> DecE{Configuration successful?}
+  DecE -- Yes --> VerifyIoTModuleFunctionality
+  DecE -- No --> Reject1
+
+  VerifyIoTModuleFunctionality --> DecF{Verification passed?}
+  DecF -- Yes --> UpdateSIMCardInfo
+  DecF -- No --> ReinstallIoTModules[Reinstall IoT Modules\nField Mechanic]
+  ReinstallIoTModules --> InstallIoTModules
+
+  UpdateSIMCardInfo --> DecG{Update successful?}
+  DecG -- Yes --> MonitorIoTModulePerformance
+  DecG -- No --> Reject1
+
+  MonitorIoTModulePerformance --> DecH{Performance within threshold?}
+  DecH -- Yes --> PlanSIMRenewal
+  DecH -- No --> RetrainModel[Retrain monitoring model\nJoyride Fleet Management Dashboard]
+  RetrainModel --> MonitorIoTModulePerformance
+
+  PlanSIMRenewal --> DecI{Plan approved?}
+  DecI -- Yes --> RenewSIMCards
+  DecI -- No --> Reject1
+
+  RenewSIMCards --> DecJ{Renewal successful?}
+  DecJ -- Yes --> End
+  DecJ -- No --> Reject1
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

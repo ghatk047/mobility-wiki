@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Reception]
+    Start([Start]) --> Step1_1[Order Reception\nAlpha Autonomous Delivery Platform]
+    Step1_1 --> Dec1_1{Multi-Apping Detected?}
+    Dec1_1 -- Yes --> Exception1([Reject])
+    Dec1_1 -- No --> Step2_1[Resource Allocation\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Resource Allocation]
+    Step2_1 --> Dec2_1{Resources Available?}
+    Dec2_1 -- Yes --> Step3_1[Courier Notification\nAlpha Delivery platform]
+    Dec2_1 -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Courier Notification]
+    Step3_1 --> Step4_1[Robot Dispatch\nAlpha Autonomous Delivery Platform]
+    Step4_1 --> Dec3_1{Dispatch Successful?}
+    Dec3_1 -- Yes --> Step5_1[Drone Delivery Initiation\nAlpha Delivery Air]
+    Dec3_1 -- No --> Exception2([Hold])
+  end
+
+  subgraph P4[Phase 4: Drone Delivery Initiation]
+    Step5_1 --> Dec4_1{Delivery Initiated?}
+    Dec4_1 -- Yes --> Step6_1[Order Confirmation\nAlpha Delivery platform]
+    Dec4_1 -- No --> Exception2
+  end
+
+  subgraph P5[Phase 5: Order Confirmation]
+    Step6_1 --> Dec5_1{Order Confirmed?}
+    Dec5_1 -- Yes --> End([End])
+    Dec5_1 -- No --> Exception3([Escalate])
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    Exception1 --> Step7_1[Exception Handling\nAlpha Autonomous Delivery Platform]
+    Step7_1 --> Dec6_1{Issue Resolved?}
+    Dec6_1 -- Yes --> Start
+    Dec6_1 -- No --> Exception3
+
+    Exception2 --> Step8_1[Exception Handling\nAlpha Autonomous Delivery Platform]
+    Step8_1 --> Dec7_1{Issue Resolved?}
+    Dec7_1 -- Yes --> Step4_1
+    Dec7_1 -- No --> Exception3
+
+    Exception3 --> Step9_1[Post-Delivery Review\nAlpha Autonomous Delivery Platform]
+    Step9_1 --> Dec8_1{Review Complete?}
+    Dec8_1 -- Yes --> End
+    Dec8_1 -- No --> Exception3
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8_1 fill:#10b3c6,color:#fff,stroke:#10b3c6

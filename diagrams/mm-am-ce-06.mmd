@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Design Review]
+    A([Start]) --> B[Design Documentation Review\nFAA Type Certification Process]
+    B --> C{Certification Program Manager\napproval?}
+    C -- No --> D[Exception Handling\nCertification Program Manager]
+    D --> B
+    C -- Yes --> E[Stage 4 Scrutiny\nFAA Type Certification Process]
+  end
+
+  subgraph P2[Phase 2: Flight Testing Initiation]
+    E --> F[Flight Testing Initiation\nFAA Type Inspection Authorization TIA]
+    F --> G{Chief Pilot approval?}
+    G -- No --> H[Exception Handling\nChief Pilot]
+    H --> F
+    G -- Yes --> I[Piloted Transition Flight\nFAA Type Inspection Authorization TIA]
+  end
+
+  subgraph P3[Phase 3: Special Airworthiness Certificate]
+    I --> J[Special Airworthiness Certificate Issuance\nFAA Type Certification Process]
+    J --> K{Certification Program Manager\napproval?}
+    K -- No --> L[Exception Handling\nCertification Program Manager]
+    L --> J
+    K -- Yes --> M[International Certification Pathway\nUAE GCAA Restricted Type Certificate RTC programme]
+  end
+
+  subgraph P4[Phase 4: Vertiport Design and Development]
+    M --> N[Vertiport Design and Development\nSkyports Infrastructure]
+    N --> O{Vertiport Operations Manager\napproval?}
+    O -- No --> P[Exception Handling\nVertiport Operations Manager]
+    P --> N
+    O -- Yes --> Q[Flight Intent Sharing and Deconfliction\nProvider of Services for UAM PSU]
+  end
+
+  subgraph P5[Phase 5: Operational Readiness Review]
+    Q --> R[Operational Readiness Review\nFlight operations and MRO software]
+    R --> S{Director of Operations - Part 135\napproval?}
+    S -- No --> T[Exception Handling\nDirector of Operations - Part 135]
+    T --> R
+    S -- Yes --> U[Commercial Deployment Authorization\nFAA Type Certification Process]
+  end
+
+  subgraph P6[Phase 6: Final Review and End]
+    U --> V{Certification Program Manager\napproval?}
+    V -- No --> W[Exception Handling\nCertification Program Manager]
+    W --> U
+    V -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style L fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

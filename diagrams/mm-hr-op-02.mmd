@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Initiation]
+    A([Start]) --> B[Initiate Equity Grant\nRequest Workday HCM]
+    B --> C{Data ingestion successful?\nFeed completeness above 95 percent?} 
+    C -- No --> D[Re-ingest data\nWorkday HCM]
+    C -- Yes --> E[Review and approve\ngrant request Workday HCM]
+    E --> F{Status updated correctly?\nApproval granted?} 
+    F -- No --> B
+    F -- Yes --> G[Configure grant parameters\nWorkday HCM]
+  end
+
+  subgraph P2[Phase 2: Grant Configuration and Agreement Generation]
+    G --> H{Grant parameters configured?\nAll required fields filled?}
+    H -- No --> G
+    H -- Yes --> I[Generate grant agreement\nEmployee Relations Manager Workday HCM]
+    I --> J{Agreement generated successfully?\nAgreement terms compliant?} 
+    J -- No --> I
+    J -- Yes --> K[Update grant status\nCompensation Analyst Workday HCM]
+  end
+
+  subgraph P3[Phase 3: Monitoring and Status Update]
+    K --> L{Monitor vesting schedule\nVesting period within defined timeframe?}
+    L -- No --> K
+    L -- Yes --> M[Generate tax withholding report\nCompensation Analyst Workday HCM]
+    M --> N{Tax report generated successfully?\nTax calculations accurate?} 
+    N -- No --> M
+    N -- Yes --> O[Submit tax report to finance\nCompensation Analyst NetSuite Oracle]
+  end
+
+  subgraph P4[Phase 4: Review and Adjustment]
+    O --> P{Review and adjust parameters\nDiscrepancies detected?}
+    P -- No --> Q[Finalize grant administration\nCompensation Analyst Workday HCM]
+    P -- Yes --> R[Adjust grant parameters\nCompensation Analyst Workday HCM]
+    R --> G
+  end
+
+  subgraph P5[Phase 5: Finalization]
+    Q --> S{Finalization successful?\nFinal reports generated and reviewed?} 
+    S -- No --> Q
+    S -- Yes --> T([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

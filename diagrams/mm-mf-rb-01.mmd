@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest data from GBFS\nand MDS feeds\nPopulus Mobility Manager Populus AI]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence\nPopulus Mobility Manager Populus AI]
+    C -- Yes --> E[Generate short-horizon forecast\nusing Alpha ML Platform online prediction\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P2[Phase 2: Demand Analysis]
+    E --> F{Forecast error within\ntolerance band?}
+    F -- No --> G[Trigger retraining and fallback to baseline model\nJoyride Fleet Management Dashboard Joyride]
+    F -- Yes --> H[Recognise demand patterns\nand generate redistribution strategies\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P3[Phase 3: Redistribution Target Setting]
+    H --> I{Projected utilisation above\ntarget?}
+    I -- No --> J[Adjust supply to meet target\nJoyride Fleet Management Dashboard Joyride]
+    I -- Yes --> K[Set redistribution targets by zone\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P4[Phase 4: Plan Generation and Dispatch]
+    K --> L[Generate redistribution plan\nand dispatch instructions\nto rebalancing drivers\nJoyride Fleet Management Dashboard Joyride]
+    L --> M{Supply gap closed below\n10 percent?}
+    M -- No --> N[Reassign vehicles to high-demand zones\nJoyride Fleet Management Dashboard Joyride]
+    M -- Yes --> O[Monitor plan execution and adjust as needed\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P5[Phase 5: Post-Redistribution Evaluation]
+    O --> P{Performance met or exceeded?}
+    P -- No --> L
+    P -- Yes --> Q[Collect post-redistribution data\nPopulus Mobility Manager Populus AI]
+  end
+
+  subgraph P6[Phase 6: Compliance and Reporting]
+    Q --> R{Compliance with regulations?}
+    R -- No --> S[Escalate non-compliance issue to legal team\nRide Report Ride Report, Lacuna Lacuna Technologies]
+    R -- Yes --> T[Generate compliance reports\nRide Report Ride Report]
+  end
+
+  D --> B
+  G --> H
+  J --> K
+  N --> O
+  Q --> P
+  S --> T
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

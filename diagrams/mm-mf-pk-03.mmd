@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    A([AI Detection of Violation\nAlpha Mobility AI-equipped e-scooter])
+    A --> B{Data ingestion successful?}
+    B -- Yes --> C[Recognise violation pattern\nAlpha Mobility AI-equipped e-scooter]
+    B -- No --> D[Backfill from last known state\nand flag degraded confidence\nAlpha Mobility AI-equipped e-scooter]
+    D --> A
+  end
+
+  subgraph P2[Phase 2: Notification and Acknowledgement]
+    C --> E[Violation notification to operator\nJoyride Fleet Management Dashboard]
+    E --> F{Operator acknowledges violation?\nJuicer / Fleet Charger}
+    F -- No --> G([Reject])
+    F -- Yes --> H[Assign rebalancing driver for correction\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Correction and Compliance Update]
+    H --> I[Driver corrects violation\nJoyride Fleet Management Dashboard]
+    I --> J{Adjustment successful?\nSupply gap closed below 10 percent?}
+    J -- No --> I
+    J -- Yes --> K[Update compliance status\nFleet Operations Manager]
+    K --> L{Projected utilisation above target?\nJuicer / Fleet Charger}
+    L -- No --> M([Suspend])
+    L -- Yes --> N[City reporting of compliance\nPopulus Mobility Manager]
+  end
+
+  subgraph P4[Phase 4: City Feedback and AI Model Training]
+    N --> O{City feedback received?\nPopulus Mobility Manager}
+    O -- No --> N
+    O -- Yes --> P([Escalate])
+    P --> Q[Continuous AI model training\nAlpha Mobility AI-equipped e-scooter]
+    Q --> R{Strategy generated?\nProjected utilisation above target?}
+    R -- No --> S[Review and adjust policies\nFleet Operations Manager]
+  end
+
+  subgraph P5[Phase 5: Policy Review and Adjustment]
+    S --> T{Policies reviewed and adjusted?\nFleet Operations Manager}
+    T -- No --> S
+    T -- Yes --> U([End])
+  end
+
+  D --> B
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

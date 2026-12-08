@@ -1,0 +1,42 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Enrolment Initiation]
+    A([Start]) --> B[Initiate Benefits Enrolment\nWorkday HCM]
+    B --> C{Data ingestion successful?\n95 percent complete?}
+    C -- No --> B
+    C -- Yes --> D[Review and Approve Benefits\nWorkday HCM]
+  end
+
+  subgraph P2[Phase 2: Integration and Reporting]
+    D --> E[Integrate with Analytics Warehouse\nSnowflake] --> F{Feed completeness\nabove 95 percent?}
+    F -- No --> E
+    F -- Yes --> G[Generate Benefits Summary Report\nDatabricks] --> H{Report accuracy\nwithin tolerance band?}
+    H -- No --> G
+    H -- Yes --> I[Notify Employee of Benefits\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Monitoring and Adjustments]
+    I --> J[Monitor Benefits Enrolment Status\nKubernetes] --> K{Status update\nrequired?}
+    K -- No --> L[Update Financial Records\nNetSuite] --> M{Supply gap\nbelow 10 percent?}
+    M -- No --> L
+    M -- Yes --> N[Review and Adjust Benefits Programmes\nWorkday HCM]
+  end
+
+  subgraph P4[Phase 4: Employee Communication]
+    N --> O[Communicate Adjustments to Employees\nZendesk] --> P{Communication cleared?\nEligible for update?}
+    P -- No --> N
+    P -- Yes --> Q[Final Review and Close Process\nWorkday HCM]
+  end
+
+  subgraph P5[Phase 5: Finalisation]
+    Q --> R([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

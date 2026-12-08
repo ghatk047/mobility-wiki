@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vehicle Arrival]
+    Start([Start]) --> Arrive[Vehicle Arrival at Depot\nN/A]
+    Arrive --> BatCheck{Battery level above 20 percent?}
+    BatCheck -- No --> ChargeInit[Charging Initiation\nN/A]
+    BatCheck -- Yes --> CleanInit[Vehicle Cleaning Initiation\nN/A]
+  end
+
+  subgraph P2[Phase 2: Charging and Cleaning]
+    ChargeInit --> ChargeComp[Charging Completion\nN/A]
+    ChargeComp --> ChargeQual{Battery level above 80 percent?}
+    ChargeQual -- No --> ChargeInit
+    ChargeQual -- Yes --> CleanComp[Vehicle Cleaning Completion\nN/A]
+    CleanComp --> CleanQual{Cleaning quality score above 75?}
+    CleanQual -- No --> CleanInit
+    CleanQual -- Yes --> InspectInit[Pre-Dispatch Inspection\nN/A]
+  end
+
+  subgraph P3[Phase 3: Pre-Dispatch]
+    InspectInit --> InspectComp[Inspection passed?\nN/A]
+    InspectComp --> Approve{Approval granted by AV Deployment Manager?}
+    Approve -- No --> Hold([Hold])
+    Approve -- Yes --> Optimize[Route Optimization\nAutonomous Specialist]
+  end
+
+  subgraph P4[Phase 4: Departure and Route Planning]
+    Optimize --> OptQual{Optimization successful?\nN/A}
+    OptQual -- No --> Optimize
+    OptQual -- Yes --> Depart[Vehicle Departure from Depot\nN/A]
+  end
+
+  subgraph P5[Phase 5: Post-Dispatch Monitoring]
+    Depart --> Monitor[Monitor vehicle performance\nN/A]
+    Monitor --> PerfQual{Performance metrics within tolerance band?}
+    PerfQual -- No --> Hold
+    PerfQual -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BatCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ChargeQual fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CleanQual fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style InspectComp fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Approve fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style OptQual fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PerfQual fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Assignment]
+    A([Start]) --> B[Assign order to courier\nAlpha Autonomous Delivery Platform]
+    B --> C{Assignment successful?}
+    C -- No --> E([Reject])
+    C -- Yes --> D[Menu Sync Check\nToast POS, Square POS]
+  end
+
+  subgraph P2[Phase 2: Menu Sync Check]
+    D --> F{Menu sync complete?}
+    F -- No --> G[Retry menu sync check\nToast POS, Square POS]
+    G --> D
+    F -- Yes --> H[Order Preparation\nOlo digital ordering middleware]
+  end
+
+  subgraph P3[Phase 3: Order Preparation]
+    H --> I{Preparation complete?}
+    I -- No --> J([Hold])
+    I -- Yes --> K[Staging for Pickup\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Courier Assignment]
+    K --> L[Assign courier to order\nAlpha Autonomous Delivery Platform]
+    L --> M{Courier assignment successful?}
+    M -- No --> N([Reject])
+    M -- Yes --> O[Autonomous Delivery Check\nAlpha Delivery Dot, Serve Robotics]
+  end
+
+  subgraph P5[Phase 5: Order Verification]
+    O --> P{Delivery check complete?}
+    P -- No --> Q[Retry autonomous delivery check\nAlpha Delivery Dot, Serve Robotics]
+    Q --> O
+    P -- Yes --> R[Order Verification\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Feedback and Review]
+    R --> S{Verification successful?}
+    S -- No --> T([Reject])
+    S -- Yes --> U[Feedback Loop\nAlpha Autonomous Delivery Platform]
+    U --> V[Post-Delivery Review\nToast POS, Square POS]
+    V --> W{Review complete?}
+    W -- No --> X([Hold])
+    W -- Yes --> Y[System Update\nAlpha Autonomous Delivery Platform, Olo digital ordering middleware]
+    Y --> Z([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

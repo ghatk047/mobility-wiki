@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Failed Payment Identification]
+    A([Start]) --> B[Identify Failed Payment or\nOutstanding Balance\nStripe Connect]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Notify Consumer of\nPayment Failure\nTwilio]
+    D --> E{Forecast error within\ntolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Attempt Payment Retry\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Payment Retry and Balance Update]
+    F --> G{Supply gap closed\nbelow 10 percent?}
+    G -- No --> F
+    G -- Yes --> H[Update Consumer Account\nBalance\nNetSuite]
+    H --> I{Projected utilisation\nabove target?}
+    I -- No --> H
+    I -- Yes --> J[Review Failed Payment Reasons\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Manual Review and Resolution]
+    J --> K{Disengagement triggered?\nFleet cap exceeded?}
+    K -- No --> J
+    K -- Yes --> L[Initiate Manual Review for\nComplex Cases\nZendesk]
+    L --> M{Merchant accepted in time?\nConformity finding raised?}
+    M -- No --> L
+    M -- Yes --> N[Resolve Payment Issues with\nConsumer\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Final Resolution and Reporting]
+    N --> O[Update Payment Status in System\nNetSuite]
+    O --> P{Geofence violation detected?\nSurge cap breached?}
+    P -- No --> O
+    P -- Yes --> Q[Generate Tax Reporting Documents\nWorkday HCM]
+    Q --> R{Tax submission successful?\nCompliance threshold met?}
+    R -- No --> Q
+    R -- Yes --> S([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Escalation]
+    B --> T([Reject])
+    F --> U([Suspend])
+    J --> V([Hold])
+    L --> W([Escalate])
+    Q --> X([Suspend])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Event Detection]
+    Start([Start]) --> NodeA[Detect disengagement event\nProduction AV software stack perception, prediction, planning, control]
+    NodeA --> DecA{Disengagement detected?}
+    DecA -- Yes --> NodeB[Initiate remote assistance request\nRemote assistance / fleet response tooling]
+    DecA -- No --> Exception1([Exception])
+  end
+
+  subgraph P2[Phase 2: Event Logging and Pattern Analysis]
+    NodeB --> NodeC[Log disengagement event\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    NodeC --> DecB{Logging successful?}
+    DecB -- Yes --> NodeD[Analyze pattern of events\nSimulation City Alpha AV internal]
+    DecB -- No --> Exception1
+    NodeD --> DecC{Pattern analysis complete?}
+    DecC -- Yes --> NodeE[Identify root cause\nAlphaSim Alpha AV internal]
+    DecC -- No --> Exception2([Exception])
+  end
+
+  subgraph P3[Phase 3: Root Cause and Mitigation]
+    NodeE --> DecD{Root cause identified?}
+    DecD -- Yes --> NodeF[Develop mitigation strategy\nCastle Alpha AV internal]
+    DecD -- No --> NodeE
+    NodeF --> DecE{Mitigation strategy developed?}
+    DecE -- Yes --> NodeG[Implement mitigations\nProduction AV software stack perception, prediction, planning, control]
+    DecE -- No --> Exception2
+  end
+
+  subgraph P4[Phase 4: Post-Implementation Monitoring]
+    NodeG --> NodeH[Monitor post-implementation\nProduction AV software stack perception, prediction, planning, control]
+    NodeH --> DecF{Monitoring complete?}
+    DecF -- Yes --> NodeI[Review regulatory compliance\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    DecF -- No --> Exception3([Exception])
+  end
+
+  subgraph P5[Phase 5: Regulatory Review and Continuous Improvement]
+    NodeI --> DecG{Regulatory review complete?}
+    DecG -- Yes --> NodeJ[Plan continuous improvement\nSimulation City Alpha AV internal]
+    DecG -- No --> NodeH
+    NodeJ --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

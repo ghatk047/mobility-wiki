@@ -1,0 +1,83 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vehicle Return]
+    Start([Start]) --> Step1[Vehicle Return to Depot\nN/A]
+    Step1 --> Dec1{Return completeness above 95 percent?}
+    Dec1 -- No --> Rework1[Reinspect and correct issues\nN/A]
+    Rework1 --> Step1
+    Dec1 -- Yes --> Step2[Data Offload from AVs\nN/A]
+  end
+
+  subgraph P2[Phase 2: Software Update Preparation]
+    Step2 --> Dec2{Data offload completeness above 95 percent?}
+    Dec2 -- No --> Rework2[Retry data offload\nN/A]
+    Rework2 --> Step2
+    Dec2 -- Yes --> Step3[Software Update Preparation\nAV Deployment Manager]
+    Step3 --> Dec3{Preparation success rate above 80 percent?}
+    Dec3 -- No --> Rework3[Review and adjust preparation steps\nAV Deployment Manager]
+    Rework3 --> Step3
+    Dec3 -- Yes --> Step4[Software Update Installation\nAV Depot Technician]
+  end
+
+  subgraph P3[Phase 3: Vehicle Inspection and Maintenance]
+    Step4 --> Dec4{Update installation success rate above 80 percent?}
+    Dec4 -- No --> Rework4[Retry update installation\nN/A]
+    Rework4 --> Step4
+    Dec4 -- Yes --> Step5[Vehicle Inspection and Maintenance\nAV Depot Technician]
+    Step5 --> Dec5{Inspection compliance with CA DMV standards?}
+    Dec5 -- No --> Rework5[Reinspect vehicle and correct issues\nN/A]
+    Rework5 --> Step5
+    Dec5 -- Yes --> Step6[Remote Assistance Standby\nRemote Assistance Operator]
+  end
+
+  subgraph P4[Phase 4: Data Analysis and Reporting]
+    Step6 --> Dec6{Standby readiness above 90 percent?}
+    Dec6 -- No --> Rework6[Adjust standby procedures\nN/A]
+    Rework6 --> Step6
+    Dec6 -- Yes --> Step7[Data Analysis and Reporting\nAutonomous Specialist]
+    Step7 --> Dec7{Analysis accuracy above 85 percent?}
+    Dec7 -- No --> Rework7[Review and refine analysis methods\nAutonomous Specialist]
+    Rework7 --> Step7
+    Dec7 -- Yes --> Step8[Regulatory Compliance Check\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P5[Phase 5: Charging and Rebalancing]
+    Step8 --> Dec8{Compliance check approval rate above 90 percent?}
+    Dec8 -- No --> Rework8[Review and update compliance procedures\nN/A]
+    Rework8 --> Step8
+    Dec8 -- Yes --> Step9[Vehicle Charging and Rebalancing\nAV Depot Technician]
+    Step9 --> Dec9{Charging efficiency above 85 percent?}
+    Dec9 -- No --> Rework9[Optimize charging processes\nN/A]
+    Rework9 --> Step9
+    Dec9 -- Yes --> Step10[End-of-Day Review Meeting\nAV Deployment Manager]
+  end
+
+  subgraph P6[Phase 6: Final Review and End of Day]
+    Step10 --> Dec10{Review meeting approval rate above 85 percent?}
+    Dec10 -- No --> Rework10[Reconvene review meeting with adjustments\nAV Deployment Manager]
+    Rework10 --> Step10
+    Dec10 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework5 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework6 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework7 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework8 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework9 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rework10 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec9 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec10 fill:#10b3c6,color:#fff,stroke:#10b3c6

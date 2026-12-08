@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Processing]
+    Start([Start]) --> NodeA[Order Processing\nAlpha Drone Platform 2 P2]
+    NodeA --> DecA{Order value above minimum threshold?}
+    DecA -- No --> Hold1([Hold])
+    DecA -- Yes --> NodeB[Route Planning\nAlpha Drone Platform 2 P2]
+  end
+
+  subgraph P2[Phase 2: Route Planning]
+    NodeB --> DecB{Route feasibility within constraints?}
+    DecB -- No --> NodeC[Adjust route parameters\nAlpha Drone Platform 2 P2]
+    NodeC --> DecB
+    DecB -- Yes --> NodeD[Drone Takeoff and Flight\nAlpha Drone Platform 2 P2]
+  end
+
+  subgraph P3[Phase 3: Drone Operation]
+    NodeD --> DecC{Flight duration below safety limit?}
+    DecC -- No --> NodeE[Tethered Droid Deployment\nAlpha Drone Platform 2 P2]
+    NodeE --> DecD{Tethered droid deployment successful?}
+    DecD -- No --> NodeF[Reattempt tethered droid deployment\nAlpha Drone Platform 2 P2]
+    NodeF --> DecD
+    DecD -- Yes --> NodeG[Ground-Based Delivery\nAlpha Drone Platform 2 P2]
+  end
+
+  subgraph P4[Phase 4: Post-Delivery]
+    NodeG --> NodeH[Post-Delivery Check\nUAS Maintenance Technician]
+    NodeH --> DecE{Check passed?}
+    DecE -- No --> NodeI[Repair and recheck\nUAS Maintenance Technician]
+    NodeI --> NodeH
+    DecE -- Yes --> NodeJ[Data Logging and Analysis\nAlpha Drone Platform 2 P2]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop]
+    NodeJ --> NodeK[Feedback Loop\nAlpha Drone Platform 2 P2]
+    NodeK --> DecF{Feedback loop successful?}
+    DecF -- No --> NodeL[Adjust parameters and retry\nAlpha Drone Platform 2 P2]
+    NodeL --> NodeK
+    DecF -- Yes --> NodeM[Regulatory Compliance Check\nFAA Part 107]
+  end
+
+  subgraph P6[Phase 6: System Maintenance]
+    NodeM --> DecG{Compliance check passed?}
+    DecG -- No --> Hold2([Hold])
+    DecG -- Yes --> NodeN[System Update and Maintenance\nUAS Maintenance Technician]
+    NodeN --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

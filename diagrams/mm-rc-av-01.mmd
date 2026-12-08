@@ -1,0 +1,41 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Initiatives]
+    Start([Start]) --> Initiate[Identify Relevant Rulemaking Initiatives\nNA]
+    Initiate --> ReviewInit{Initiatives identified above threshold?}
+    ReviewInit -- No --> Initiate
+    ReviewInit -- Yes --> AssembleTeam[Assemble Regulatory Team\nNA]
+  end
+
+  subgraph P2[Phase 2: Internal Review]
+    AssembleTeam --> InternalReview[Conduct Internal Review of Current AV Operations\nNA]
+    InternalReview --> ValidateReview{Review complete above 80 percent?}
+    ValidateReview -- No --> InternalReview
+    ValidateReview -- Yes --> DraftComments[Draft Initial Comments and Responses\nNA]
+  end
+
+  subgraph P3[Phase 3: Stakeholder Engagement]
+    DraftComments --> EngageStakeholders[Engage with Stakeholders and External Experts\nNA]
+    EngageStakeholders --> FinalizeComments{Stakeholder engagement complete above 90 percent?}
+    FinalizeComments -- No --> EngageStakeholders
+    FinalizeComments -- Yes --> PrepareSubmission[Finalize Comments and Prepare for Submission\nNA]
+  end
+
+  subgraph P4[Phase 4: Comment Filing]
+    PrepareSubmission --> SubmitComments[Submit Comments to Regulatory Body\nNA]
+    SubmitComments --> MonitorResponse{Submission successful above 95 percent?}
+    MonitorResponse -- No --> SubmitComments
+    MonitorResponse -- Yes --> PublicHearings[Prepare for Public Hearings and Testimony\nNA]
+  end
+
+  subgraph P5[Phase 5: Public Hearings]
+    PublicHearings --> AttendHearings[Attend Public Hearings and Provide Testimony\nNA]
+    AttendHearings --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ReviewInit fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ValidateReview fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalizeComments fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorResponse fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    A([Start]) --> B[Identify New Regulatory Changes\nRegulatory Affairs Director]
+    B --> C{New changes identified?}
+    C -- Yes --> D[Assess Impact on Operations\nCompliance Analyst]
+    C -- No --> E([End])
+  end
+
+  subgraph P2[Phase 2: Engagement]
+    D --> F[Engage with International Authorities\nGovernment Relations Lead]
+    F --> G{Engagement successful?\nFeed completeness above 95 percent?}
+    G -- Yes --> H[Update Compliance Framework\nRegulatory Affairs Director]
+    G -- No --> I(Backfill from last known state\nand flag degraded confidence)
+    I --> J[Re-engage with International Authorities\nGovernment Relations Lead]
+    I --> K([Escalate])
+  end
+
+  subgraph P3[Phase 3: Review and Policy Update]
+    H --> L[Review and Revise Internal Policies\nPolicy Counsel]
+    L --> M{Strategy generated?\nProjected utilisation above target?}
+    M -- Yes --> N[Implement Changes in Operations\nMunicipal Permitting Manager, Joyride Fleet Management Dashboard]
+    M -- No --> O(Re-engage with International Authorities\nGovernment Relations Lead)
+  end
+
+  subgraph P4[Phase 4: Monitoring and Reporting]
+    N --> P[Monitor Regulatory Compliance\nCompliance Analyst]
+    P --> Q{Forecast validation passed?\nForecast error within tolerance band?}
+    Q -- Yes --> R[Report to Senior Management\nRegulatory Affairs Director]
+    Q -- No --> S(Re-engage with International Authorities\nGovernment Relations Lead)
+  end
+
+  subgraph P5[Phase 5: Future Preparation]
+    R --> T[Prepare for Future Changes\nGovernment Relations Lead]
+    T --> U{Adjustment successful?\nSupply gap closed below 10 percent?}
+    U -- Yes --> V[Update Regulatory Training Programs\nCompliance Analyst]
+    U -- No --> W(Re-engage with International Authorities\nGovernment Relations Lead)
+  end
+
+  subgraph P6[Phase 6: Compliance Review]
+    V --> X[Monitor and Adjust Policies\nRegulatory Affairs Director]
+    X --> Y{Conformity finding raised?\nGeofence violation detected?}
+    Y -- Yes --> Z(Re-engage with International Authorities\nGovernment Relations Lead)
+    Y -- No --> A
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

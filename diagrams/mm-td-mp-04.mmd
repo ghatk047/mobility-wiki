@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    Start([Start]) --> NodeA[Ingest data from OpenStreetMap\nOpenStreetMap]
+    NodeA --> DecA{Feed completeness above 95 percent?}
+    DecA -- No --> BACKFILL_A[Backfill missing data\nand flag degraded confidence]
+    BACKFILL_A --> NodeA
+    DecA -- Yes --> NodeB[Ingest data from MDS Feeds\nMobility Data Specification MDS]
+  end
+
+  subgraph P2[Phase 2: Address and Access Point Curation]
+    NodeB --> NodeC[Address Validation and Normalization\nAlpha ML Platform]
+    NodeC --> DecB{Validation error rate below 5 percent?}
+    DecB -- No --> REWORK_C[Review and correct validation errors\nAlpha ML Platform]
+    REWORK_C --> NodeC
+    DecB -- Yes --> NodeD[Access Point Identification\nAlpha Ride H3]
+  end
+
+  subgraph P3[Phase 3: Pickup Location Optimization]
+    NodeD --> NodeE[Pickup Location Optimization\nJoyride Fleet Management Dashboard]
+    NodeE --> DecC{Optimization error rate below 10 percent?}
+    DecC -- No --> REWORK_E[Review and correct optimization errors\nJoyride Fleet Management Dashboard]
+    REWORK_E --> NodeE
+    DecC -- Yes --> NodeF[Regulatory Compliance Check\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Data Integration and Real-time Processing]
+    NodeF --> NodeG[Data Integration and Storage\nSnowflake]
+    NodeG --> DecD{Integration error rate below 2 percent?}
+    DecD -- No --> REWORK_G[Review and correct integration errors\nSnowflake]
+    REWORK_G --> NodeG
+    DecD -- Yes --> NodeH[Real-time Data Processing\nApache Kafka]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop and Exception Handling]
+    NodeH --> NodeI[Feedback Loop and Iteration\nAlpha ML Platform Online Prediction Service]
+    NodeI --> DecE{Iteration error rate below 15 percent?}
+    DecE -- No --> REWORK_I[Review and correct iteration errors\nAlpha ML Platform Online Prediction Service]
+    REWORK_I --> NodeI
+    DecE -- Yes --> NodeJ[Exception Handling and Reporting\nZendesk]
+  end
+
+  subgraph P6[Phase 6: Completion and End]
+    NodeJ --> DecF{All tasks completed successfully?}
+    DecF -- No --> Hold([Hold])
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

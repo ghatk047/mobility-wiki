@@ -1,0 +1,42 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Detection]
+    Start([Start]) --> IncDet[Incident detection\nCA DMV Autonomous Vehicle Disengagement Report]
+    IncDet --> InitAssess[Initial assessment\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P2[Phase 2: Recovery Dispatch]
+    InitAssess --> RecTeamDispatch{Disengagement severity\nabove threshold?}
+    RecTeamDispatch -- No --> Hold1([Hold])
+    RecTeamDispatch -- Yes --> OnSiteRec[On-site recovery\nProduction AV software stack perception, prediction, planning, control]
+  end
+
+  subgraph P3[Phase 3: Secure and Transport]
+    OnSiteRec --> SecVehicle{Recovery successful?\nabove 95 percent?}
+    SecVehicle -- No --> InitAssess
+    SecVehicle -- Yes --> TransDepot[Transport to depot\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P4[Phase 4: Inspection and Repair]
+    TransDepot --> VehicleInspect{Vehicle inspection complete?\nabove 95 percent?}
+    VehicleInspect -- No --> OnSiteRec
+    VehicleInspect -- Yes --> RepairMaint[Repair and maintenance\nProduction AV software stack perception, prediction, planning, control]
+  end
+
+  subgraph P5[Phase 5: Readiness Check]
+    RepairMaint --> ReadinessCheck{Vehicle ready for service?\nabove 95 percent?}
+    ReadinessCheck -- No --> VehicleInspect
+    ReadinessCheck -- Yes --> ReturnService[Return to service\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    ReturnService --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RecTeamDispatch fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SecVehicle fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VehicleInspect fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReadinessCheck fill:#10b3c6,color:#fff,stroke:#10b3c6

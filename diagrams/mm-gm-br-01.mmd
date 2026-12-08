@@ -1,0 +1,90 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Market Analysis]
+    Start([Start]) --> MktAna[Market Analysis\nSnowflake]
+    MktAna --> CompBench[Competitor Benchmarking\nDatabricks]
+    CompBench --> BrandStrat[Brand Positioning Strategy\nSalesforce]
+    BrandStrat --> CampDevPlan[Campaign Development Plan\nKubernetes]
+  end
+
+  subgraph P2[Phase 2: Content and Channel Strategy]
+    CampDevPlan --> ContentCreate[Content Creation\nZendesk]
+    ContentCreate --> ChanStrat[Channel Strategy\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Campaign Execution and Monitoring]
+    ChanStrat --> CampExec[Campaign Execution\nTwilio]
+    CampExec --> PerfMon[Performance Monitoring\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Campaign Optimization]
+    PerfMon --> CampOpt[Campaign Optimization\nDatabricks]
+  end
+
+  subgraph P5[Phase 5: Post-Campaign Review]
+    CampOpt --> PostCampRev[Post-Campaign Review\nSalesforce]
+    PostCampRev --> End([End])
+  end
+
+  subgraph P6[Exception Handling]
+    Reject([Reject]) --> Start
+    Hold([Hold]) --> Start
+    Escalate([Escalate]) --> Start
+  end
+
+  MktAna --> DecMktAna{Market analysis complete?\nabove 90 percent?}
+  DecMktAna -- No --> Rej1([Reject])
+  DecMktAna -- Yes --> CompBench
+
+  CompBench --> DecCompBench{Benchmarking complete?\nwithin tolerance band?}
+  DecCompBench -- No --> Hold
+  DecCompBench -- Yes --> BrandStrat
+
+  BrandStrat --> DecBrandStrat{Projected utilisation above target?}
+  DecBrandStrat -- No --> Rej2([Reject])
+  DecBrandStrat -- Yes --> CampDevPlan
+
+  CampDevPlan --> DecCampDevPlan{Campaign plan finalized?\napproved by stakeholders?}
+  DecCampDevPlan -- No --> Escalate
+  DecCampDevPlan -- Yes --> ContentCreate
+
+  ContentCreate --> DecContentCreate{Content ready?\neligible for review?}
+  DecContentCreate -- No --> Hold
+  DecContentCreate -- Yes --> ChanStrat
+
+  ChanStrat --> DecChanStrat{Channel strategy approved?\ncompliant with guidelines?}
+  DecChanStrat -- No --> Rej3([Reject])
+  DecChanStrat -- Yes --> CampExec
+
+  CampExec --> DecCampExec{Execution complete?\nbeneath budget cap?}
+  DecCampExec -- No --> Hold
+  DecCampExec -- Yes --> PerfMon
+
+  PerfMon --> DecPerfMon{Performance metrics within tolerance band?}
+  DecPerfMon -- No --> Escalate
+  DecPerfMon -- Yes --> CampOpt
+
+  CampOpt --> DecCampOpt{Optimization successful?\nimprovement threshold met?}
+  DecCampOpt -- No --> Rej4([Reject])
+  DecCampOpt -- Yes --> PostCampRev
+
+  PostCampRev --> DecPostCampRev{Review complete?\napproved for closure?}
+  DecPostCampRev -- No --> Hold
+  DecPostCampRev -- Yes --> End
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+
+  style DecMktAna fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecCompBench fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecBrandStrat fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecCampDevPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecContentCreate fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecChanStrat fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecCampExec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPerfMon fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecCampOpt fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPostCampRev fill:#10b3c6,color:#fff,stroke:#10b3c6

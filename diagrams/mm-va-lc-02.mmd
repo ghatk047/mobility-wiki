@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    A([Start]) --> B[Collect depreciation data\nSnowflake]
+    B --> C{Data completeness above\nthreshold?}
+    C -- No --> D[Backfill missing data\nfrom historical records]
+    D --> B
+    C -- Yes --> E[Initial analysis of\ndata trends\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Expert Review]
+    E --> F[Expert review of\ndepreciation policy\nWorkday HCM]
+    F --> G{Policy meets\nregulatory standards?}
+    G -- No --> H[Regulatory compliance check\nRide Report]
+    H --> I{Compliance met?}
+    I -- No --> F
+    I -- Yes --> J[Stakeholder consultation\nSalesforce]
+  end
+
+  subgraph P3[Phase 3: Final Approval]
+    J --> K[Final review and approval\nNetSuite]
+    K --> L{Approval granted?}
+    L -- No --> J
+    L -- Yes --> M[Implementation plan development\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Training and Communication]
+    M --> N[Develop training materials\nand communication plan\nZendesk]
+    N --> O{Training materials ready?}
+    O -- No --> M
+    O -- Yes --> P([End])
+  end
+
+  subgraph P5[Phase 5: Monitoring and Adjustment]
+    P --> Q[Monitor depreciation policy\neffectiveness\nSnowflake]
+    Q --> R{Effectiveness meets\nthreshold?}
+    R -- No --> S[Adjust policy parameters\nDatabricks]
+    S --> Q
+    R -- Yes --> T([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitReq[Initiate Identity Re-Verification Request\nAlpha ML Platform]
+    InitReq --> AssignTask[Assign Re-Verification Task\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Background Check]
+    AssignTask --> ConductCheck[Conduct Background Check\nCheckr]
+    ConductCheck --> ReviewReport[Review Background Check Report\nAlpha ML Platform]
+    ReviewReport --> Dec1{Background check cleared?}
+    Dec1 -- No --> Rej1([Reject])
+    Dec1 -- Yes --> NextStep
+  end
+
+  subgraph P3[Phase 3: Account Sharing Detection]
+    NextStep --> InitSharing[Initiate Account Sharing Detection\nAlpha ML Platform]
+    InitSharing --> AnalyzeReport[Analyze Account Sharing Report\nAlpha ML Platform]
+    AnalyzeReport --> Dec2{Account sharing detected?}
+    Dec2 -- No --> Hold1([Hold])
+    Dec2 -- Yes --> ConductInvestigation
+  end
+
+  subgraph P4[Phase 4: Investigation]
+    ConductInvestigation --> Investigate[Conduct Investigation\nAlpha ML Platform]
+    Investigate --> ReviewInvReport[Review Investigation Report\nAlpha ML Platform]
+    ReviewInvReport --> Dec3{Investigation conclusive?}
+    Dec3 -- No --> Rej1
+    Dec3 -- Yes --> NotifyUser
+  end
+
+  subgraph P5[Phase 5: Notification and Update]
+    NotifyUser --> Notify[Notify User of Verification Result\nTwilio]
+    Notify --> UpdateStatus[Update User Account Status\nAlpha ML Platform]
+    UpdateStatus --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6

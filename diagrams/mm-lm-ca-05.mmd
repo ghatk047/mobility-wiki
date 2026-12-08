@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Monitoring]
+    A([Start]) --> B[Monitor Order Status\nAlpha Autonomous Delivery Platform]
+    B --> C{Late orders identified?}
+    C -- Yes --> D[Identify Late Orders\nAlpha Autonomous Delivery Platform]
+    C -- No --> E[Assess Courier Availability\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Dispatch Preparation]
+    D --> F{Courier available?}
+    F -- Yes --> G[Assign Courier or Robot\nAlpha Autonomous Delivery Platform]
+    F -- No --> BACKFILL1[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL1 --> B
+  end
+
+  subgraph P3[Phase 3: Dispatch Execution]
+    G --> H[Monitor Dispatch Execution\nAlpha Autonomous Delivery Platform]
+    H --> I{Dispatch executed successfully?}
+    I -- Yes --> J[Intervene for Late Orders\nAlpha Autonomous Delivery Platform]
+    I -- No --> BACKFILL2[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL2 --> G
+  end
+
+  subgraph P4[Phase 4: Merchant Notification]
+    J --> K{Late order intervention needed?}
+    K -- Yes --> L[Update Merchant Operations\nToast POS, Square POS]
+    K -- No --> M[Notify Customers\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Strategy Review]
+    L --> N{Merchant updated successfully?}
+    N -- Yes --> O[Review and Adjust Strategies\nAlpha Autonomous Delivery Platform]
+    N -- No --> BACKFILL3[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL3 --> J
+  end
+
+  subgraph P6[Phase 6: Strategy Implementation]
+    O --> P{Strategy adjustments implemented?}
+    P -- Yes --> Q([End])
+    P -- No --> R[Implement Strategy Adjustments\nAlpha Autonomous Delivery Platform]
+    R --> S{Adjustment successful?}
+    S -- Yes --> Q
+    S -- No --> BACKFILL4[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL4 --> O
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

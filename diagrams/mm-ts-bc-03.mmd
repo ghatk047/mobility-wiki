@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Receive and Review]
+    A([Start]) --> B[Receive Background Check Result\nCheckr Checkr, Inc.]
+    B --> C{Background check cleared?}
+    C -- No --> D[Review Adverse Action\nAlpha ML Platform Alpha Ride internal]
+    C -- Yes --> E[End]
+  end
+
+  subgraph P2[Phase 2: Generate and Notify]
+    D --> F[Generate Adverse Action Notice\nTwilio Twilio Inc.]
+    F --> G{Notice generated successfully?}
+    G -- No --> H[Hold for rework]
+    G -- Yes --> I[Notify User of Adverse Action\nStripe Connect Stripe]
+  end
+
+  subgraph P3[Phase 3: Suspend and Document]
+    I --> J{Notification successful?}
+    J -- No --> K[Hold for rework]
+    J -- Yes --> L[Suspend or Restrict Account\nJoyride Fleet Management Dashboard Joyride]
+    L --> M{Suspension successful?}
+    M -- No --> N[Hold for rework]
+    M -- Yes --> O[Generate Legal Documentation\nAlpha Mobility in-house e-bike platform Alpha Mobility Technology OÜ]
+  end
+
+  subgraph P4[Phase 4: Review and Finalize]
+    O --> P{Documentation generated successfully?}
+    P -- No --> Q[Hold for rework]
+    P -- Yes --> R[Review Legal Documentation\nAlphaSim Alpha AV internal]
+    R --> S{Review complete?}
+    S -- No --> T[Hold for rework]
+    S -- Yes --> U[Finalize Adverse Action\nStripe Connect Stripe]
+  end
+
+  subgraph P5[Phase 5: Notify and Update]
+    U --> V{Finalization successful?}
+    V -- No --> W[Hold for rework]
+    V -- Yes --> X[Notify Stakeholders\nTwilio Twilio Inc.]
+    X --> Y{Notification successful?}
+    Y -- No --> Z[Hold for rework]
+    Y -- Yes --> AA[Update Compliance Records\nPopulus Mobility Manager Populus AI]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    AA --> AB{Records updated successfully?}
+    AB -- No --> AC[Hold for rework]
+    AB -- Yes --> AE([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AE fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AB fill:#10b3c6,color:#fff,stroke:#10b3c6

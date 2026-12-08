@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> NodeA[Collect Real-Time Data\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeA --> DecA{Feed completeness above 95 percent?}
+    DecA -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL --> NodeA
+    DecA -- Yes --> NodeB[Pre-process Data\nHot-index updater / map-matching service, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Model Execution]
+    NodeB --> NodeC[Run ETA Residual Model\nAlpha Ride AlphaETA, Alpha Autonomous Delivery Platform]
+    NodeC --> DecB{Model error within tolerance band?}
+    DecB -- No --> RETRAIN[Initiate Retraining Process\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    RETRAIN --> NodeC
+    DecB -- Yes --> NodeD[Monitor Model Performance\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Drift Detection and Retraining]
+    NodeD --> NodeE[Detect Model Drift\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeE --> DecC{Model drift detected?}
+    DecC -- No --> NodeD
+    DecC -- Yes --> NodeF[Train New Model Version\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Deployment]
+    NodeF --> NodeG[Deploy New Model Version\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeG --> DecD{Deployment error within tolerance band?}
+    DecD -- No --> ROLLBACK[Rollback to previous model version\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    ROLLBACK --> NodeF
+    DecD -- Yes --> NodeH[Monitor Deployment Performance\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Optimization and Adjustment]
+    NodeH --> NodeI[Adjust and Optimize\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeI --> DecE{Optimization successful?}
+    DecE -- No --> NodeH
+    DecE -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RETRAIN fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ROLLBACK fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: POS Integration]
+    A([Start]) --> B[Order Placement at POS\nToast POS]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- Yes --> D[Menu Sync from POS\nto Platform Toast POS]
+    C -- No --> E[Backfill from last known state\nand flag degraded confidence Toast POS]
+    E --> D
+  end
+
+  subgraph P2[Phase 2: Order Injection and Routing]
+    D --> F[Order Injection into Alpha Delivery Platform\nAlpha Autonomous Delivery Platform]
+    F --> G{Forecast error within tolerance band?}
+    G -- Yes --> H[Routing Decision for Delivery Method\nAlpha Autonomous Delivery Platform]
+    G -- No --> I[Trigger retraining and fallback to baseline model\nAlpha Autonomous Delivery Platform]
+    I --> F
+  end
+
+  subgraph P3[Phase 3: Order Handoff and Monitoring]
+    H --> J[Order Handoff to Delivery Method\nAlpha Autonomous Delivery Platform]
+    J --> K{Projected utilisation above target?}
+    K -- Yes --> L[Order Monitoring and Status Updates\nAlpha Autonomous Delivery Platform]
+    K -- No --> M[Redistribution threshold hit?\nCourier Dispatch Analyst]
+    M --> F
+  end
+
+  subgraph P4[Phase 4: Batching and Completion]
+    L --> N[Batching of Multi-Order Deliveries\nAlpha Autonomous Delivery Platform]
+    N --> O{Supply gap closed below 10 percent?}
+    O -- Yes --> P[Delivery Completion and Feedback Loop\nAlpha Autonomous Delivery Platform]
+    O -- No --> Q[Disengagement triggered?\nCourier Dispatch Analyst]
+    Q --> F
+  end
+
+  subgraph P5[Phase 5: Post-Delivery Analytics and Reporting]
+    P --> R[Post-Delivery Analytics and Reporting\nAlpha Autonomous Delivery Platform]
+    R --> S{Standards met?}
+    S -- No --> N
+    S -- Yes --> T([End])
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    T --> U[Continuous Improvement and Optimization\nAlpha Autonomous Delivery Platform]
+    U --> V{Merchant accepted in time?\nMerchant Operations Manager}
+    V -- Yes --> T
+    V -- No --> W[Escalate to senior management\nAlpha Autonomous Delivery Platform]
+    W --> T
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

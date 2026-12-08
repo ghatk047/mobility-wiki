@@ -1,0 +1,35 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest map changes\nHot-index updater / map-matching service]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence] --> B
+    C -- Yes --> D[Update geospatial indices\nAlpha Ride H3]
+    D --> E{Geospatial update complete?\nabove 90 percent?} --> F[Feature Engineering\nDatabricks] --> G{Feature engineering successful?}
+    G -- No --> REWORK1([Reprocess feature set]) --> D
+    G -- Yes --> H[Feature Validation\nSnowflake]
+    H --> I{Validation passed?\ntolerance band met?} --> J[Feature Store Update\nAlpha ML Platform Online Prediction Service] --> K{Update successful?\nabove 90 percent?}
+    K -- No --> REWORK2([Reprocess feature set]) --> D
+    K -- Yes --> L[Deploy ML Models\nAlpha ML Platform]
+    L --> M{Model deployment successful?\nabove 85 percent?} --> N[Monitor Feature Freshness\nAlpha ML Platform Online Prediction Service] --> O{Freshness met?\ntarget utilisation above 90 percent?}
+    O -- No --> P[Adjust Feature Set\nDatabricks] --> L
+    O -- Yes --> Q([End])
+  end
+
+  subgraph P2[Phase 2: Feature Engineering]
+    G -- No --> REWORK1 --> D
+  end
+
+  subgraph P3[Phase 3: Model Deployment and Monitoring]
+    L -- No --> REWORK2 --> D
+    M -- No --> Q
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

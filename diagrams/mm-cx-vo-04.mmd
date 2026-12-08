@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Feedback Collection]
+    A([Start]) --> B[Collect customer feedback\nZendesk]
+    B --> C{Feedback completeness above 80 percent?}
+    C -- No --> BACKFILL1[Backfill missing data\nfrom previous entries]
+    BACKFILL1 --> B
+    C -- Yes --> D[Classify feedback by category\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Impact Assessment]
+    D --> E[Assess impact on operations\nDatabricks]
+    E --> F{Impact exceeds threshold?}
+    F -- No --> G[Update internal records\nSnowflake]
+    F -- Yes --> H[Escalate to management\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Product Integration Planning]
+    G --> I[Identify integration points\nAlpha ML Platform Online Prediction Service]
+    I --> J{Integration feasibility approved?}
+    J -- No --> BACKFILL2[Review and adjust requirements\nVoice of Customer Analyst]
+    BACKFILL2 --> I
+    J -- Yes --> K[Develop integration plan\nVoice of Customer Analyst]
+  end
+
+  subgraph P4[Phase 4: Operational Process Review]
+    K --> L[Conduct process review\nJoyride Fleet Management Dashboard]
+    L --> M{Review meets compliance standards?}
+    M -- No --> N[Revise process documentation\nSupport Operations Manager]
+    N --> L
+    M -- Yes --> O[Implement changes\nKubernetes]
+  end
+
+  subgraph P5[Phase 5: Training and Communication]
+    O --> P[Plan training sessions\nWorkday HCM]
+    P --> Q{Training materials ready?}
+    Q -- No --> R[Prepare training content\nSupport Operations Manager]
+    R --> P
+    Q -- Yes --> S[Conduct training sessions\nWorkday HCM]
+  end
+
+  subgraph P6[Phase 6: Deployment Monitoring and Closure]
+    S --> T[Monitor deployment impact\nApache Kafka]
+    T --> U{Deployment performance within tolerance?}
+    U -- No --> V[Adjust deployment strategy\nEscalations Lead]
+    V --> T
+    U -- Yes --> W[Close feedback loop\nZendesk]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

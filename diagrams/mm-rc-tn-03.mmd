@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Policy Review]
+    Start([Start]) --> NodeA[Review Insurance Policies\nStripe Connect]
+    NodeA --> DecA{Policies reviewed successfully?}
+    DecA -- Yes --> NodeB[Verify Fleet Cap Compliance\nJoyride Fleet Management Dashboard]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Renewal Submission]
+    NodeB --> DecB{Fleet cap compliance met?}
+    DecB -- Yes --> NodeC[Generate Insurance Renewal Requests\nStripe Connect]
+    DecB -- No --> NodeA
+    NodeC --> DecC{Renewal submitted successfully?}
+    DecC -- Yes --> NodeD[Submit Insurance Renewal Requests\nStripe Connect]
+    DecC -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Coverage Monitoring]
+    NodeD --> DecD{Coverage status monitored successfully?}
+    DecD -- Yes --> NodeE[Monitor Insurance Coverage Status\nStripe Connect]
+    DecD -- No --> NodeC
+    NodeE --> DecE{Coverage above threshold?}
+    DecE -- Yes --> NodeF[Update Permit Compliance Records\nRide Report]
+    DecE -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Audit Review]
+    NodeF --> DecF{Permit compliance records updated successfully?}
+    DecF -- Yes --> NodeG[Review Insurance Audit Reports\nStripe Connect]
+    DecF -- No --> NodeD
+    NodeG --> DecG{Audit reports reviewed successfully?}
+    DecG -- Yes --> NodeH[Address Insurance Audit Findings\nStripe Connect]
+    DecG -- No --> Exception1
+  end
+
+  subgraph P5[Phase 5: Policy Renewal]
+    NodeH --> DecH{Findings addressed successfully?}
+    DecH -- Yes --> NodeI[Renew Insurance Policies\nStripe Connect]
+    DecH -- No --> NodeG
+    NodeI --> DecI{Policies renewed successfully?}
+    DecI -- Yes --> NodeJ[Finalize Permit Compliance\nRide Report]
+    DecI -- No --> Exception1
+  end
+
+  subgraph P6[Phase 6: Completion]
+    NodeJ --> DecJ{Permit compliance finalized successfully?}
+    DecJ -- Yes --> End([End])
+    DecJ -- No --> Exception1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Attrition Identification]
+    A([Start]) --> B[Identify attrition trends\nSnowflake]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Engage Talent Acquisition Partner\nWorkday HCM]
+    D --> E{Talent acquisition outcomes meet\ntargets? below 80 percent?}
+    E -- No --> F([Hold])
+    E -- Yes --> G[Analyze labour demand\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Labour Demand Analysis]
+    G --> H{Forecast validation passed?\nwithin tolerance band?}
+    H -- No --> G
+    H -- Yes --> I[Adjust workforce allocation\nWorkday HCM]
+    I --> J{Strategy generated?\nabove target utilisation?}
+    J -- No --> I
+    J -- Yes --> K[Monitor labour supply\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Labour Supply Monitoring]
+    K --> L{Data ingestion successful?\nabove 95 percent?}
+    L -- No --> K
+    L -- Yes --> M[Implement retention strategies\nWorkday HCM]
+    M --> N{Recruitment outcomes meet\ntargets? below 80 percent?}
+    N -- No --> M
+    N -- Yes --> O[Evaluate labour supply planning\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Labour Supply Planning Evaluation]
+    O --> P{Strategy generated?\nabove target utilisation?}
+    P -- No --> O
+    P -- Yes --> Q[Update labour supply plan\nWorkday HCM]
+    Q --> R{Supply gap closed below\n10 percent?}
+    R -- No --> Q
+    R -- Yes --> S([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Feedback Loops]
+    S --> T([Exception]) --> S
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

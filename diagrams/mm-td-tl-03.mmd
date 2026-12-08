@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Reception]
+    Start([Start]) --> Step1_1[Receive Location Events\nApache Kafka]
+    Step1_1 --> Dec1_1{Data received successfully?}
+    Dec1_1 -- Yes --> Step1_2[Buffer Data Locally\nEdge Device Management System]
+    Dec1_1 -- No --> Exception1([Exception])
+  end
+
+  subgraph P2[Phase 2: Connectivity Handling]
+    Step1_2 --> Step2_1[Detect Connectivity Restoration\nNetwork Monitoring System]
+    Step2_1 --> Dec2_1{Connectivity restored?}
+    Dec2_1 -- Yes --> Step2_2[Sync Buffered Data\nApache Kafka]
+    Dec2_1 -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Fleet State Update]
+    Step2_2 --> Step3_1[Update Fleet State\nAlpha Ride H3]
+    Step3_1 --> Dec3_1{Fleet state updated successfully?}
+    Dec3_1 -- Yes --> Step3_2[Generate Alerts for Compliance Issues\nRide Report]
+    Dec3_1 -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Compliance Alert Processing]
+    Step3_2 --> Dec4_1{Compliance issues detected?}
+    Dec4_1 -- Yes --> Step4_1[Process Compliance Alerts\nPopulus Mobility Manager]
+    Dec4_1 -- No --> Step5_1[Monitor Edge Device Health\nEdge Device Management System]
+    Step4_1 --> Dec4_2{Alerts processed successfully?}
+    Dec4_2 -- Yes --> Step4_2[Update Operator Dashboards\nJoyride Fleet Management Dashboard]
+    Dec4_2 -- No --> Exception2([Escalate])
+  end
+
+  subgraph P5[Phase 5: Device Health Monitoring]
+    Step4_2 --> Dec5_1{Device health issues detected?}
+    Dec5_1 -- Yes --> Step5_2[Report Anomalies to Support\nZendesk]
+    Dec5_1 -- No --> End([End])
+    Step5_2 --> Exception2
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6

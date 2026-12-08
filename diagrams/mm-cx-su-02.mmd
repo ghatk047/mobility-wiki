@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Query Identification]
+    Start([Start]) --> NodeA[Identify Query Intent\nZendesk]
+    NodeA --> DecA{Query intent identified?}
+    DecA -- Yes --> NodeB[Retrieve Relevant Content\nSnowflake]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Content Personalization and Monitoring]
+    NodeB --> DecB{Content retrieved successfully?}
+    DecB -- Yes --> NodeC[Personalize Content Delivery\nZendesk]
+    DecB -- No --> NodeB
+    NodeC --> DecC{Content personalized successfully?}
+    DecC -- Yes --> NodeD[Monitor Content Effectiveness\nDatabricks]
+    DecC -- No --> NodeC
+  end
+
+  subgraph P3[Phase 3: Content Update and Integration]
+    NodeD --> DecD{Content effectiveness monitored?\nAbove threshold?}
+    DecD -- Yes --> NodeE[Update Help Content Library\nSnowflake]
+    DecD -- No --> NodeD
+    NodeE --> DecE{Library updated successfully?}
+    DecE -- Yes --> NodeF[Integrate New Content\nZendesk]
+    DecE -- No --> NodeE
+  end
+
+  subgraph P4[Phase 4: Staff Training and Adoption]
+    NodeF --> DecF{Content integrated successfully?}
+    DecF -- Yes --> NodeG[Train Support Staff\nZendesk]
+    DecF -- No --> NodeF
+    NodeG --> DecG{Staff trained successfully?}
+    DecG -- Yes --> NodeH[Monitor Staff Adoption\nDatabricks]
+    DecG -- No --> NodeG
+  end
+
+  subgraph P5[Phase 5: Process Review and Optimization]
+    NodeH --> DecH{Adoption monitored?\nAbove threshold?}
+    DecH -- Yes --> NodeI[Review and Optimize Process\nSnowflake]
+    DecH -- No --> NodeH
+    NodeI --> DecI{Process reviewed successfully?}
+    DecI -- Yes --> NodeJ[Implement Process Improvements\nZendesk]
+    DecI -- No --> NodeI
+  end
+
+  subgraph P6[Phase 6: Completion]
+    NodeJ --> DecJ{Improvements implemented successfully?}
+    DecJ -- Yes --> End([End])
+    DecJ -- No --> NodeJ
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

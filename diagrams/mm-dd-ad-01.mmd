@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Compliance]
+    S1([Start]) --> A1[Assess BVLOS\nFAA Part 107 compliance]
+    A1 --> D1{BVLOS waiver\napproved?}
+    D1 -- No --> B1[Obtain FAA\nwaiver Part 107]
+    B1 --> D1
+    D1 -- Yes --> C1[Register with UTM\nsystem ASTM F3548-21]
+    C1 --> E1{Registration successful?}
+    E1 -- No --> C1
+    E1 -- Yes --> F1[Register with UTM\nsystem ASTM F3548-21]
+  end
+
+  subgraph P2[Phase 2: Safety Case Development]
+    F1 --> G1[Develop safety\ncase ASTM F3548-21]
+    G1 --> H1{Safety case\napproved?}
+    H1 -- No --> G1
+    H1 -- Yes --> I1[Register with UTM\nsystem ASTM F3548-21]
+  end
+
+  subgraph P3[Phase 3: Strategic Coordination]
+    I1 --> J1[Conduct strategic\ncoordination ASTM F3548-21]
+    J1 --> K1{Coordination\ncomplete?}
+    K1 -- No --> J1
+    K1 -- Yes --> L1[Implement deconfliction\nprotocols]
+  end
+
+  subgraph P4[Phase 4: Operations Monitoring and Adjustment]
+    L1 --> M1[Monitor operations\nOperator-internal fleet orchestration]
+    M1 --> N1{Operations monitored?\nabove target?}
+    N1 -- No --> L1
+    N1 -- Yes --> O1[Adjust supply\ngap below 10 percent]
+  end
+
+  subgraph P5[Phase 5: Safety Case Update and Review]
+    O1 --> P1[Update safety case\nOperator-internal fleet orchestration]
+    P1 --> Q1{Safety case\nupdated?}
+    Q1 -- No --> P1
+    Q1 -- Yes --> R1[Review with\nFAA Part 107 compliance manager]
+  end
+
+  subgraph P6[Phase 6: Reporting and Stakeholder Notification]
+    R1 --> S2[Review and report\nFAA Part 107]
+    S2 --> T1{Standards met?}
+    T1 -- No --> R1
+    T1 -- Yes --> U1[Notify stakeholders\nOperator-internal fleet orchestration]
+    U1 --> V1([End])
+  end
+
+  style S1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T1 fill:#10b3c6,color:#fff,stroke:#10b3c6

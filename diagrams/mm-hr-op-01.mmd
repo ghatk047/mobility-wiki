@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiate Cycle]
+    A([Start]) --> B[Initiate Benchmarking Cycle\nWorkday HCM]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Collect and Analyze Data\nSnowflake]
+    D --> E{Forecast error\nwithin tolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Review Market Trends\nDatabricks]
+    F --> G{Projected utilisation\nabove target?}
+    G -- No --> F
+    G -- Yes --> H[Adjust Compensation Packages\nWorkday HCM]
+    H --> I{Supply gap\nclosed below 10 percent?}
+    I -- No --> H
+    I -- Yes --> J[Communicate Changes to Employees\nZendesk]
+    J --> K{Communication successful?}
+    K -- No --> J
+    K -- Yes --> L[Monitor Employee Engagement\nWorkday HCM]
+    L --> M{Employee engagement\ndetected below threshold?}
+    M -- No --> L
+    M -- Yes --> N[Review and Adjust Performance Metrics\nSnowflake]
+    N --> O{Performance metrics met?\nwithin tolerance band?}
+    O -- No --> N
+    O -- Yes --> P[Update HR Systems\nWorkday HCM]
+    P --> Q{HR systems updated\nwithout errors?}
+    Q -- No --> P
+    Q -- Yes --> R[Final Review and Approval\nWorkday HCM]
+  end
+
+  subgraph P2[Phase 2: Review Data]
+    R --> S{Projected utilisation\nabove target?}
+    S -- No --> R
+    S -- Yes --> T[Adjust Compensation Packages\nWorkday HCM]
+    T --> U{Supply gap\nclosed below 10 percent?}
+    U -- No --> T
+    U -- Yes --> V[Communicate Changes to Employees\nZendesk]
+    V --> W{Communication successful?}
+    W -- No --> V
+    W -- Yes --> X[Monitor Employee Engagement\nWorkday HCM]
+    X --> Y{Employee engagement\ndetected below threshold?}
+    Y -- No --> X
+    Y -- Yes --> Z[Review and Adjust Performance Metrics\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Final Review]
+    Z --> AA{Performance metrics met?\nwithin tolerance band?}
+    AA -- No --> Z
+    AA -- Yes --> AB[Final Review and Approval\nWorkday HCM]
+    AB --> AC([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AC fill:#0f2a5c,color:#fff,stroke:#0f2a5c

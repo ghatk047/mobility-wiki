@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Model Selection and Validation]
+    Start([Start]) --> NodeA[Select model candidate\nAlpha ML Platform]
+    NodeA --> DecA{Model accuracy above threshold?}
+    DecA -- Yes --> NodeB[Validate model assumptions\nAlpha ML Platform]
+    DecA -- No --> ReworkLoop1[Adjust model parameters\nAlpha ML Platform] --> NodeA
+  end
+
+  subgraph P2[Phase 2: Shadow Testing Setup]
+    NodeB --> NodeC[Setup shadow testing environment\nAlpha Ride H3, Alpha ML Platform Online Prediction Service]
+    NodeC --> DecB{Shadow setup complete?}
+    DecB -- Yes --> NodeD[Deploy model in shadow\nAlpha ML Platform Online Prediction Service]
+    DecB -- No --> Exception1([Reject])
+  end
+
+  subgraph P3[Phase 3: Monitor Model Performance in Shadow]
+    NodeD --> NodeE[Monitor performance metrics\nAlpha ML Platform, Hot-index updater / map-matching service]
+    NodeE --> DecC{Performance within tolerance band?}
+    DecC -- Yes --> NodeF[Evaluate model impact\nAlpha ML Platform, Alpha Ride AlphaETA]
+    DecC -- No --> ReworkLoop2[Adjust shadow testing parameters\nAlpha Ride H3] --> NodeD
+  end
+
+  subgraph P4[Phase 4: Decision to Rollout or Rollback]
+    NodeF --> DecD{Projected utilisation above target?}
+    DecD -- Yes --> NodeG[Deploy model to production\nAlpha ML Platform Online Prediction Service]
+    DecD -- No --> Exception1
+  end
+
+  subgraph P5[Phase 5: Monitor Model Performance in Production]
+    NodeG --> NodeH[Monitor performance metrics\nAlpha ML Platform, Hot-index updater / map-matching service]
+    NodeH --> DecE{Performance within tolerance band?}
+    DecE -- Yes --> NodeI[Evaluate long-term impact\nAlpha ML Platform, Alpha Ride AlphaETA]
+    DecE -- No --> Exception2([Hold])
+  end
+
+  subgraph P6[Phase 6: Implement Adjustments and Close Process]
+    NodeI --> DecF{Adjustments needed?}
+    DecF -- Yes --> NodeJ[Implement adjustments\nAlpha ML Platform Online Prediction Service]
+    DecF -- No --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

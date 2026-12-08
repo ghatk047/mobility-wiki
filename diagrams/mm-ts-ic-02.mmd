@@ -1,0 +1,48 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Reporting]
+    Start([Start]) --> ReportIncident[Report incident\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    ReportIncident --> AssessIncident{Assessment complete?\nabove 95 percent?}
+    AssessIncident -- No --> ReportIncident
+    AssessIncident -- Yes --> SetupClaim[Setup claim\nStripe Connect, Braintree PayPal]
+  end
+
+  subgraph P2[Phase 2: Background Check and Claim Review]
+    SetupClaim --> ConductBackgroundCheck[Conduct background check\nCheckr Checkr, Inc.]
+    ConductBackgroundCheck --> BackgroundCheckCleared{Background check cleared?\nabove threshold?}
+    BackgroundCheckCleared -- No --> ConductBackgroundCheck
+    BackgroundCheckCleared -- Yes --> ReviewClaim[Review claim\nStripe Connect, Braintree PayPal]
+  end
+
+  subgraph P3[Phase 3: Assistance and Investigation]
+    ReviewClaim --> InitiateAssistance[Initiate remote assistance\nProduction AV software stack perception, prediction, planning, control]
+    InitiateAssistance --> AssistanceInitiated{Assistance initiated?\nabove threshold?}
+    AssistanceInitiated -- No --> InitiateAssistance
+    AssistanceInitiated -- Yes --> InvestigateIncident[Investigate incident\nJoyride Fleet Management Dashboard, Populus Mobility Manager]
+  end
+
+  subgraph P4[Phase 4: Claim Review and Payout Processing]
+    InvestigateIncident --> ReviewClaimAgain[Review claim again\nStripe Connect, Braintree PayPal]
+    ReviewClaimAgain --> ClaimReviewed{Claim reviewed?\nabove threshold?}
+    ClaimReviewed -- No --> ReviewClaimAgain
+    ClaimReviewed -- Yes --> ProcessPayout[Payout processing\nStripe Connect, Braintree PayPal]
+  end
+
+  subgraph P5[Phase 5: Post-Incident Review and Compliance Reporting]
+    ProcessPayout --> ConductPostIncidentReview[Conduct post-incident review\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    ConductPostIncidentReview --> IncidentReviewed{Incident reviewed?\nabove threshold?}
+    IncidentReviewed -- No --> ConductPostIncidentReview
+    IncidentReviewed -- Yes --> GenerateComplianceReport[Generate compliance report\nCA DMV Autonomous Vehicle Disengagement Report, Ride Report]
+  end
+
+  subgraph P6[Phase 6: Completion and End]
+    GenerateComplianceReport --> Complete[Complete process\nEnd]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Complete fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AssessIncident fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style BackgroundCheckCleared fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssistanceInitiated fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ClaimReviewed fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style IncidentReviewed fill:#10b3c6,color:#fff,stroke:#10b3c6

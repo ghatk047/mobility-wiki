@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Rating Submission]
+    A([Start]) --> B[Rating Submission Triggered\nAlpha ML Platform]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Rating Collection\nStripe Connect]
+    D --> E{Forecast error within tolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Rating Validation\nCheckr]
+    F --> G{Projected utilisation above target?}
+    G -- No --> H[Rating Aggregation\nJoyride Fleet Management Dashboard]
+    G -- Yes --> I[Quality Assessment\nAlpha Mobility in-house e-bike platform]
+  end
+
+  subgraph P2[Phase 2: Quality Control]
+    I --> J{Conformity finding raised?}
+    J -- No --> K[Feedback Loop Activation\nTwilio]
+    J -- Yes --> L[Adjustment Successful?\nSupply gap closed below 10 percent?]
+    L -- No --> H
+    L -- Yes --> M[Driver/Courier Notification\nAlpha Mobility AI-equipped e-scooter]
+  end
+
+  subgraph P3[Phase 3: Performance Monitoring]
+    M --> N{Supply gap above 5 percent?}
+    N -- No --> O[Performance Adjustment\nAlpha Autonomous Delivery Platform]
+    N -- Yes --> P[Continuous Improvement Planning\nPopulus Mobility Manager]
+    O --> Q{Disengagement triggered?}
+    Q -- No --> M
+    Q -- Yes --> R[Implementation Monitoring\nGoogle Maps Platform]
+  end
+
+  subgraph P4[Phase 4: Exception Handling]
+    R --> S([End])
+    C -- No --> T([Reject])
+    F -- No --> U([Suspend])
+    H -- No --> V([Hold])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

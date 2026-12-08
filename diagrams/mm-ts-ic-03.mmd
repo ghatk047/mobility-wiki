@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Reporting]
+    A([Start]) --> B[Incident reported\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Initial assessment\nAlpha Ride AlphaETA, Hot-index updater / map-matching service]
+  end
+
+  subgraph P2[Phase 2: Assessment and Liability Determination]
+    D --> E[Data collection\nStripe Connect, Braintree]
+    E --> F{Data completeness\nabove 95 percent?}
+    F -- No --> E
+    F -- Yes --> G[Liability determination\nCheckr, Twilio]
+  end
+
+  subgraph P3[Phase 3: Reserve Setting and Fraud Detection]
+    G --> H[Reserve setting\nJoyride Fleet Management Dashboard, Alpha Mobility AI-equipped e-scooter]
+    H --> I{Projected utilisation\nabove target?}
+    I -- No --> H
+    I -- Yes --> J[Fraud detection\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Claim Review and Reserve Approval]
+    J --> K[Claim review\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    K --> L{Supply gap\nclosed below 10 percent?}
+    L -- No --> K
+    L -- Yes --> M[Reserve approval\nStripe Connect, Braintree]
+  end
+
+  subgraph P5[Phase 5: Notification and Post-Incident Review]
+    M --> N[Notification to parties\nTwilio, Olo]
+    N --> O{Supply gap\nclosed below 10 percent?}
+    O -- No --> N
+    O -- Yes --> P[Post-incident review\nJoyride Fleet Management Dashboard, Alpha Mobility AI-equipped e-scooter]
+  end
+
+  subgraph P6[Phase 6: Closure and Feedback Loop]
+    P --> Q([End])
+    H --> R{Supply gap\nclosed below 10 percent?}
+    R -- No --> H
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,74 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Response]
+    A([Start]) --> B[Initial Collision Detection\nAlphaSim Alpha AV]
+    B --> C{Collision detected?\nSafety Case Engineer}
+    C -- No --> D([Reject])
+    C -- Yes --> E[Activate Remote Assistance\nCastle Alpha AV]
+  end
+
+  subgraph P2[Phase 2: On-Site Assessment]
+    E --> F[Remote Assistance Activation\nCastle Alpha AV]
+    F --> G{Assistance required?\nRemote Assistance Operator}
+    G -- No --> H([Suspend])
+    G -- Yes --> I[On-Site Incident Assessment\nAV Depot Technician]
+    I --> J{Incident assessed?\nAV Depot Technician}
+    J -- No --> I
+    J -- Yes --> K[Data Collection and Analysis\nAlphaSim Alpha AV]
+  end
+
+  subgraph P3[Phase 3: Collision Investigation]
+    K --> L{Data analysis complete?\nSafety Case Engineer}
+    L -- No --> K
+    L -- Yes --> M[Collision Investigation Report\nSimulation City Alpha AV]
+    M --> N{Report generated?\nSafety Case Engineer}
+    N -- No --> M
+    N -- Yes --> O[Regulatory Notification\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P4[Phase 4: Root Cause Analysis]
+    O --> P{Notification sent?\nRegulatory Affairs Manager - AV}
+    P -- No --> O
+    P -- Yes --> Q[Root Cause Analysis\nAlphaSim Alpha AV]
+    Q --> R{Cause identified?\nSafety Case Engineer}
+    R -- No --> Q
+    R -- Yes --> S[Corrective Actions Implementation\nZeekr platform Geely / Zeekr]
+  end
+
+  subgraph P5[Phase 5: Post-Incident Review]
+    S --> T{Actions implemented?\nAV Deployment Manager}
+    T -- No --> S
+    T -- Yes --> U[Post-Incident Review Meeting\nCastle Alpha AV]
+    U --> V{Meeting concluded?\nSafety Case Engineer}
+    V -- No --> U
+    V -- Yes --> W[Continuous Improvement Plan\nAlphaSim Alpha AV]
+  end
+
+  subgraph P6[Phase 6: Compliance and Reporting]
+    W --> X{Plan approved?\nSystems Safety Lead}
+    X -- No --> W
+    X -- Yes --> Y([End])
+  end
+
+  B --> D
+  I --> H
+  M --> O
+  Q --> S
+  U --> W
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style O fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

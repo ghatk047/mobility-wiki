@@ -1,0 +1,77 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Registration]
+    A([Start]) --> B[Initial Registration\nStripe Connect]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Re-ingest data\nStripe Connect]
+    C -- Yes --> E[Verify identity and\nbackground check request\nCheckr]
+  end
+
+  subgraph P2[Phase 2: Worker Classification Assessment]
+    E --> F{ABC Test classification\ngenerated? above target?}
+    F -- No --> G[Re-run ABC test\nAlpha ML Platform]
+    F -- Yes --> H[Compliance review\nJoyride Fleet Management Dashboard]
+    H --> I{Compliance review passed?\nwithin tolerance band?}
+    I -- No --> J[Re-review and correct\nJoyride Fleet Management Dashboard]
+    I -- Yes --> K[Benefits assignment\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Benefits Assignment Deactivation Appeal Review]
+    K --> L{Benefits assigned?\neligible?}
+    L -- No --> M[Re-assign benefits\nStripe Connect]
+    L -- Yes --> N[Deactivation appeal review\nAlpha ML Platform]
+    N --> O{Appeal reviewed?\napproved?}
+    O -- No --> P[Deny deactivation\nAlpha ML Platform]
+    O -- Yes --> Q([End])
+  end
+
+  subgraph P4[Phase 4: Fleet Rebalancing Revenue Analysis]
+    K --> R[Fleet rebalancing required?\nsupply gap closed below 10 percent?]
+    R -- No --> S[Fleet rebalance\nJoyride Fleet Management Dashboard]
+    R -- Yes --> T[Revenue and cost analysis\nAlpha ML Platform]
+    T --> U{Analysis complete?\nwithin tolerance band?}
+    U -- No --> V[Re-analyze\nAlpha ML Platform]
+    U -- Yes --> W([End])
+  end
+
+  subgraph P5[Phase 5: Regulatory Reporting Monitoring]
+    S --> X{Regulatory reporting completed?\neligible?}
+    X -- No --> Y[Resubmit report\nStripe Connect, Braintree]
+    X -- Yes --> Z[Continuous monitoring\nJoyride Fleet Management Dashboard, Alpha ML Platform]
+    Z --> AA{Monitoring complete?\nwithin tolerance band?}
+    AA -- No --> AB[Re-monitor and correct\nJoyride Fleet Management Dashboard, Alpha ML Platform]
+    AA -- Yes --> AC([End])
+  end
+
+  D --> B
+  G --> H
+  J --> K
+  M --> K
+  P --> N
+  S --> T
+  V --> T
+  Y --> Z
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AB fill:#10b3c6,color:#fff,stroke:#10b3c6

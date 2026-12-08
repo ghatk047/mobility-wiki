@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Monitor and Assess]
+    A([Start]) --> B[Monitor Fleet Availability\nZeekr platform]
+    B --> C{Disengagement rate below\ncritical threshold?}
+    C -- No --> D[Assess Disengagement Rates\nCA DMV Autonomous Vehicle Disengagement Report]
+    D --> E{Disengagement rate within\nacceptable range?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Evaluate Remote Assistance Events\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P2[Phase 2: Review and Plan]
+    F --> G{Remote assistance events below\ncapacity threshold?}
+    G -- No --> H[Review Police-Reportable Crash Rates\nCA DMV Autonomous Vehicle Disengagement Report]
+    H --> I{Crash rates within\nregulatory limits?}
+    I -- No --> Rej1
+    I -- Yes --> J[Plan Fleet Expansion\nZeekr platform]
+  end
+
+  subgraph P3[Phase 3: Update and Test]
+    J --> K{Expansion plan approved?\nby management?}
+    K -- No --> L[Update Geofence Coverage\nZeekr platform]
+    L --> M{Geofence coverage meets\nminimum standards?}
+    M -- No --> BACKFILL[Backfill with alternative\ngeofence configuration]
+    BACKFILL --> L
+    M -- Yes --> N[Conduct Simulation Testing\nSimulation City]
+  end
+
+  subgraph P4[Phase 4: Compliance and Maintenance]
+    N --> O{Simulation test results meet\nperformance criteria?}
+    O -- No --> RETRAIN[Retrain simulation models\nand rerun tests]
+    RETRAIN --> N
+    O -- Yes --> P[Review Regulatory Compliance\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P5[Phase 5: Maintain and Optimize]
+    P --> Q{Regulatory compliance met?\nwith all regulations?}
+    Q -- No --> Rej1
+    Q -- Yes --> R[Implement Fleet Maintenance\nZeekr platform]
+    R --> S{Maintenance completed within\ntimeframe?}
+    S -- No --> BACKMAINT[Re-schedule maintenance tasks\nand escalate if needed]
+    BACKMAINT --> R
+    S -- Yes --> T[Optimize Fleet Operations\nZeekr platform]
+  end
+
+  subgraph P6[Phase 6: Confirm and End]
+    T --> U{Operational efficiency above\ntarget level?}
+    U -- No --> Rej1
+    U -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

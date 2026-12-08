@@ -1,0 +1,79 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph EXT["🌐 External Feeds"]
+    direction LR
+    FAA["FAA SWIM\nNOTAMs - TFRs - Slots"]
+    WX["Jeppesen WSI\nWeather - Winds - SIGMETs"]
+  end
+
+  subgraph CERT["📝 Certification and Compliance"]
+    direction TB
+    TC["FAA Type Certification Process\nStages 1-5 - Physical hardware conformity"]
+    TIA["Type Inspection Authorization TIA\nAuthorises FAA-conducted certification flight test"]
+    UAE_RTC["UAE GCAA Restricted Type Certificate RTC programme\nStreamlined certification path for Alpha Air Taxi Midnight entry into service in the UAE"]
+    TC -->|"Stage 4 scrutiny"| TIA
+    TIA -->|"Certification flight data"| UAE_RTC
+  end
+
+  subgraph OPERATIONS["✈️ Operations and Flight Testing"]
+    direction TB
+    FAA_135["FAA 14 CFR Part 135\nOperating Requirements: Commuter and On-Demand Operations"]
+    ALPHAAIRTAXI_FLIGHTS["Alpha Air Taxi Inc.\nVTOL campaign - Piloted transition flight"]
+    ALPHAEVTOL_FLIGHTS["Alpha eVTOL, Inc.\nFlight testing for Type Inspection Authorization TIA"]
+    FAA_135 -->|"Operational requirements"| ALPHAAIRTAXI_FLIGHTS
+    FAA_135 -->|"Operational requirements"| ALPHAEVTOL_FLIGHTS
+  end
+
+  subgraph UAM["☁️ Urban Air Mobility Planning"]
+    direction TB
+    FAA_UAM["FAA UAM ConOps 2.0\nConcept of operations defining UAM Corridors, the PSU role and the phased maturity model"]
+    PSU["Provider of Services for UAM PSU\nPrimary service and data provider for UAM stakeholders"]
+    FAA_UAM -->|"Corridor planning"| PSU
+    PSU -->|"Airspace management"| FAA_UAM
+  end
+
+  subgraph VERTIPORTS["📍 Vertiport Infrastructure"]
+    direction TB
+    SKYPORTS["Skyports Infrastructure\nVertiport design, development and operation"]
+    SCHEDULING["Vertiport scheduling and turnaround systems\nSourcing is limited"]
+    SKYPORTS -->|"Turnaround time"| SCHEDULING
+  end
+
+  subgraph AUTONOMOUS["🤖 Autonomous Operations"]
+    direction TB
+    ALPHAAUTOAIR_AUTO["Alpha Autonomous Air Aero LLC\nAutonomous, passenger-carrying eVTOL"]
+    GROUND_SUPERVISION["Alpha Autonomous Air autonomous ground supervision\nSourcing is limited"]
+    ALPHAAUTOAIR_AUTO -->|"Autonomy stack"| GROUND_SUPERVISION
+  end
+
+  subgraph INTEGRATION["🔗 Integration and Deployment"]
+    direction TB
+    EIPP["eVTOL Integration Pilot Program eIPP\nUS city deployment programme Alpha Air Taxi is participating in"]
+    DEPLOYMENT["Deployment planning\nSourcing is limited"]
+    EIPP -->|"City deployment data"| DEPLOYMENT
+  end
+
+  WX -->|"meteorological data"| OPERATIONS
+  FAA -->|"NOTAMs - flow programs"| CERT
+
+  classDef ext fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef cert fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef ops fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef uam fill:#f8fafc,stroke:#94a3b8,color:#64748b
+  classDef vertiports fill:#d1e7dd,stroke:#15803d,color:#15803d
+  classDef autonomous fill:#ffddd2,stroke:#f56565,color:#f56565
+  classDef integration fill:#ffe4c4,stroke:#f9a825,color:#f9a825
+  classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+
+  class FAA,WX ext
+  class TC,TIA,UAE_RTC cert
+  class FAA_135,ALPHAAIRTAXI_FLIGHTS,ALPHAEVTOL_FLIGHTS ops
+  class FAA_UAM,PSU uam
+  class SKYPORTS,SCHEDULING vertiports
+  class ALPHAAUTOAIR_AUTO,GROUND_SUPERVISION autonomous
+  class EIPP,DEPLOYMENT integration
+
+  class SCHEDULING sparse
+  class GROUND_SUPERVISION sparse
+  class DEPLOYMENT sparse

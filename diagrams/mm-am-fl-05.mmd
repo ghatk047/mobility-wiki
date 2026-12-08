@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Pre-flight Inspection]
+    Start([Start]) --> InspectA[Pre-flight Inspection\nFlight operations and MRO software]
+    InspectA --> DecA{Inspection completeness\nabove 95 percent?}
+    DecA -- No --> ReworkA[Reinspect components\nFlight operations and MRO software]
+    ReworkA --> InspectA
+    DecA -- Yes --> PlanB[Maintenance Planning\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: Maintenance Execution]
+    PlanB --> ExecC[Maintenance Execution\nFlight operations and MRO software]
+    ExecC --> DecB{Execution accuracy\nabove 90 percent?}
+    DecB -- No --> ReworkB[Review maintenance logs\nFlight operations and MRO software]
+    ReworkB --> ExecC
+    DecB -- Yes --> InspectD[Post-Maintenance Inspection\nFlight operations and MRO software]
+  end
+
+  subgraph P3[Phase 3: Certification Flight Testing]
+    InspectD --> TestE[Certification Flight Testing\nFlight operations and MRO software]
+    TestE --> DecC{Test results\nwithin tolerance band?}
+    DecC -- No --> ReworkC[Reconduct flight tests\nFlight operations and MRO software]
+    ReworkC --> TestE
+    DecC -- Yes --> DeconflictF[Strategic Deconfliction\nProvider of Services for UAM PSU]
+  end
+
+  subgraph P4[Phase 4: Certification Review]
+    DeconflictF --> ReviewG[Certification Review\nFlight operations and MRO software]
+    ReviewG --> DecD{Review findings\nwithin compliance?}
+    DecD -- No --> ReworkD[Re-evaluate certification criteria\nFlight operations and MRO software]
+    ReworkD --> ReviewG
+    DecD -- Yes --> ApproveH[Certification Approval\nDirector of Operations - Part 135]
+  end
+
+  subgraph P5[Phase 5: Operational Readiness Review]
+    ApproveH --> ReadyI[Operational Readiness Review\nFlight operations and MRO software]
+    ReadyI --> DecE{Readiness review\napproved?}
+    DecE -- No --> ReworkE[Reconduct readiness checks\nFlight operations and MRO software]
+    ReworkE --> ReadyI
+    DecE -- Yes --> DeployJ[Deployment Planning\nVertiport Operations Manager]
+  end
+
+  subgraph P6[Phase 6: Deployment]
+    DeployJ --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

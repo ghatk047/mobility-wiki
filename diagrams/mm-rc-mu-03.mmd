@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> NodeA[Data Collection from IoT Devices\nJoyride Fleet Management Dashboard]
+    NodeA --> DecA{Feed completeness above 95 percent?}
+    DecA -- No --> BACKFILL[Backfill missing data\nJoyride Fleet Management Dashboard]
+    BACKFILL --> NodeA
+    DecA -- Yes --> NodeB[Data Validation and Cleaning\nJoyride Fleet Management Dashboard]
+    NodeB --> DecB{Validation error rate below 5 percent?}
+    DecB -- No --> CLEANUP[Cleanup invalid records\nJoyride Fleet Management Dashboard]
+    CLEANUP --> NodeB
+    DecB -- Yes --> NodeC[Feed Generation and Transformation\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Feed Provisioning]
+    NodeC --> NodeD[Feed Upload to City Agencies\nJoyride Fleet Management Dashboard]
+    NodeD --> DecC{Upload success rate above 90 percent?}
+    DecC -- No --> RETRY[Retry failed uploads\nJoyride Fleet Management Dashboard]
+    RETRY --> NodeD
+    DecC -- Yes --> NodeE[Compliance Monitoring and Reporting\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Regulatory Feedback]
+    NodeE --> NodeF[Regulatory Feedback Integration\nPopulus Mobility Manager]
+    NodeF --> DecD{Feedback integration success rate above 80 percent?}
+    DecD -- No --> RESOLVE[Resolve feedback issues\nPopulus Mobility Manager]
+    RESOLVE --> NodeF
+    DecD -- Yes --> NodeG[Data Privacy Review\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Security and Encryption]
+    NodeG --> NodeH[Feed Encryption and Secure Transmission\nJoyride Fleet Management Dashboard]
+    NodeH --> DecE{Transmission success rate above 95 percent?}
+    DecE -- No --> ENCRYPTAGAIN[Re-encrypt and retransmit\nJoyride Fleet Management Dashboard]
+    ENCRYPTAGAIN --> NodeH
+    DecE -- Yes --> NodeI[Continuous Monitoring and Adjustment\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Documentation]
+    NodeI --> NodeJ[Documentation and Record Keeping\nJoyride Fleet Management Dashboard]
+    NodeJ --> DecF{Documentation completeness above 90 percent?}
+    DecF -- No --> UPDATE[Update missing documents\nJoyride Fleet Management Dashboard]
+    UPDATE --> NodeJ
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style CLEANUP fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RETRY fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RESOLVE fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ENCRYPTAGAIN fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style UPDATE fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

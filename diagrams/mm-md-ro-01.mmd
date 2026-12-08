@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    Start([Start]) --> ReqRec[User Request Reception\nAlpha ML Platform]
+    ReqRec --> InitRouteCalc[Initial Route Calculation\nAlpha Ride AlphaETA]
+    InitRouteCalc --> Dec1{Estimated travel time\nwithin acceptable range?}
+    Dec1 -- No --> Rej1([Reject])
+    Dec1 -- Yes --> RealTimeTraffic[Integrate Real-time Traffic Data\nGoogle Maps Platform]
+  end
+
+  subgraph P2[Phase 2: Availability Check]
+    RealTimeTraffic --> DriverAvailCheck[Driver/Courier Availability Check\nAlpha Ride H3]
+    DriverAvailCheck --> Dec2{Available drivers/couriers\nabove minimum threshold?}
+    Dec2 -- No --> Rej1
+    Dec2 -- Yes --> RouteOptimization[Route Optimization for Fleet\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: ETA Calculation and Navigation Data Preparation]
+    RouteOptimization --> ETACalc[ETA Calculation Post-Optimization\nAlpha Ride AlphaETA]
+    ETACalc --> NavDataPrep[Navigation Data Preparation\nAlpha ML Platform]
+    NavDataPrep --> Dec3{Navigation data completeness\nabove 90 percent?}
+    Dec3 -- No --> Rej1
+    Dec3 -- Yes --> NavDataDelivery[Navigation Data Delivery to User\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Feedback Collection and Integration]
+    NavDataDelivery --> UserFeedback[User Feedback Collection\nAlpha ML Platform]
+    UserFeedback --> FeedbackIntegration[Feedback Integration and Learning\nAlpha ML Platform Online Prediction Service]
+    FeedbackIntegration --> Dec4{Learning accuracy\nwithin tolerance band?}
+    Dec4 -- No --> Rej1
+    Dec4 -- Yes --> End([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Retries]
+    Rej1 --> RetryInitRouteCalc[Retry Initial Route Calculation\nAlpha Ride AlphaETA]
+    RetryInitRouteCalc --> Dec5{Initial route calculation\nsuccessful?}
+    Dec5 -- No --> Rej1
+    Dec5 -- Yes --> RealTimeTrafficRetry[Integrate Real-time Traffic Data\nGoogle Maps Platform]
+  end
+
+  subgraph P6[Phase 6: Post-Processing and Final Checks]
+    RealTimeTrafficRetry --> DriverAvailCheckRetry[Driver/Courier Availability Check\nAlpha Ride H3]
+    DriverAvailCheckRetry --> Dec6{Available drivers/couriers\nabove minimum threshold?}
+    Dec6 -- No --> Rej1
+    Dec6 -- Yes --> RouteOptimizationRetry[Route Optimization for Fleet\nJoyride Fleet Management Dashboard]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6

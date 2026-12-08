@@ -1,0 +1,33 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Application Submission]
+    Start([Start]) --> AppSub[Fleet Operations Manager submits provider application\nJoyride Fleet Management Dashboard]
+    AppSub --> TechAudit{Technical audit completed successfully?}
+    TechAudit -- No --> AppSub
+    TechAudit -- Yes --> NetIntPlan
+  end
+
+  subgraph P2[Phase 2: Network Integration Planning]
+    NetIntPlan[City Operations Lead performs network integration planning\nPopulus Mobility Manager] --> DeployCoord[Juicer / Fleet Charger coordinates deployment\nJoyride Fleet Management Dashboard]
+    DeployCoord --> TaskAssign{Task assignment completed successfully?}
+    TaskAssign -- No --> NetIntPlan
+    TaskAssign -- Yes --> ChargeExec
+  end
+
+  subgraph P3[Phase 3: Task Execution]
+    ChargeExec[Juicer / Fleet Charger executes charging task\nJoyride Fleet Management Dashboard] --> PayoutCalc[Fleet Operations Manager calculates task payout\nJoyride Fleet Management Dashboard]
+    PayoutCalc --> PayoutDisp{Payout disbursement completed successfully?}
+    PayoutDisp -- No --> ChargeExec
+    PayoutDisp -- Yes --> PerfMon
+  end
+
+  subgraph P4[Phase 4: Performance Monitoring]
+    PerfMon[Fleet Operations Manager monitors performance\nJoyride Fleet Management Dashboard] --> FeedbackLoop[Feedback loop and continuous improvement\nJoyride Fleet Management Dashboard]
+    FeedbackLoop --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style TechAudit fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TaskAssign fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PayoutDisp fill:#10b3c6,color:#fff,stroke:#10b3c6

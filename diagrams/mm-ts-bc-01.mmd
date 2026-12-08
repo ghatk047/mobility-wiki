@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiate Screening]
+    A([Start]) --> B[Initiate Background Check Request\nCheckr Checkr, Inc.]
+    B --> C{Background check cleared?}
+    C -- No --> D[Retry background check request\nCheckr Checkr, Inc.]
+    D --> B
+    C -- Yes --> E[Initiate Motor Vehicle Record MVR Check\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P2[Phase 2: Receive Results]
+    E --> F{MVR check cleared?}
+    F -- No --> G[Retry MVR check request\nCheckr Checkr, Inc.]
+    G --> E
+    F -- Yes --> H[Review Adjudication Reports\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P3[Phase 3: Notify and Update]
+    H --> I{Adjudication report reviewed?}
+    I -- No --> J[Retry adjudication review\nCheckr Checkr, Inc.]
+    J --> H
+    I -- Yes --> K[Notify Operator of Decision\nTwilio Twilio Inc.]
+  end
+
+  subgraph P4[Phase 4: Status Update]
+    K --> L{Operator notified?}
+    L -- No --> M[Retry notification\nTwilio Twilio Inc.]
+    M --> K
+    L -- Yes --> N[Update Operator Status\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P5[Phase 5: Log Incident]
+    N --> O{Status updated?}
+    O -- No --> P[Retry status update\nAlpha ML Platform Alpha Ride internal]
+    P --> N
+    O -- Yes --> Q[Log Incident if Rejected\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P6[Phase 6: Monitor Compliance]
+    Q --> R{Compliance monitored?}
+    R -- No --> S[Retry compliance monitoring\nRide Report Ride Report]
+    S --> Q
+    R -- Yes --> T[Enforce Compliance Actions\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

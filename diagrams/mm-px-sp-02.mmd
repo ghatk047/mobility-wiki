@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest supply and demand events\nGBFS feed and trip event stream] 
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence] --> B
+    C -- Yes --> D[Generate short-horizon forecast\nAlpha ML Platform online prediction]
+    D --> E{Forecast error within tolerance band?}
+    E -- No --> RETRAIN[Trigger retraining and\nfall back to baseline model] --> D
+    E -- Yes --> F[Publish positioning guidance\nto supply heat map]
+  end
+
+  subgraph P2[Phase 2: Price Calculation Lock Request]
+    F --> G[Price calculation and lock request\nAlpha ML Platform and Stripe Connect]
+    G --> H{Price lock confirmation received?}
+    H -- No --> I[Price lock resubmission\nStripe Connect] --> G
+    H -- Yes --> J[Incentive program evaluation\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Incentive Program Management]
+    J --> K{Projected utilisation above target?}
+    K -- No --> L[Adjust incentive parameters\nand resubmit] --> G
+    K -- Yes --> M[Incentive program deployment\nStripe Connect]
+    M --> N{Supply gap closed below 10 percent?}
+    N -- No --> O[Re-evaluate incentives and\nresubmit] --> J
+    N -- Yes --> P[Monitor price lock\nStripe Connect]
+  end
+
+  subgraph P4[Phase 4: Fare Quotation Communication]
+    P --> Q[Fare quotation communication\nTwilio]
+    Q --> R{Merchant accepted in time?}
+    R -- No --> S[Evaluate alternative channels\nand resubmit] --> Q
+    R -- Yes --> T[Price lock monitoring\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Surge Response Strategy Event Detection]
+    T --> U[Surge event detection\nAlpha ML Platform]
+    U --> V{Surge cap breached?}
+    V -- No --> W[Surge response strategy\nimplementation] --> X
+    V -- Yes --> Y[Adjust surge pricing\nand re-evaluate] --> U
+  end
+
+  subgraph P6[Phase 6: Strategy Validation End State]
+    X --> Z{Strategy generated and validated?}
+    Z -- No --> U
+    Z -- Yes --> A1([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

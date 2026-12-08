@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Extraction]
+    Start([Start]) --> Step1_1[Data Extraction from Financial Systems\nNetSuite]
+    Step1_1 --> Dec1_1{Extraction successful?}
+    Dec1_1 -- Yes --> Step1_2[Data Integration with Telemetry Systems\nSnowflake]
+    Dec1_1 -- No --> Exception1([Exception])
+    Step1_2 --> Dec1_2{Integration successful?}
+    Dec1_2 -- Yes --> Phase2Start([End of Phase 1])
+    Dec1_2 -- No --> Exception1
+  end
+
+  subgraph P2[Phase 2: Forecasting]
+    Phase2Start --> Step2_1[Cash Flow Forecasting\nDatabricks]
+    Step2_1 --> Dec2_1{Forecast within tolerance?}
+    Dec2_1 -- Yes --> Step2_2[Liquidity Risk Assessment\nNetSuite]
+    Dec2_1 -- No --> Retrain1[Retrain model and rerun forecast\nDatabricks]
+    Retrain1 --> Step2_1
+    Step2_2 --> Dec2_2{Risk within acceptable range?}
+    Dec2_2 -- Yes --> Phase3Start([End of Phase 2])
+    Dec2_2 -- No --> Exception2([Exception])
+  end
+
+  subgraph P3[Phase 3: Stress Testing]
+    Phase3Start --> Step3_1[Stress Testing\nDatabricks]
+    Step3_1 --> Dec3_1{Stress test results acceptable?}
+    Dec3_1 -- Yes --> Step3_2[Cash Position Rebalancing\nNetSuite]
+    Dec3_1 -- No --> Retrain2[Retrain model and rerun stress test\nDatabricks]
+    Retrain2 --> Step3_1
+    Step3_2 --> Dec3_2{Rebalancing successful?}
+    Dec3_2 -- Yes --> Phase4Start([End of Phase 3])
+    Dec3_2 -- No --> Exception2
+  end
+
+  subgraph P4[Phase 4: Reporting and Compliance]
+    Phase4Start --> Step4_1[Reporting to Stakeholders\nSalesforce]
+    Step4_1 --> Dec4_1{Report approved?}
+    Dec4_1 -- Yes --> Step4_2[Regulatory Compliance Review\nNetSuite]
+    Dec4_1 -- No --> Exception3([Exception])
+    Step4_2 --> Dec4_2{Compliance met?}
+    Dec4_2 -- Yes --> Phase5Start([End of Phase 4])
+    Dec4_2 -- No --> Exception3
+  end
+
+  subgraph P5[Phase 5: Action Plan]
+    Phase5Start --> Step5_1[Action Plan Development\nDatabricks]
+    Step5_1 --> Dec5_1{Plan feasible?}
+    Dec5_1 -- Yes --> Step5_2[Implementation and Monitoring\nNetSuite]
+    Dec5_1 -- No --> Exception4([Exception])
+    Step5_2 --> Dec5_2{Monitoring successful?}
+    Dec5_2 -- Yes --> End([End])
+    Dec5_2 -- No --> Exception4
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec1_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_2 fill:#10b3c6,color:#fff,stroke:#10b3c6

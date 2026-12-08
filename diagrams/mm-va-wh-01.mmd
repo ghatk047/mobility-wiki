@@ -1,0 +1,72 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Claim Submission]
+    A([Start]) --> B[Warranty Claim\nSubmission Zendesk]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Resubmit claim\nZendesk]
+    C -- Yes --> E[Validate claim\nSnowflake]
+    E --> F{Claim validation passed?\nwithin tolerance band?}
+    F -- No --> G[Revalidate claim\nSnowflake]
+    F -- Yes --> H[Notify supplier\nSalesforce]
+  end
+
+  subgraph P2[Phase 2: Supplier Notification and Part Availability Check]
+    H --> I{Supplier availability\ncleared above threshold?}
+    I -- No --> J[Check part\navailability Databricks]
+    J --> K{Part available?\nabove target?}
+    K -- No --> L[Recheck part\navailability Databricks]
+    K -- Yes --> M[Place order\nNetSuite]
+  end
+
+  subgraph P3[Phase 3: Order Placement and Shipment Tracking]
+    M --> N[Track shipment status\nApache Kafka]
+    N --> O{Shipment tracking complete?\nwithin tolerance band?}
+    O -- No --> P[Re-track shipment\nstatus Apache Kafka]
+    O -- Yes --> Q[Receive part\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Part Inspection and Repair/Replacement]
+    Q --> R{Part inspection passed?\nabove target?}
+    R -- No --> S[Inspection failure\nreport Joyride]
+    R -- Yes --> T[Plan repair or\nreplacement Joyride]
+    T --> U{Repair or replacement\ncompleted below threshold?}
+    U -- No --> V[Replan repair or\nreplacement Joyride]
+    U -- Yes --> W[Claim closure\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Claim Closure and Post-Closure Review]
+    W --> X{Claim closed above target?\nwithin tolerance band?}
+    X -- No --> Y[Reopen claim\nZendesk]
+    X -- Yes --> Z[Post-closure review\nWorkday HCM]
+    Z --> A1([End])
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    D --> A2([Reject])
+    G --> A2
+    L --> A2
+    S --> A2
+    V --> A2
+    Y --> A2
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6

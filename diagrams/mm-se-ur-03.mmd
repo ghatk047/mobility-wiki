@@ -1,0 +1,71 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest data\nPopulus Mobility Manager]
+    B --> C{Data ingestion complete?}
+    C -- Yes --> D[Impact assessment\nSnowflake]
+    C -- No --> E([Reject])
+    E --> B
+  end
+
+  subgraph P2[Phase 2: Impact Assessment]
+    D --> F{Assessment successful?}
+    F -- Yes --> G[Policy compliance review\nRide Report]
+    F -- No --> H([Hold])
+    H --> D
+  end
+
+  subgraph P3[Phase 3: Policy Compliance Review]
+    G --> I{Compliance met?}
+    I -- Yes --> J[Battery Circularity Assessment\nDatabricks]
+    I -- No --> K([Escalate])
+    K --> G
+  end
+
+  subgraph P4[Phase 4: Battery Circularity and Emissions Analysis]
+    J --> L{Circularity assessment complete?}
+    L -- Yes --> M[Emissions analysis\nSnowflake]
+    L -- No --> N([Reject])
+    N --> J
+    M --> O{Emissions within tolerance?}
+    O -- Yes --> P[Stakeholder engagement\nSalesforce]
+    O -- No --> Q([Hold])
+    Q --> M
+  end
+
+  subgraph P5[Phase 5: Stakeholder Engagement and Policy Update Preparation]
+    P --> R{Engagement successful?}
+    R -- Yes --> S[Policy update preparation\nPopulus Mobility Manager]
+    R -- No --> T([Reject])
+    T --> P
+  end
+
+  subgraph P6[Phase 6: Final Review and Implementation Plan]
+    S --> U{Update complete?}
+    U -- Yes --> V[Final review and approval\nWorkday HCM]
+    U -- No --> W([Hold])
+    W --> S
+    V --> X{Approval granted?}
+    X -- Yes --> Y[Implementation plan\nJoyride Fleet Management Dashboard]
+    X -- No --> Z([Reject])
+    Z --> V
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style K fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6

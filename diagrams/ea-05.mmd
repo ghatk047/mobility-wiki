@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph MERCHANT["👨‍💼 Merchant Integration"]
+    direction LR
+    ToastPOS["Toast POS\nOrder injection - Menu sync - Delivery API"]
+    SquarePOS["Square POS\nMenu/catalogue source of truth - Order integration"]
+    Olo["Olo\nDigital ordering middleware - Menu syndication"]
+  end
+
+  subgraph ORDER["🚚 Order Management"]
+    direction TB
+    AlphaDeliveryEU["Alpha Delivery Europe platform\nOrder dispatch - Rider management - Marketplace"]
+    DDADP["Alpha Autonomous Delivery Platform\nRouting - Scheduling - Coordination"]
+  end
+
+  subgraph AUTONOMOUS["🤖 Autonomous Delivery"]
+    direction LR
+    AlphaDeliveryDot["Alpha Delivery Dot\nRobotics - Navigation - Delivery"]
+    ServeRobots["Serve Robotics\nSidewalk delivery - Integration - Fleet management"]
+  end
+
+  subgraph DRONE["✈️ Drone Delivery"]
+    direction TB
+    AlphaDeliveryAir["Alpha Delivery Air\nDrone operations - Flight planning - Logistics"]
+  end
+
+  subgraph NOC["🖥 Operations Control"]
+    direction TB
+    DispatchAnalyst["Courier Dispatch Analyst\nOrder tracking - Route optimization - Fleet monitoring"]
+    SupportSpecialist["Courier Support Specialist\nIncident management - Training - Feedback loop"]
+  end
+
+  subgraph CONSUMER["🛍 Consumer Handoff"]
+    direction LR
+    MerchantOps["Merchant Operations Manager\nDelivery coordination - Customer service - Order fulfillment"]
+    MenuOps["Menu Operations Specialist\nInventory management - Menu updates - Supply chain"]
+  end
+
+  ToastPOS -->|"order data"| AlphaDeliveryEU
+  SquarePOS -->|"menu data"| Olo
+  Olo -->|"digital orders"| ToastPOS
+  AlphaDeliveryEU -->|"dispatch instructions"| DDADP
+  DDADP -->|"delivery tasks"| AlphaDeliveryDot
+  DDADP -->|"delivery tasks"| ServeRobots
+  DDADP -->|"drone missions"| AlphaDeliveryAir
+  AlphaDeliveryDot -->|"delivery status"| DispatchAnalyst
+  ServeRobots -->|"delivery status"| DispatchAnalyst
+  AlphaDeliveryAir -->|"flight data"| DispatchAnalyst
+  DispatchAnalyst -->|"support tickets"| SupportSpecialist
+  SupportSpecialist -->|"resolution updates"| DispatchAnalyst
+  DDADP -->|"order status"| MerchantOps
+  AlphaDeliveryEU -->|"order status"| MerchantOps
+  ToastPOS -->|"menu sync"| MenuOps
+
+  classDef merchant fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef order fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef autonomous fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef drone fill:#fde68a,stroke:#eab308,color:#9a6700
+  classDef noc fill:#d5e2dc,stroke:#05965b,color:#064e3b
+  classDef consumer fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+  classDef hero fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+
+  class ToastPOS,SquarePOS,Olo merchant
+  class AlphaDeliveryEU,DDADP order
+  class AlphaDeliveryDot,ServeRobots autonomous
+  class AlphaDeliveryAir drone
+  class DispatchAnalyst,SupportSpecialist noc
+  class MerchantOps,MenuOps consumer

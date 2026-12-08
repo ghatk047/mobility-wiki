@@ -1,0 +1,80 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Market Research and Compliance Assessment]
+    A([Start]) --> B[Conduct market research\nPopulus Mobility Manager]
+    B --> C{Market data completeness above 95 percent?}
+    C -- No --> BACKFILL1[Backfill missing data points\nand flag degraded confidence]
+    BACKFILL1 --> B
+    C -- Yes --> D[Perform compliance assessment\nPopulus Mobility Manager]
+    D --> E{Compliance check passed?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Submit for approval\nRegulatory Compliance Monitoring]
+  end
+
+  subgraph P2[Phase 2: Fleet Planning and Sourcing]
+    F --> G[Plan fleet size and mix\nStripe Connect, Checkr]
+    G --> H{Fleet plan approved?}
+    H -- No --> Rej1
+    H -- Yes --> I[Solicit sourcing proposals\nPartnerships Manager]
+    I --> J{Proposals received within deadline?}
+    J -- No --> Rej1
+    J -- Yes --> K[Select preferred supplier\nStripe Connect, Checkr]
+  end
+
+  subgraph P3[Phase 3: Driver Onboarding and Training]
+    K --> L[Initiate driver onboarding\nTwilio, Checkr]
+    L --> M{Driver onboarding complete?}
+    M -- No --> L
+    M -- Yes --> N[Conduct training sessions\nTwilio, Checkr]
+    N --> O{Training completed successfully?}
+    O -- No --> N
+    O -- Yes --> P[Assign drivers to fleet\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Marketing Campaign Launch]
+    P --> Q[Create marketing campaign\nSalesforce, Databricks]
+    Q --> R{Campaign launch approved?}
+    R -- No --> Rej1
+    R -- Yes --> S[Launch campaign\nSalesforce, Databricks]
+    S --> T{Performance meets targets within first month?}
+    T -- No --> U[Adjust campaign strategy\nSalesforce, Databricks]
+    U --> S
+    T -- Yes --> V[Monitor campaign performance\nDatabricks]
+  end
+
+  subgraph P5[Phase 5: Supply Seeding and Initial Operations]
+    V --> W[Deploy initial fleet\nJoyride Fleet Management Dashboard, Apache Kafka]
+    W --> X{Fleet deployment successful?}
+    X -- No --> Rej1
+    X -- Yes --> Y[Begin supply seeding operations\nJoyride Fleet Management Dashboard]
+    Y --> Z{Supply meets demand within first week?}
+    Z -- No --> AA[Adjust supply strategy\nJoyride Fleet Management Dashboard, Apache Kafka]
+    AA --> Y
+    Z -- Yes --> AB[Monitor initial operations\nApache Kafka]
+  end
+
+  subgraph P6[Phase 6: Customer Feedback Loop and Optimization]
+    AB --> AC[Collect customer feedback\nZendesk]
+    AC --> AD{Feedback received within expected timeframe?}
+    AD -- No --> Rej1
+    AD -- Yes --> AE[Analyze feedback and optimize operations\nSnowflake]
+    AE --> AF{Optimization successful?}
+    AF -- No --> AE
+    AF -- Yes --> AG([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AG fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AF fill:#10b3c6,color:#fff,stroke:#10b3c6

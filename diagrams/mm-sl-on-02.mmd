@@ -1,0 +1,42 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Document Collection]
+    A([Start]) --> B[Document Upload\nStripe Connect]
+    B --> C{Data ingestion successful?\n95 percent completeness?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence] --> B
+    C -- Yes --> E[OCR Document Processing\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Background Check Submission and Review]
+    E --> F[Background Check Submission\nCheckr Checkr, Inc.]
+    F --> G{Background check cleared?\nwithin tolerance band?}
+    G -- No --> H[Escalate to legal team\nCheckr Checkr, Inc.] --> F
+    G -- Yes --> I[Background Check Result Review\nWorker Classification Counsel] --> J{Projected utilisation above target?} --> K[Onboarding Completion\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Permit Compliance and Expiry Tracking]
+    B --> L[Permit Compliance Check\nRide Report Ride Report]
+    L --> M{All clearances received?\nwithin compliance period?}
+    M -- No --> N[Hold onboarding process\nJoyride Fleet Management Dashboard] --> K
+    M -- Yes --> O[Expiry Date Tracking\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Document Renewal and Verification]
+    E --> P[Document Renewal Reminder\nTwilio Twilio Inc.]
+    P --> Q{Supply gap closed below 10 percent?\nrenewal submitted?}
+    Q -- No --> R[Document Renewal Submission\nStripe Connect] --> K
+    Q -- Yes --> S[Final Verification Check\nAlpha ML Platform] --> T{Projected utilisation above target?} --> U[Onboarding Completion\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Onboarding and Compliance]
+    K --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trip Detection]
+    A([Start]) --> B[Trip completion detected\nApache Kafka]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Earnings calculation\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Earnings Calculation and Ledger Preparation]
+    D --> E{Projected utilisation\nabove target?}
+    E -- No --> F[Trip data incomplete, reprocess\nApache Kafka]
+    E -- Yes --> G[Ledger posting preparation\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Ledger Posting and Tax Reporting]
+    G --> H{Supply gap closed\nbelow 10 percent?}
+    H -- No --> G
+    H -- Yes --> I[Ledger posting execution\nStripe Connect]
+    I --> J{Submission successful?\nwithin tolerance band?}
+    J -- No --> K[Re-post ledger entry\nDatabricks]
+    J -- Yes --> L[Tax reporting preparation\nWorkday HCM]
+  end
+
+  subgraph P4[Phase 4: Tax Reporting and Audit]
+    L --> M{Tax report generated\ncorrectly?}
+    M -- No --> N[Tax data incomplete, reprocess\nDatabricks]
+    M -- Yes --> O[Tax reporting submission\nNetSuite]
+    O --> P{Submission successful?\nwithin tolerance band?}
+    P -- No --> L
+    P -- Yes --> Q[Audit trail generation\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Audit and Exception Handling]
+    Q --> R{Audit trail reviewed\ncleared or approved?}
+    R -- No --> S[Audit trail re-review\nDatabricks]
+    R -- Yes --> T[Exception handling\nZendesk]
+    T --> U{Exception resolved?\nwithin tolerance band?}
+    U -- No --> T
+    U -- Yes --> V([End])
+  end
+
+  subgraph P6[Phase 6: Final Resolution and Closure]
+    V --> W([Final review and confirmation\nStripe Connect])
+    W --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Reception]
+    A([Start]) --> B[Order Reception\nFAA Part 107]
+    B --> C{Order meets weight and size limits?}
+    C -- No --> D[Reject order\nOperator-internal fleet orchestration platforms]
+    C -- Yes --> E[Weight and Size Validation\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P2[Phase 2: Contents Screening]
+    E --> F{Contents comply with regulations?}
+    F -- No --> D
+    F -- Yes --> G[Regulatory Compliance Check\nFAA Part 107]
+  end
+
+  subgraph P3[Phase 3: UTM Integration]
+    G --> H{UTM integration successful?}
+    H -- No --> I[Escalate to UAS Service Supplier\nASTM F3548-21]
+    I --> J[Reattempt UTM Integration\nASTM F3548-21]
+    J --> H
+    H -- Yes --> K[Package Loading\nAlpha Drone Platform 2 P2]
+  end
+
+  subgraph P4[Phase 4: Handoff and Delivery]
+    K --> L{Loading successful?}
+    L -- No --> I
+    L -- Yes --> M[Handoff to Drone\nAlpha Drone Platform 2 P2]
+    M --> N{Handoff confirmed?}
+    N -- No --> I
+    N -- Yes --> O[Delivery Execution\nFAA Part 107]
+  end
+
+  subgraph P5[Phase 5: Post-Delivery Review]
+    O --> P{Delivery successful?}
+    P -- No --> I
+    P -- Yes --> Q[Post-Delivery Review\nOperator-internal fleet orchestration platforms]
+    Q --> R{Review complete and approved?}
+    R -- No --> I
+    R -- Yes --> S([End])
+  end
+
+  subgraph P6[Phase 6: Feedback Loop]
+    Q --> T[Feedback Loop\nOperator-internal fleet orchestration platforms]
+    T --> U{Feedback received and acted upon?}
+    U -- No --> I
+    U -- Yes --> V[Update policies and procedures\nOperator-internal fleet orchestration platforms]
+    V --> W[Re-evaluate order eligibility\nOperator-internal fleet orchestration platforms]
+    W --> C
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style I fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

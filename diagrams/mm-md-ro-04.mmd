@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Traffic Incident Detection]
+    A([Start]) --> B[Traffic Incident Detection\nOpenStreetMap OSM Foundation]
+    B --> C{Incident severity above\nthreshold?}
+    C -- No --> B
+    C -- Yes --> D[Incident Data Ingestion\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P2[Phase 2: Dynamic Rerouting Calculation]
+    D --> E[Dynamic Rerouting Calculation\nAlpha Ride AlphaETA Alpha Ride internal]
+    E --> F{Rerouting feasibility above\n80 percent?}
+    F -- No --> G[Adjust rerouting parameters\nand retry]
+    G --> E
+    F -- Yes --> H[Route Update Notification\nAlpha Ride H3 Alpha Ride open source]
+  end
+
+  subgraph P3[Phase 3: Vehicle Rebalancing and Courier Assignment]
+    H --> I[Vehicle Rebalancing for Micromobility\nJoyride Fleet Management Dashboard Joyride]
+    I --> J{Rebalancing effectiveness above\n90 percent?}
+    J -- No --> K[Adjust rebalancing strategy\nand retry]
+    K --> I
+    J -- Yes --> L[Courier Assignment for Last Mile Delivery\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+  end
+
+  subgraph P4[Phase 4: Remote Assistance and Reporting]
+    L --> M[Remote Assistance for Autonomous Ride-Hail\nProduction AV software stack perception, prediction, planning, control]
+    M --> N{Assistance effectiveness above\n85 percent?}
+    N -- No --> O[Adjust assistance strategy\nand retry]
+    O --> M
+    N -- Yes --> P[Incident Data Reporting to Authorities\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+  end
+
+  subgraph P5[Phase 5: Incident Impact Analysis and System Recovery]
+    P --> Q[Incident Impact Analysis\nAlpha ML Platform Alpha Ride internal]
+    Q --> R{Impact below\nacceptable threshold?}
+    R -- No --> S[Adjust recovery strategy\nand retry]
+    S --> Q
+    R -- Yes --> T[System Recovery and Normalization\nAlpha Ride AlphaETA Alpha Ride internal]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    T --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

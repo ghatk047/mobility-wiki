@@ -3,34 +3,34 @@ flowchart TB
 
   subgraph DEMAND["📈 Demand Signal"]
     direction LR
-    UberApp["Uber App\nUser request - Location data"]
-    LyftApp["Lyft App\nUser request - Location data"]
-    DoorDashApp["DoorDash App\nOrder placement - User location"]
-    BoltApp["Bolt App\nRide-hail request - Scooter rental"]
+    AlphaRideApp["Alpha Ride App\nUser request - Location data"]
+    AlphaRidePartnerApp["Alpha Ride Partner App\nUser request - Location data"]
+    AlphaDeliveryApp["Alpha Delivery App\nOrder placement - User location"]
+    AlphaMobilityApp["Alpha Mobility App\nRide-hail request - Scooter rental"]
   end
 
   subgraph SUPPLY["🚚 Supply Positioning"]
     direction TB
-    UberMichelangelo["Uber Michelangelo\nML platform - Active projects"]
-    LyftAVStrategy["Lyft AV Strategy\nPartnership management - Fleet expansion"]
-    WaymoAVDeployment["Waymo LLC\nFreeway operations - City deployments"]
-    DoorDashAutonomy["DoorDash Autonomous Delivery Platform\nRobotics orchestration - Drone delivery"]
+    AlphaRideAlphaML["Alpha ML Platform\nML platform - Active projects"]
+    AlphaRidePartnerAVStrategy["Alpha Ride Partner AV Strategy\nPartnership management - Fleet expansion"]
+    AlphaAVAVDeployment["Alpha AV LLC\nFreeway operations - City deployments"]
+    AlphaDeliveryAutonomy["Alpha Autonomous Delivery Platform\nRobotics orchestration - Drone delivery"]
   end
 
   subgraph MATCHING["👥 Matching and Assignment"]
     direction TB
-    UberDeepETA["Uber DeepETA\nETA residual model - Routing optimization"]
-    LyftDispatch["Lyft Dispatch\nAlgorithmic matching - Driver assignment"]
-    DoorDashRouting["DoorDash Autonomous Delivery Platform\nOrder routing - Fleet management"]
-    BoltMatching["Bolt Technology OÜ\nRide-hail matching - Scooter availability"]
+    AlphaRideAlphaETA["Alpha Ride AlphaETA\nETA residual model - Routing optimization"]
+    AlphaRidePartnerDispatch["Alpha Ride Partner Dispatch\nAlgorithmic matching - Driver assignment"]
+    AlphaDeliveryRouting["Alpha Autonomous Delivery Platform\nOrder routing - Fleet management"]
+    AlphaMobilityMatching["Alpha Mobility Technology OÜ\nRide-hail matching - Scooter availability"]
   end
 
   subgraph ROUTING["🛣️ Routing and Navigation"]
     direction TB
     OpenStreetMap["OpenStreetMap\nBase map data - Geocoding"]
     GoogleMapsPlatform["Google Maps Platform\nRouting - Traffic feeds"]
-    UberH3["Uber H3\nHexagonal hierarchical geospatial index"]
-    DoorDashDot["DoorDash Dot\nAutonomous robot navigation"]
+    AlphaRideH3["Alpha Ride H3\nHexagonal hierarchical geospatial index"]
+    AlphaDeliveryDot["Alpha Delivery Dot\nAutonomous robot navigation"]
   end
 
   subgraph PAYMENTS["💳 Payments and Settlements"]
@@ -52,14 +52,14 @@ flowchart TB
     direction TB
     Checkr["Checkr Checkr, Inc.\nBackground check API - MVR screening"]
     JoyrideDashboard["Joyride Fleet Management Dashboard\nOperator-side fleet control"]
-    BoltInHouseEbike["Bolt in-house e-bike platform\nVertically-integrated vehicle design"]
-    WaymoSimulationCity["Simulation City Waymo\nHigher-fidelity successor to Carcraft"]
+    AlphaMobilityInHouseEbike["Alpha Mobility in-house e-bike platform\nVertically-integrated vehicle design"]
+    AlphaAVSimulationCity["Simulation City Alpha AV\nHigher-fidelity successor to AlphaSim"]
   end
 
-  UberApp -->|"user request"| SUPPLY
-  LyftApp -->|"user request"| SUPPLY
-  DoorDashApp -->|"order placement"| SUPPLY
-  BoltApp -->|"ride-hail request"| SUPPLY
+  AlphaRideApp -->|"user request"| SUPPLY
+  AlphaRidePartnerApp -->|"user request"| SUPPLY
+  AlphaDeliveryApp -->|"order placement"| SUPPLY
+  AlphaMobilityApp -->|"ride-hail request"| SUPPLY
 
   SUPPLY -->|"supply data"| MATCHING
   MATCHING -->|"match results"| ROUTING
@@ -78,13 +78,13 @@ flowchart TB
   classDef compliance fill:#fee2e2,stroke:#ef4444,color:#dc2626
   classDef operations fill:#f8fafc,stroke:#94a3b8,color:#64748b
 
-  class UberApp,LyftApp,DoorDashApp,BoltApp demand
-  class UberMichelangelo,LyftAVStrategy,WaymoAVDeployment,DoorDashAutonomy supply
-  class UberDeepETA,LyftDispatch,DoorDashRouting,BoltMatching matching
-  class OpenStreetMap,GoogleMapsPlatform,UberH3,DoorDashDot routing
+  class AlphaRideApp,AlphaRidePartnerApp,AlphaDeliveryApp,AlphaMobilityApp demand
+  class AlphaRideAlphaML,AlphaRidePartnerAVStrategy,AlphaAVAVDeployment,AlphaDeliveryAutonomy supply
+  class AlphaRideAlphaETA,AlphaRidePartnerDispatch,AlphaDeliveryRouting,AlphaMobilityMatching matching
+  class OpenStreetMap,GoogleMapsPlatform,AlphaRideH3,AlphaDeliveryDot routing
   class StripeConnect,Braintree,Twilio payments
   class MDS20,GBFS,RideReport,Lacuna compliance
-  class Checkr,JoyrideDashboard,BoltInHouseEbike,WaymoSimulationCity operations
+  class Checkr,JoyrideDashboard,AlphaMobilityInHouseEbike,AlphaAVSimulationCity operations
 
   classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
-  class WaymoAVDeployment,LyftAVStrategy sparse
+  class AlphaAVAVDeployment,AlphaRidePartnerAVStrategy sparse

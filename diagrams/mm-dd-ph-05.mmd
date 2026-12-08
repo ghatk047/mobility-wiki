@@ -1,0 +1,66 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    Start([Start]) --> IDelivery[Identify Failed Delivery\nAlpha Drone Platform 2 P2]
+    IDelivery --> DFail{Delivery failure identified?}
+    DFail -- No --> Exception1([Exception])
+    DFail -- Yes --> NCust[Notify Customer Service\nCustomer service platform]
+    NCust --> CustNotified{Notification acknowledged?}
+    CustNotified -- No --> NCust
+    CustNotified -- Yes --> AssessFeasibility
+  end
+
+  subgraph P2[Phase 2: Feasibility Assessment]
+    AssessFeasibility[Assess Retrieval Feasibility\nFAA Part 107 FAA] --> FAssessment{Feasibility assessment complete?}
+    FAssessment -- No --> Exception1
+    FAssessment -- Yes --> BVLOSWaiver
+  end
+
+  subgraph P3[Phase 3: Waiver Request]
+    BVLOSWaiver[Request BVLOS Waiver if Necessary\nFAA Part 107 FAA] --> WResult{BVLOS waiver approved?}
+    WResult -- No --> Exception2([Escalate])
+    WResult -- Yes --> InitiateRetrieval
+  end
+
+  subgraph P4[Phase 4: Retrieval Operation]
+    InitiateRetrieval[Initiate Retrieval Operation\nAlpha Drone Platform 2 P2] --> ROperation{Retrieval operation successful?}
+    ROperation -- No --> Exception3([Suspend])
+    ROperation -- Yes --> MonitorRetrieval
+  end
+
+  subgraph P5[Phase 5: Delivery and Redress]
+    MonitorRetrieval[Monitor Retrieval Operation\nAlpha Drone Platform 2 P2] --> MResult{Monitoring complete?}
+    MResult -- No --> MonitorRetrieval
+    MResult -- Yes --> DeliverPackage
+  end
+
+  subgraph P6[Phase 6: Record and Review]
+    DeliverPackage[Deliver Package to Customer\nAlpha Drone Platform 2 P2] --> DeliveryComplete{Delivery successful?}
+    DeliveryComplete -- No --> Exception3
+    DeliveryComplete -- Yes --> NotifyRedress
+  end
+
+  NotifyRedress[Notify Customer of Redress\nCustomer service platform] --> RedressNotified{Notification acknowledged?}
+  RedressNotified -- No --> NotifyRedress
+  RedressNotified -- Yes --> UpdateRecords
+  UpdateRecords[Update Internal Records\nOperator-internal fleet orchestration platforms] --> UResult{Update complete?}
+  UResult -- No --> Exception1
+  UResult -- Yes --> ReviewProcess
+  ReviewProcess[Review and Improve Process\nOperator-internal fleet orchestration platforms] --> RResult{Improvements identified?}
+  RResult -- No --> End([End])
+  RResult -- Yes --> AssessFeasibility
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DFail fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FAssessment fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style WResult fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ROperation fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MResult fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DeliveryComplete fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RedressNotified fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UResult fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RResult fill:#10b3c6,color:#fff,stroke:#10b3c6

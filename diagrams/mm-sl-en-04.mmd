@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    Start([Start]) --> NodeA[Ingest data\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeA --> DecA{Feed completeness above 95 percent?}
+    DecA -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL --> NodeA
+    DecA -- Yes --> NodeB[Quality check\nStripe Connect, Braintree]
+  end
+
+  subgraph P2[Phase 2: Quality Check]
+    NodeB --> DecB{Compliance issues detected?}
+    DecB -- No --> NodeC[Acceptance rate calculation\nAlpha Ride H3, Google Maps Platform]
+    DecB -- Yes --> Exception1([Reject])
+  end
+
+  subgraph P3[Phase 3: Acceptance Rate Calculation]
+    NodeC --> DecC{Projected utilisation above target?}
+    DecC -- No --> NodeD[Completion rate calculation\nCheckr, Twilio]
+    DecC -- Yes --> NodeE[Anomaly detection\nAlpha ML Platform Online Prediction Service, Hot-index updater / map-matching service]
+  end
+
+  subgraph P4[Phase 4: Completion Rate Calculation]
+    NodeD --> DecD{Forecast error within tolerance band?}
+    DecD -- No --> RETRAIN[Trigger retraining and fall back to baseline model\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    RETRAIN --> NodeD
+    DecD -- Yes --> NodeF[Compliance monitoring\nOpenStreetMap, Mobility Data Specification MDS]
+  end
+
+  subgraph P5[Phase 5: Anomaly Detection]
+    NodeE --> DecE{Disengagement triggered?}
+    DecE -- No --> NodeG[Reporting\nJoyride Fleet Management Dashboard, Serve Robotics]
+    DecE -- Yes --> Exception2([Hold])
+  end
+
+  subgraph P6[Phase 6: Reporting and Feedback Loop]
+    NodeF --> DecF{Conformity finding raised?}
+    DecF -- No --> NodeH[Action plan implementation\nStripe Connect, Braintree]
+    DecF -- Yes --> NodeI[Review and adjust\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeH --> DecG{Supply gap closed below 10 percent?}
+    DecG -- No --> NodeJ[Feedback loop\nAlpha Mobility in-house e-bike platform, Alpha Mobility AI-equipped e-scooter]
+    DecG -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

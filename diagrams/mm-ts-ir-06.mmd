@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Detection]
+    A([Start]) --> B[Monitor for safety incidents\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    B --> C{Incident detected?}
+    C -- No --> B
+    C -- Yes --> D[Report incident to Trust and Safety Manager\nCheckr, Braintree]
+  end
+
+  subgraph P2[Phase 2: Initial Assessment]
+    D --> E[Initial assessment of incident\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    E --> F{Severity level above threshold?}
+    F -- No --> Hold1([Hold])
+    F -- Yes --> G[Initiate investigation\nStripe Connect, Twilio]
+  end
+
+  subgraph P3[Phase 3: Investigation Initiation]
+    G --> H[Assign investigator from Special Investigations Unit\nStripe Connect, Twilio]
+    H --> I{Investigation initiated?}
+    I -- No --> Hold1
+    I -- Yes --> J[Collect relevant data\nHot-index updater / map-matching service, Joyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Data Collection]
+    J --> K{Data completeness above 95 percent?}
+    K -- No --> BACKFILL[Backfill missing data from previous records\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    BACKFILL --> J
+    K -- Yes --> L[Analyze collected data\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Analysis and Reporting]
+    L --> M{Analysis complete?}
+    M -- No --> Hold1
+    M -- Yes --> N[Prepare incident report\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Review and Approval]
+    N --> O[Review incident report by Legal Counsel and Compliance Officer\nStripe Connect, Twilio]
+    O --> P{Report approved?}
+    P -- No --> Hold1
+    P -- Yes --> Q[Notify stakeholders of incident and resolution plan\nTwilio, Stripe Connect]
+  end
+
+  subgraph P7[Phase 7: Incident Response Execution]
+    Q --> R[Execute response plan\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    R --> S{Response executed successfully?}
+    S -- No --> Hold1
+    S -- Yes --> T[Conduct post-incident review\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P8[Phase 8: Continuous Improvement Planning]
+    T --> U{Review complete?}
+    U -- No --> Hold1
+    U -- Yes --> V[Develop continuous improvement plan\nStripe Connect, Twilio]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

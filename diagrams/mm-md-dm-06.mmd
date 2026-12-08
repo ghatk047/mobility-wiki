@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Demand Forecasting]
+    A([Start]) --> B[Demand Forecasting Initialization\nAlpha ML Platform]
+    B --> C{Forecast accuracy within tolerance?}
+    C -- Yes --> D[Supply Assessment\nAlpha Ride H3]
+    C -- No --> E[Adjust forecasting parameters\nAlpha ML Platform]
+    E --> B
+  end
+
+  subgraph P2[Phase 2: Supply Assessment]
+    D --> F{Supply meets demand?}
+    F -- Yes --> G[Cross-Modal Substitution Planning\nAlpha ML Platform]
+    F -- No --> H[Rebalance supply\nAlpha Ride H3]
+    H --> D
+  end
+
+  subgraph P3[Phase 3: Substitution Planning]
+    G --> I{Substitution plan viable?}
+    I -- Yes --> J[Substitution Execution\nAlpha Ride AlphaETA]
+    I -- No --> K[Adjust substitution criteria\nAlpha ML Platform]
+    K --> G
+  end
+
+  subgraph P4[Phase 4: Execution and Monitoring]
+    J --> L{Execution successful?}
+    L -- Yes --> M[Monitor and Adjust Supply\nAlpha ML Platform]
+    L -- No --> N[Re-execute substitution plan\nAlpha Ride AlphaETA]
+    N --> J
+  end
+
+  subgraph P5[Phase 5: Feedback Loop]
+    M --> O{Supply adjustments effective?}
+    O -- Yes --> P[Feedback Loop Integration\nAlpha ML Platform]
+    O -- No --> Q[Adjust monitoring parameters\nAlpha ML Platform]
+    Q --> M
+  end
+
+  subgraph P6[Phase 6: Compliance and Review]
+    P --> R[Regulatory Compliance Check\nRide Report]
+    R --> S{Compliance met?}
+    S -- Yes --> T[Safety Monitoring\nCA DMV Autonomous Vehicle Disengagement Report]
+    S -- No --> U[Escalate to compliance team\nAlpha ML Platform]
+    T --> V{Safety standards met?}
+    V -- Yes --> W[Performance Review\nAlpha ML Platform]
+    V -- No --> X[Adjust safety protocols\nCA DMV Autonomous Vehicle Disengagement Report]
+    X --> T
+  end
+
+  subgraph P7[Phase 7: Continuous Improvement]
+    W --> Y{Performance meets targets?}
+    Y -- Yes --> Z([End])
+    Y -- No --> AA[Continuous Improvement Planning\nAlpha ML Platform]
+    AA --> W
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

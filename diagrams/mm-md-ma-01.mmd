@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Receive Rider Request\nAlpha ML Platform]
+    B --> C{Data ingestion successful?\n95 percent threshold}
+    C -- No --> D[Backfill Data\nAlpha ML Platform]
+    C -- Yes --> E[Estimate ETA\nAlpha Ride AlphaETA]
+    E --> F{Forecast validation passed?\nTolerance band within 10%}
+    F -- No --> G[Retrain Forecast Model\nAlpha ML Platform]
+    F -- Yes --> H[Match Rider to Driver/Vehicle\nAlpha ML Platform]
+    H --> I{Strategy generated?\nProjected utilisation above target?}
+    I -- No --> J[Rebalance Fleet\nAlpha ML Platform]
+    I -- Yes --> K[Generate Dispatch Offer\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Assignment and Notification]
+    K --> L[Notify Rider of Assignment\nTwilio]
+    L --> M{Supply gap closed?\nBelow 10% threshold}
+    M -- No --> N[Rebalance Fleet\nAlpha ML Platform]
+    M -- Yes --> O[Notify Driver of Assignment\nTwilio]
+  end
+
+  subgraph P3[Phase 3: Rider Acceptance and Pickup ETA Update]
+    O --> P{Driver accepts assignment?\nDispatch algorithm approved}
+    P -- No --> Q[Handle Driver Rejection\nAlpha ML Platform]
+    P -- Yes --> R[Update Pickup ETA\nAlpha Ride AlphaETA]
+    R --> S[Monitor Driver Utilization\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Final Dispatch and Confirmation]
+    S --> T{Supply cap exceeded?\nAbove threshold}
+    T -- No --> U[Finalize Dispatch\nStripe Connect]
+    T -- Yes --> V[Handle Overcapacity\nAlpha ML Platform]
+    U --> W[Confirm Rider Assignment\nTwilio]
+    W --> X{Standards met?\nCompliance check passed?}
+    X -- No --> Y[Reassign Rider\nAlpha ML Platform]
+    X -- Yes --> Z([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Escalation]
+    J -- No --> I
+    Q -- No --> R
+    V -- No --> U
+    Y -- No --> X
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

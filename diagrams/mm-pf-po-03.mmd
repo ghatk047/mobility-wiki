@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Transaction Completion]
+    Start([Start]) --> NodeA[Transaction Completion Detection\nApache Kafka]
+    NodeA --> DecA{Transaction value above threshold?}
+    DecA -- Yes --> NodeB[Payout Calculation\nSnowflake]
+    DecA -- No --> Exception1([Reject])
+    NodeB --> DecB{Payout amount within tolerance?}
+    DecB -- Yes --> NodeC[Payment Authorization\nStripe Connect]
+    DecB -- No --> NodeA
+  end
+
+  subgraph P2[Phase 2: Payment Processing]
+    NodeC --> DecC{Authorization approved?}
+    DecC -- Yes --> NodeD[Payout Dispatch\nStripe Connect]
+    DecC -- No --> Exception1
+    NodeD --> NodeE[Payment Processing\nBraintree]
+    NodeE --> DecE{Payment processed successfully?}
+    DecE -- Yes --> NodeF[Payout Confirmation\nStripe Connect]
+    DecE -- No --> NodeC
+  end
+
+  subgraph P3[Phase 3: Tax Reporting]
+    NodeF --> NodeG[Tax Reporting Preparation\nWorkday HCM]
+    NodeG --> DecG{Tax report completeness above 90 percent?}
+    DecG -- Yes --> NodeH[Tax Reporting Submission\nWorkday HCM]
+    DecG -- No --> NodeG
+    NodeH --> DecH{Submission approved?}
+    DecH -- Yes --> NodeI[Audit Trail Generation\nSnowflake]
+    DecH -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Audit Review]
+    NodeI --> DecI{Audit trail integrity met?}
+    DecI -- Yes --> NodeJ[Audit Trail Review\nSnowflake]
+    DecI -- No --> NodeG
+    NodeJ --> DecJ{Review cleared?}
+    DecJ -- Yes --> End([End])
+    DecJ -- No --> Exception1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

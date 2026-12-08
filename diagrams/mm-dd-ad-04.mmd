@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    Start([Start]) --> DetectA[Detect Crewed Aircraft\nAlpha Drone Platform 2, Amazon MK30]
+    DetectA --> ReportA{Detected aircraft within\nsafety threshold?}
+    ReportA -- No --> Exception1([Exception])
+    ReportA -- Yes --> ReportB[Report Encounter to Airspace Coordinator\nFAA Part 107, FAA Part 135]
+  end
+
+  subgraph P2[Phase 2: Analysis]
+    ReportB --> AnalyzeA[Analyze Encounter Data\nFAA Part 108 proposed, ASTM F3548-21]
+    AnalyzeA --> DecideA{Data analysis complete?\nThreshold met?}
+    DecideA -- No --> AnalyzeA
+    DecideA -- Yes --> CourseA[Determine Course of Action\nUAS Service Supplier USS]
+  end
+
+  subgraph P3[Phase 3: Implementation]
+    CourseA --> ImplementA[Implement Course of Action\nOperator-internal fleet orchestration platforms]
+    ImplementA --> MonitorA{Action implemented?\nThreshold met?}
+    MonitorA -- No --> ImplementA
+    MonitorA -- Yes --> UpdateA[Update Regulatory Compliance System\nFAA Part 108 proposed, ASTM F3548-21]
+  end
+
+  subgraph P4[Phase 4: Review and Improvement]
+    UpdateA --> ReviewA[Review and Improve Procedures\nOperator-internal fleet orchestration platforms]
+    ReviewA --> DecideB{Improvement plan complete?\nThreshold met?}
+    DecideB -- No --> ReviewA
+    DecideB -- Yes --> ReportC[Report to Stakeholders\nFAA Part 107, FAA Part 135]
+  end
+
+  subgraph P5[Phase 5: Case Closure]
+    ReportC --> CloseA[Close Encounter Case\nUAS Service Supplier USS]
+    CloseA --> DecideC{Case closed?\nThreshold met?}
+    DecideC -- No --> CloseA
+    DecideC -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecideA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecideB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecideC fill:#10b3c6,color:#fff,stroke:#10b3c6

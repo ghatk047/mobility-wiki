@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Objective Setting]
+    A([Start]) --> B[Define Creative Testing Objectives\nSalesforce]
+    B --> C{Objectives defined above target?}
+    C -- Yes --> D[Develop Creative Concepts\nDatabricks]
+    C -- No --> E(Exception)
+  end
+
+  subgraph P2[Phase 2: Testing and Analysis]
+    D --> F[Conduct A/B Testing\nSnowflake]
+    F --> G{Test results analyzed within tolerance band?}
+    G -- Yes --> H[Analyze Test Results\nDatabricks]
+    G -- No --> E
+    H --> I[Deploy Optimized Creatives\nStripe Connect]
+    I --> J{Projected utilisation above target?}
+    J -- Yes --> K[Monitor Campaign Performance\nSnowflake]
+    J -- No --> L(Adjust Creative Strategies)
+  end
+
+  subgraph P3[Phase 3: Strategy Adjustment]
+    L --> M[Generate Adjusted Strategies\nSalesforce]
+    M --> N{Supply gap closed below 10 percent?}
+    N -- Yes --> O[Implement Adjustments\nDatabricks]
+    N -- No --> P(Exception)
+  end
+
+  subgraph P4[Phase 4: Performance Monitoring and Optimization]
+    K --> Q[Evaluate Long-Term Impact\nSnowflake]
+    Q --> R{Long-term impact met?}
+    R -- Yes --> S[Optimize Landing Experience\nJoyride Fleet Management Dashboard]
+    R -- No --> T(Adjust Creative Strategies)
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Escalation]
+    E --> U([Exception])
+    P --> V([Exception])
+    T --> W([Exception])
+    S --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+
+  C -- No --> B
+  J -- No --> I
+  N -- No --> M
+  R -- No --> Q

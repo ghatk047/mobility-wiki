@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection Initiation]
+    Start([Start]) --> InitData[Initiate data collection\nPopulus Mobility Manager]
+    InitData --> Ingestion[Real-time data ingestion\nPopulus Mobility Manager]
+    Ingestion --> QualIngest{Feed completeness above 95 percent?}
+    QualIngest -- No --> Backfill[Backfill from last known state\nand flag degraded confidence]
+    Backfill --> Ingestion
+    QualIngest -- Yes --> NextStep1([Next Step])
+  end
+
+  subgraph P2[Phase 2: Energy Consumption Analysis]
+    NextStep1 --> AnalyzeEnergy[Perform energy consumption analysis\nSnowflake]
+    AnalyzeEnergy --> CheckConsumption{Projected utilisation above target?}
+    CheckConsumption -- No --> AdjustAnalysis[Adjust analysis parameters\nSnowflake]
+    AdjustAnalysis --> AnalyzeEnergy
+    CheckConsumption -- Yes --> NextStep2([Next Step])
+  end
+
+  subgraph P3[Phase 3: Emissions Calculation]
+    NextStep2 --> CalculateEmissions[Emissions calculation\nDatabricks]
+    CalculateEmissions --> ValidateEmissions{Forecast error within tolerance band?}
+    ValidateEmissions -- No --> RetrainModel[Trigger retraining and fall back to baseline model\nDatabricks]
+    RetrainModel --> CalculateEmissions
+    ValidateEmissions -- Yes --> NextStep3([Next Step])
+  end
+
+  subgraph P4[Phase 4: Regulatory Compliance Check]
+    NextStep3 --> CheckCompliance[Regulatory compliance check\nRide Report]
+    CheckCompliance --> Compliant{Compliant with GHG Protocol Scope 1/2?}
+    Compliant -- No --> Escalate([Escalate])
+    Compliant -- Yes --> NextStep4([Next Step])
+  end
+
+  subgraph P5[Phase 5: Reporting and Documentation]
+    NextStep4 --> ReportDoc[Prepare reporting and documentation\nWorkday HCM]
+    ReportDoc --> ReviewReport{Document reviewed and approved?}
+    ReviewReport -- No --> ReviseDoc[Revise document\nWorkday HCM]
+    ReviseDoc --> ReportDoc
+    ReviewReport -- Yes --> NextStep5([Next Step])
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    NextStep5 --> MonitorImplementation[Monitor implementation progress\nKubernetes]
+    MonitorImplementation --> ProgressMet{Progress met within budget?}
+    ProgressMet -- No --> AdjustPlan[Adjust action plan\nJoyride Fleet Management Dashboard]
+    AdjustPlan --> MonitorImplementation
+    ProgressMet -- Yes --> ImproveProcess[Continuous improvement\nLacuna Technologies]
+    ImproveProcess --> ImprovementCheck{Improvement implemented successfully?}
+    ImprovementCheck -- No --> RetestImprovement[Retest improvement measures\nLacuna Technologies]
+    RetestImprovement --> ImproveProcess
+    ImprovementCheck -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style QualIngest fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CheckConsumption fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ValidateEmissions fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Compliant fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReviewReport fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ProgressMet fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ImprovementCheck fill:#10b3c6,color:#fff,stroke:#10b3c6

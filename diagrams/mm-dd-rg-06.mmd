@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Ordinances]
+    Start([Start]) --> StepA[Identify Applicable Ordinances\nNone]
+    StepA --> DecA{Ordinances identified?}
+    DecA -- Yes --> StepB[Assess Ordinance Compliance\nNone]
+    DecA -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Submit Waiver Application]
+    StepB --> DecB{Compliance met?\nFAA Part 107}
+    DecB -- Yes --> StepC[Develop UTM Integration Plan\nASTM F3548-21]
+    DecB -- No --> StepD[Submit BVLOS Waiver Application\nFAA Part 107]
+  end
+
+  subgraph P3[Phase 3: Obtain Waiver Approval]
+    StepD --> DecC{Waiver submitted?\nFAA Part 107}
+    DecC -- Yes --> StepE[Obtain BVLOS Waiver Approval\nFAA Part 107]
+    DecC -- No --> StepD
+  end
+
+  subgraph P4[Phase 4: Implement UTM Integration]
+    StepE --> DecD{Waiver approved?\nFAA Part 107}
+    DecD -- Yes --> StepF[Implement UTM Integration\nASTM F3548-21]
+    DecD -- No --> Hold2([Hold])
+  end
+
+  subgraph P5[Phase 5: Conduct Readiness Review]
+    StepF --> DecE{Integration complete?\nASTM F3548-21}
+    DecE -- Yes --> StepG[Conduct Operational Readiness Review\nOperator-internal fleet orchestration platforms]
+    DecE -- No --> StepF
+  end
+
+  subgraph P6[Phase 6: Launch and Monitor Operations]
+    StepG --> DecF{Readiness review passed?\nOperator-internal fleet orchestration platforms}
+    DecF -- Yes --> StepH[Launch BVLOS Operations\nOperator-internal fleet orchestration platforms]
+    DecF -- No --> Hold3([Hold])
+    StepH --> StepI[Monitor Compliance and Performance\nOperator-internal fleet orchestration platforms]
+    StepI --> DecG{Compliance issues detected?\nOperator-internal fleet orchestration platforms}
+    DecG -- Yes --> StepJ[Update Compliance as Needed\nNone]
+    DecG -- No --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6

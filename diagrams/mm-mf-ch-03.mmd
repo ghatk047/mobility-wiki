@@ -1,0 +1,46 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Battery Level Monitoring]
+    Start([Start]) --> IDL[Identify Low Battery Levels\nJoyride Fleet Management Dashboard]
+    IDL --> A{Battery level below threshold?}
+    A -- No --> IDL
+    A -- Yes --> AssignBays[Assign Charging Bays\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Initiate Charging]
+    AssignBays --> IC[Initiate Charging Process\nJuicer / Fleet Charger]
+    IC --> MC[Monitor Charging Progress\nIoT Telemetry Engineer]
+    MC --> VC[Verify Charging Completion\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Pre-Operational Inspection]
+    VC --> VI[Conduct Pre-Operational Inspection\nField Mechanic]
+  end
+
+  subgraph P4[Phase 4: Update and Notify]
+    VI --> UF[Update Fleet Status\nWarehouse Supervisor]
+    UF --> NO[Notify Operators\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Review Efficiency]
+    NO --> RC[Review Charging Efficiency\nIoT Telemetry Engineer]
+    RC --> AS[Adjust Charging Strategy\nFleet Operations Manager]
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    IDL -- Yes --> Reject([Reject])
+    IC -- Exception --> Reject
+    MC -- Exception --> Reject
+    VC -- Exception --> Reject
+    VI -- Exception --> Reject
+    UF -- Exception --> Reject
+    NO -- Exception --> Reject
+    RC -- Exception --> Reject
+    AS -- Exception --> Reject
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RC fill:#10b3c6,color:#fff,stroke:#10b3c6

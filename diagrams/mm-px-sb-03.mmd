@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> NodeA[Collect usage data\nAlpha ML Platform]
+    NodeA --> DecA{Data completeness above 90 percent?}
+    DecA -- No --> ReworkA[Backfill missing data\nAlpha ML Platform]
+    ReworkA --> NodeA
+    DecA -- Yes --> NodeB[Feature engineering\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Model Training and Validation]
+    NodeB --> NodeC[Train churn prediction model\nAlpha ML Platform]
+    NodeC --> DecB{Model accuracy above 85 percent?}
+    DecB -- No --> ReworkB[Retrain model with adjusted parameters\nAlpha ML Platform]
+    ReworkB --> NodeC
+    DecB -- Yes --> NodeD[Validate model performance\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Identify At-Risk Members and Design Offers]
+    NodeD --> NodeE[Identify at-risk members\nAlpha ML Platform]
+    NodeE --> DecC{At-risk member count below threshold?}
+    DecC -- No --> ReworkC[Adjust risk criteria and re-identify\nAlpha ML Platform]
+    ReworkC --> NodeE
+    DecC -- Yes --> NodeF[Design save offers\nStripe Connect]
+  end
+
+  subgraph P4[Phase 4: Deploy and Monitor Offers]
+    NodeF --> NodeG[Deploy save offers\nTwilio]
+    NodeG --> DecD{Offer deployment successful?}
+    DecD -- No --> ReworkD[Redeploy offers with adjustments\nTwilio]
+    ReworkD --> NodeG
+    DecD -- Yes --> NodeH[Monitor offer performance\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Adjust Offers Based on Performance]
+    NodeH --> NodeI[Adjust offers based on performance\nStripe Connect]
+    NodeI --> DecE{Performance improvement above target?}
+    DecE -- No --> ReworkE[Re-evaluate offer strategy and adjust\nStripe Connect]
+    ReworkE --> NodeI
+    DecE -- Yes --> NodeJ[Report and analyze results\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Review and End]
+    NodeJ --> DecF{Results meet business goals?}
+    DecF -- No --> Reject([Reject])
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

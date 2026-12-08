@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Referral Code Validation]
+    Start([Start]) --> NodeA[Validate referral code\nStripe Connect]
+    NodeA --> DecA{Code valid?}
+    DecA -- Yes --> NodeB[Identify referrer\nAlpha ML Platform]
+    DecA -- No --> Reject1([Reject])
+  end
+
+  subgraph P2[Phase 2: Referrer Identification]
+    NodeB --> DecB{Referrer identified?}
+    DecB -- Yes --> NodeC[Calculate bonus\nAlpha Ride AlphaETA]
+    DecB -- No --> Hold1([Hold])
+  end
+
+  subgraph P3[Phase 3: Bonus Calculation]
+    NodeC --> DecC{Bonus calculated?}
+    DecC -- Yes --> NodeD[Prepare bonus payment\nStripe Connect]
+    DecC -- No --> Reject2([Reject])
+  end
+
+  subgraph P4[Phase 4: Bonus Payment Preparation]
+    NodeD --> DecD{Payment prepared?}
+    DecD -- Yes --> NodeE[Execute bonus payment\nStripe Connect]
+    DecD -- No --> Hold2([Hold])
+  end
+
+  subgraph P5[Phase 5: Bonus Payment Execution]
+    NodeE --> DecE{Payment executed?}
+    DecE -- Yes --> NodeF[Update referrer's account\nAlpha ML Platform]
+    DecE -- No --> Reject3([Reject])
+  end
+
+  subgraph P6[Phase 6: Referral Tracking and Reporting]
+    NodeF --> DecF{Account updated?}
+    DecF -- Yes --> NodeG[Track referrals and report\nAlpha Ride H3]
+    DecF -- No --> Hold3([Hold])
+
+    NodeG --> NodeH[Analyze referral data\nAlpha ML Platform]
+    NodeH --> DecH{Data analyzed?}
+    DecH -- Yes --> NodeI[Adjust incentives based on analysis\nAlpha ML Platform]
+    DecH -- No --> Reject4([Reject])
+
+    NodeI --> NodeJ[Communicate changes to users\nTwilio]
+    NodeJ --> DecJ{Changes communicated?}
+    DecJ -- Yes --> End([End])
+    DecJ -- No --> Hold4([Hold])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

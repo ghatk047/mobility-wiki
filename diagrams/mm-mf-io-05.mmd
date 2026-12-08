@@ -1,0 +1,68 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiate Update]
+    A([Start]) --> B[Initiate Firmware Update Plan\nJoyride Fleet Management Dashboard]
+    B --> C{Data ingestion successful?\nFeed completeness above 95 percent?}
+    C -- No --> D[Develop Firmware Update Package\nAlpha Mobility in-house e-bike platform]
+    C -- Yes --> E[Schedule Firmware Update Rollout\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Prepare for Deployment]
+    D --> F[Test Firmware Update Package\nAlpha Mobility in-house e-bike platform]
+    F --> G{Test successful?\nFeed completeness above 95 percent?}
+    G -- No --> H[Develop Firmware Update Package\nAlpha Mobility in-house e-bike platform]
+    G -- Yes --> I[Approve Firmware Update Package\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Rollout and Monitor]
+    I --> J[Schedule Firmware Update Rollout\nJoyride Fleet Management Dashboard]
+    J --> K[Deploy Firmware Update Package\nJoyride Fleet Management Dashboard]
+    K --> L{Deployment successful?\nFeed completeness above 95 percent?}
+    L -- No --> M[Deploy Firmware Update Package\nJoyride Fleet Management Dashboard]
+    L -- Yes --> N[Monitor Firmware Update Impact\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Rollback Plan]
+    N --> O{Strategy generated?\nProjected utilisation above target?}
+    O -- No --> P[Initiate Firmware Rollback Plan\nJoyride Fleet Management Dashboard]
+    O -- Yes --> Q
+  end
+
+  subgraph P5[Phase 5: Execute Rollback]
+    P --> R[Deploy Firmware Rollback Package\nJoyride Fleet Management Dashboard]
+    R --> S{Deployment successful?\nFeed completeness above 95 percent?}
+    S -- No --> T[Deploy Firmware Rollback Package\nJoyride Fleet Management Dashboard]
+    S -- Yes --> U
+  end
+
+  subgraph P6[Phase 6: Finalize Process]
+    U --> V[Finalize Firmware Update Process\nJoyride Fleet Management Dashboard]
+    V --> W([End])
+  end
+
+  A --> D
+  C --> I
+  E --> N
+  O --> R
+  Q --> S
+  W([Start]) --> B
+  W([Start]) --> P
+  W([Start]) --> U
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

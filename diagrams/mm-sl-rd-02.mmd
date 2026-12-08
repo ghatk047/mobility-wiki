@@ -1,0 +1,69 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Initiation]
+    A([Start]) --> B[Initiate Recovery Request\nStripe Connect]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Verify Identity\nCheckr]
+    D --> E{Identity verified?\ncompliant with regulations?}
+    E -- No --> D
+    E -- Yes --> F[Generate New Credentials\nBraintree]
+    F --> G{Credential generation successful?\nabove 95 percent?}
+    G -- No --> F
+    G -- Yes --> H[Notify User\nTwilio]
+    H --> I{Notification sent?\neligible for retry?}
+    I -- No --> H
+    I -- Yes --> J[Update Account Status\nAlpha ML Platform]
+    J --> K{Status update successful?\ncompliant with regulations?}
+    K -- No --> J
+    K -- Yes --> L[Monitor Account Activity\nAlpha Ride AlphaETA]
+    L --> M{Activity monitored within\ntolerance band?}
+    M -- No --> L
+    M -- Yes --> N([End])
+  end
+
+  subgraph P2[Phase 2: Credential Generation and Notification]
+  end
+
+  subgraph P3[Phase 3: Account Update and Monitoring]
+    N --> O[Review Deactivation Requests\nJoyride Fleet Management Dashboard]
+    O --> P{Deactivation request valid?\ncompliant with regulations?}
+    P -- No --> O
+    P -- Yes --> Q[Update Deactivation Status\nPopulus Mobility Manager]
+    Q --> R{Status update successful?\ncompliant with regulations?}
+    R -- No --> Q
+    R -- Yes --> S([End])
+  end
+
+  subgraph P4[Phase 4: Compliance Review and Notification]
+    S --> T[Generate Compliance Report\nRide Report]
+    T --> U{Report generated within\ntolerance band?}
+    U -- No --> T
+    U -- Yes --> V[Notify Compliance Team\nTwilio]
+    V --> W{Notification sent?\neligible for retry?}
+    W -- No --> V
+    W -- Yes --> X([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Rework Loops]
+    B --> D
+    F --> J
+    O --> Q
+    T --> V
+    R -- No --> J
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

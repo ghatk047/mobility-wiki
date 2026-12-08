@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Shift Requirements]
+    A([Start]) --> B[Identify shift requirements\nSnowflake]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Generate initial schedules\nKubernetes]
+    D --> E{Forecast validation passed?\nwithin tolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Review and optimize schedules\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Schedule Review Communication]
+    F --> G{Strategy generated?\nabove target utilisation?}
+    G -- No --> F
+    G -- Yes --> H[Communicate with employees\nZendesk]
+    H --> I{Forecast error within tolerance band?\nexceeds 10 percent?}
+    I -- No --> H
+    I -- Yes --> J([End])
+  end
+
+  subgraph P3[Phase 3: Schedule Finalization Implementation]
+    F --> K[Finalize schedules\nKubernetes]
+    K --> L{Supply gap closed below 10 percent?\nbelow threshold?}
+    L -- No --> K
+    L -- Yes --> M[Implement schedules\nWorkday HCM]
+    M --> N{Process improvement identified?\nbelow cap?}
+    N -- No --> M
+    N -- Yes --> O([End])
+  end
+
+  subgraph P4[Phase 4: Performance Monitoring Adjustments]
+    J --> P[Monitor schedule performance\nSnowflake]
+    P --> Q{Performance meets target?\nabove threshold?}
+    Q -- No --> P
+    Q -- Yes --> R[Adjust schedules as needed\nKubernetes]
+    R --> S{Supply gap exceeds 10 percent?\nexceeds cap?}
+    S -- No --> R
+    S -- Yes --> T([End])
+  end
+
+  subgraph P5[Phase 5: Process Review Improvement]
+    O --> U[Review and improve process\nDatabricks]
+    U --> V{Strategy generated?\nabove target utilisation?}
+    V -- No --> U
+    V -- Yes --> W[Implement process improvements\nKubernetes]
+    W --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style N fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style O fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c

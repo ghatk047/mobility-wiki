@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Receive Refund Request\nStripe Connect]
+    B --> C{Refund request valid?}
+    C -- No --> B
+    C -- Yes --> D[Validate Refund Request\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Processing Initiation]
+    D --> E{Validation successful?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Initiate Refund Processing\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Financial Update]
+    F --> G{Refund initiation successful?}
+    G -- No --> Rej1
+    G -- Yes --> H[Update Financial Records\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Notification and Tax Record]
+    H --> I{Financial update successful?}
+    I -- No --> Rej1
+    I -- Yes --> J[Notify Consumer\nTwilio]
+    J --> K[Record Refund in Tax System\nWorkday HCM]
+  end
+
+  subgraph P5[Phase 5: Status Monitoring and Adjustment]
+    K --> L{Notification successful?}
+    L -- No --> Rej1
+    L -- Yes --> M[Monitor Refund Status\nStripe Connect]
+    M --> N{Refund status as expected?}
+    N -- No --> O[Adjust if Necessary\nStripe Connect]
+    O --> P{Adjustment successful?}
+    P -- No --> M
+    P -- Yes --> Q([End])
+  end
+
+  subgraph P6[Phase 6: Ticket Closure and Review]
+    Q --> R[Close Refund Ticket\nZendesk]
+    R --> S{Ticket closure successful?}
+    S -- No --> Rej1
+    S -- Yes --> T[Review and Report\nSnowflake]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

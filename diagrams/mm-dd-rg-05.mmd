@@ -1,0 +1,43 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Community Identification]
+    Start([Start]) --> IdentifyAreas[Identify Affected Community Areas\nOperator-internal fleet orchestration platforms]
+    IdentifyAreas --> EngageCommunity[Engage with Local Authorities and Residents\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P2[Phase 2: Noise Mitigation Planning]
+    EngageCommunity --> DevelopPlan[Develop Noise Mitigation Plan\nOperator-internal fleet orchestration platforms]
+    DevelopPlan --> ReviewPaths[Review and Update Flight Paths\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P3[Phase 3: Regulatory Submission]
+    ReviewPaths --> SubmitWaiver[Submit BVLOS Waiver Request\nFAA Part 107 FAA]
+    SubmitWaiver --> MonitorFeedback[Monitor Regulatory Feedback\nFAA Part 107 FAA]
+  end
+
+  subgraph P4[Phase 4: Noise Mitigation Finalization]
+    MonitorFeedback --> FinalizeMeasures[Finalize Noise Mitigation Measures\nOperator-internal fleet orchestration platforms]
+    FinalizeMeasures --> ImplementMeasures[Implement Noise Mitigation Measures\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P5[Phase 5: Post-Implementation Review]
+    ImplementMeasures --> ConductReview[Conduct Post-Implementation Review\nOperator-internal fleet orchestration platforms]
+    ConductReview --> UpdateStatus[Update Regulatory Compliance Status\nFAA Part 107 FAA]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    UpdateStatus --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style IdentifyAreas fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style EngageCommunity fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DevelopPlan fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReviewPaths fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SubmitWaiver fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorFeedback fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalizeMeasures fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ImplementMeasures fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ConductReview fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UpdateStatus fill:#10b3c6,color:#fff,stroke:#10b3c6

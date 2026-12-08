@@ -1,0 +1,39 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Cluster Detection]
+    Start([Start]) --> Detect[Cluster Detection\nJoyride Fleet Management Dashboard]
+    Detect --> Analyze[Cluster Analysis\nPopulus Mobility Manager]
+    Analyze --> DecA{Cluster size above\nthreshold?}
+    DecA -- Yes --> Dispatch[Rebalancing Dispatch\nJoyride Fleet Management Dashboard]
+    DecA -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Rebalancing Execution]
+    Dispatch --> Execute[Rebalancing Execution\nJoyride Fleet Management Dashboard]
+    Execute --> Validate[Cluster Validation\nJoyride Fleet Management Dashboard]
+    Validate --> DecB{Validation completeness\nabove 85 percent?}
+    DecB -- Yes --> Compliance[Policy Compliance Check\nRide Report]
+    DecB -- No --> Reanalyze[Reanalyze cluster\nPopulus Mobility Manager]
+    Reanalyze --> Validate
+  end
+
+  subgraph P3[Phase 3: Durability Monitoring]
+    Compliance --> Monitor[Durability Monitoring\nAlpha Mobility in-house e-bike platform]
+    Monitor --> Schedule[Maintenance Scheduling\nJoyride Fleet Management Dashboard]
+    Schedule --> DecC{Maintenance scheduled\nwithin SLA?}
+    DecC -- Yes --> Feedback[Feedback Loop\nJoyride Fleet Management Dashboard]
+    DecC -- No --> Reschedule[Reschedule maintenance\nJoyride Fleet Management Dashboard]
+    Reschedule --> Schedule
+  end
+
+  subgraph P4[Phase 4: Continuous Improvement]
+    Feedback --> Improve[Continuous Improvement\nJoyride Fleet Management Dashboard]
+    Improve --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6

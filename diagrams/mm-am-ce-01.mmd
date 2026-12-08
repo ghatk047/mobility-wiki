@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitiateCertNegotiation[Initiate Certification Basis Negotiation\nFAA Type Certification Process]
+    InitiateCertNegotiation --> ReviewDesignDoc[Review and Approve Design Documentation\nFAA Type Certification Process]
+    ReviewDesignDoc --> Dec1{Design documentation approved?}
+    Dec1 -- No --> Hold([Hold])
+    Dec1 -- Yes --> PrepareTIA[Prepare for Type Inspection Authorization TIA\nFAA Type Certification Process]
+  end
+
+  subgraph P2[Phase 2: TIA Preparation and Testing]
+    PrepareTIA --> ConductTIATesting[Conduct TIA Testing\nType Inspection Authorization TIA]
+    ConductTIATesting --> Dec2{TIA passed?}
+    Dec2 -- No --> Rej1([Reject])
+    Dec2 -- Yes --> NegotiateMeansCompliance[Negotiate Means of Compliance Agreement\nFAA Type Certification Process]
+  end
+
+  subgraph P3[Phase 3: Finalization and Flight Testing Preparation]
+    NegotiateMeansCompliance --> FinalizeCertBasis[Finalize Certification Basis and Means of Compliance\nFAA Type Certification Process]
+    FinalizeCertBasis --> PrepareFlightTesting[Prepare for Flight Testing under Certification\nDirector of Operations - Part 135]
+    PrepareFlightTesting --> Dec3{Flight testing ready?}
+    Dec3 -- No --> Rej2([Reject])
+    Dec3 -- Yes --> ConductFlightTesting[Conduct Flight Testing for Certification\nFAA Type Certification Process]
+  end
+
+  subgraph P4[Phase 4: Submission and Await Decision]
+    ConductFlightTesting --> SubmitCertApp[Submit Certification Application to FAA\nFAA Type Certification Process]
+    SubmitCertApp --> AwaitDecision[Await FAA Certification Decision\nFAA Type Certification Process]
+    AwaitDecision --> Dec4{Certification approved?}
+    Dec4 -- No --> Rej3([Reject])
+    Dec4 -- Yes --> End([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Rework]
+    Hold --> InitiateCertNegotiation
+    Rej1 --> PrepareTIA
+    Rej2 --> PrepareFlightTesting
+    Rej3 --> SubmitCertApp
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6

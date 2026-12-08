@@ -1,0 +1,85 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    A([Start]) --> B[Data Collection from Financial Systems\nSnowflake]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> BACKFILL[Backfill missing data\nand flag degraded confidence]
+    BACKFILL --> B
+    C -- Yes --> D[Covenant Review and Analysis\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Covenant Analysis]
+    D --> E{Covenant compliance level\nabove threshold?}
+    E -- No --> REJ1([Reject])
+    E -- Yes --> F[Debt Facility Reporting\nNetSuite]
+  end
+
+  subgraph P3[Phase 3: Debt Reporting]
+    F --> G{Report accuracy above\ntolerance band?}
+    G -- No --> CORRECT[Correct and resubmit report\nNetSuite]
+    CORRECT --> F
+    G -- Yes --> H[Debt Facility Optimization\nZendesk]
+  end
+
+  subgraph P4[Phase 4: Optimization Review]
+    H --> I{Optimization impact above\ntarget?}
+    I -- No --> REJ2([Reject])
+    I -- Yes --> J[Covenant Monitoring Dashboard Update\nSalesforce]
+  end
+
+  subgraph P5[Phase 5: Dashboard Update]
+    J --> K{Dashboard accuracy above\nthreshold?}
+    K -- No --> UPDATE[Update dashboard with\ncorrected data\nSalesforce]
+    UPDATE --> J
+    K -- Yes --> L[Regulatory Compliance Check\nWorkday HCM]
+  end
+
+  subgraph P6[Phase 6: Regulatory Review]
+    L --> M{Compliance check passed?}
+    M -- No --> REJ3([Reject])
+    M -- Yes --> N[Debt Facility Re-evaluation\nKubernetes]
+  end
+
+  subgraph P7[Phase 7: Re-evaluation]
+    N --> O{Re-evaluated value above\ntarget?}
+    O -- No --> REJ4([Reject])
+    O -- Yes --> P[Debt Facility Renewal Planning\nRay]
+  end
+
+  subgraph P8[Phase 8: Renewal Planning]
+    P --> Q{Renewal plan approved?}
+    Q -- No --> REJ5([Reject])
+    Q -- Yes --> R[Investor Communication\nZendesk]
+  end
+
+  subgraph P9[Phase 9: Investor Communication]
+    R --> S{Communication effectiveness above\ntarget?}
+    S -- No --> COMM[Improve communication strategy\nZendesk]
+    COMM --> R
+    S -- Yes --> T[Final Covenant Compliance Report\nSnowflake]
+  end
+
+  subgraph P10[Phase 10: Final Reporting]
+    T --> U{Report accuracy above\ntolerance band?}
+    U -- No --> CORRECT2[Correct and resubmit report\nSnowflake]
+    CORRECT2 --> T
+    U -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJ1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJ2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJ3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJ4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REJ5 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

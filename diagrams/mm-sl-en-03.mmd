@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    Start([Start]) --> NodeA[Identify Low-Rating Trips\nAlpha ML Platform]
+    NodeA --> DecA{Low rating count above threshold?}
+    DecA -- No --> NodeA
+    DecA -- Yes --> NodeB[Initial Assessment\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Engagement]
+    NodeB --> DecB{Assessment complete?\nAbove 85% satisfaction?}
+    DecB -- No --> NodeB
+    DecB -- Yes --> NodeC[Engage Driver/Courier\nTwilio]
+  end
+
+  subgraph P3[Phase 3: Coaching]
+    NodeC --> NodeD[Conduct Coaching Session\nBraintree]
+    NodeD --> DecC{Improvement observed?\nAbove 70% improvement?}
+    DecC -- No --> NodeD
+    DecC -- Yes --> NodeE[Monitor Improvement\nCheckr]
+  end
+
+  subgraph P4[Phase 4: Policy Adjustment]
+    NodeE --> DecD{Changes reviewed?\nAbove 90% compliance?}
+    DecD -- No --> NodeE
+    DecD -- Yes --> NodeF[Adjust Policies if Necessary\nIRS Form 1099-NEC / 1099-K]
+  end
+
+  subgraph P5[Phase 5: Review and Communication]
+    NodeF --> NodeG[Review and Document Changes\nJoyride Fleet Management Dashboard]
+    NodeG --> DecE{Impact evaluated?\nAbove 80% satisfaction?}
+    DecE -- No --> NodeF
+    DecE -- Yes --> NodeH[Communicate Changes to Drivers/Couriers\nTwilio]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    NodeH --> NodeI[Evaluate Overall Impact\nAlpha Ride AlphaETA]
+    NodeI --> DecF{Impact met?\nAbove 75% improvement?}
+    DecF -- No --> NodeH
+    DecF -- Yes --> NodeJ[Plan Continuous Improvement\nAlpha Mobility in-house e-bike platform]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style NodeJ fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

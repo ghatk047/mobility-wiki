@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    A([Start]) --> B[Initiate Agreement Negotiation\nJoyride Fleet Management Dashboard]
+    B --> C{Negotiation initiated?}
+    C -- No --> B
+    C -- Yes --> D[Draft Agreement Terms\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Review and Approval]
+    D --> E[Review and Approve Draft\nJoyride Fleet Management Dashboard]
+    E --> F{Approval received?}
+    F -- No --> D
+    F -- Yes --> G[Negotiate Final Terms\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Signing and Remittance Planning]
+    G --> H{Final terms agreed?}
+    H -- No --> E
+    H -- Yes --> I[Sign Agreement\nJoyride Fleet Management Dashboard]
+    I --> J{Agreement signed?}
+    J -- No --> G
+    J -- Yes --> K[Prepare Fee Remittance Plan\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Fee Execution and Compliance Monitoring]
+    K --> L{Remittance plan prepared?}
+    L -- No --> I
+    L -- Yes --> M[Execute Fee Remittance\nStripe Connect]
+    M --> N{Fee remitted successfully?}
+    N -- No --> K
+    N -- Yes --> O[Monitor Compliance\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Review and Adjustments]
+    O --> P{Compliance monitored?}
+    P -- No --> M
+    P -- Yes --> Q[Review and Adjust Plan\nJoyride Fleet Management Dashboard]
+    Q --> R{Plan reviewed and adjusted?}
+    R -- No --> O
+    R -- Yes --> S[Remit Adjusted Fees\nStripe Connect]
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    S --> T{Adjusted fees remitted?}
+    T -- No --> Q
+    T -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

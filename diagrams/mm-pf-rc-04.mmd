@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    Start([Start]) --> NodeA[Identify Unclaimed Transactions\nStripe Connect, Braintree]
+    NodeA --> DecA{Unclaimed transactions identified?}
+    DecA -- No --> NodeA
+    DecA -- Yes --> NodeB[Review Unclaimed Transactions\nSnowflake, Databricks]
+  end
+
+  subgraph P2[Phase 2: Notification]
+    NodeB --> DecB{Transactions reviewed and valid?}
+    DecB -- No --> Exception1([Exception])
+    DecB -- Yes --> NodeC[Notify Potential Claimants\nZendesk, Twilio]
+  end
+
+  subgraph P3[Phase 3: Response Handling]
+    NodeC --> NodeD[Wait for Claim Response\nZendesk, Apache Kafka]
+    NodeD --> DecC{Claim response received?}
+    DecC -- No --> NodeD
+    DecC -- Yes --> NodeE[Process Claimed Transactions\nStripe Connect, Braintree]
+  end
+
+  subgraph P4[Phase 4: Processing Unclaimed]
+    NodeE --> DecD{Transactions processed successfully?}
+    DecD -- No --> Exception2([Exception])
+    DecD -- Yes --> NodeF[Process Unclaimed Transactions\nNetSuite, Workday HCM]
+  end
+
+  subgraph P5[Phase 5: Reporting and Finalization]
+    NodeF --> NodeG[Report to Authorities\nWorkday HCM, Salesforce]
+    NodeG --> NodeH[Finalize Escheatment Process\nNetSuite, Salesforce]
+    NodeH --> DecE{Escheatment finalized?}
+    DecE -- No --> Exception2
+    DecE -- Yes --> NodeI[Audit and Review\nSnowflake, Databricks]
+  end
+
+  subgraph P6[Phase 6: Closure]
+    NodeI --> DecF{Audit completed successfully?}
+    DecF -- No --> Exception3([Exception])
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

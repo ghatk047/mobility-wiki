@@ -1,0 +1,42 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Vehicle Inventory Check]
+    Start([Start]) --> VehInvCheck[Vehicle Inventory Check\nJoyride Fleet Management Dashboard]
+    VehInvCheck --> InvDec{Inventory within threshold?}
+    InvDec -- No --> VehInvCheck
+    InvDec -- Yes --> ChargePriorityAssign[Charge Priority Assignment\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Overnight Charging Execution]
+    ChargePriorityAssign --> OverChargingExec[Overnight Charging Execution\nJoyride Fleet Management Dashboard]
+    OverChargingExec --> PreDeployInsp[Pre-Deployment Inspection\nJoyride Fleet Management Dashboard]
+    PreDeployInsp --> InspDec{Inspection passed?}
+    InspDec -- No --> PreDeployInsp
+    InspDec -- Yes --> RedistPlan[Redistribution Planning\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Redistribution Execution]
+    RedistPlan --> RedistExec[Redistribution Execution\nJoyride Fleet Management Dashboard]
+    RedistExec --> MDSFeedVal[MDS Feed Validation\nJoyride Fleet Management Dashboard]
+    MDSFeedVal --> MDSDec{MDS feed valid?}
+    MDSDec -- No --> MDSFeedVal
+    MDSDec -- Yes --> RideReportCheck[Ride Report Compliance Check\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Ride Report Validation]
+    RideReportCheck --> RideRepDec{Ride report compliant?}
+    RideRepDec -- No --> RideReportCheck
+    RideRepDec -- Yes --> PostDeployReview[Post-Deployment Review\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop Integration]
+    PostDeployReview --> FeedLoopInt[Feedback Loop Integration\nJoyride Fleet Management Dashboard]
+    FeedLoopInt --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style InvDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style InspDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MDSDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RideRepDec fill:#10b3c6,color:#fff,stroke:#10b3c6

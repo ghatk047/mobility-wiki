@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Impound Notification]
+    A([Start]) --> B[Receive impound notification\nPopulus Mobility Manager]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Verify impound reason\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Assessment and Coordination]
+    D --> E{Projected utilisation above\ntarget?}
+    E -- No --> F([Reject])
+    E -- Yes --> G[Fine processing initiation\nRide Report]
+    G --> H{Forecast error within tolerance band?}
+    H -- No --> I[Reschedule fine payment coordination\nJoyride Fleet Management Dashboard]
+    H -- Yes --> J[Vehicle recovery request\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Recovery and Pickup Coordination]
+    J --> K{Supply gap closed below\n10 percent?}
+    K -- No --> L([Hold])
+    K -- Yes --> M[Vehicle pickup coordination\nJoyride Fleet Management Dashboard]
+    M --> N{Disengagement triggered?}
+    N -- No --> O[Vehicle recovery request\nPopulus Mobility Manager]
+    N -- Yes --> P([Escalate])
+  end
+
+  subgraph P4[Phase 4: Inspection and Repair]
+    O --> Q[Vehicle inspection post-recovery\nJoyride Fleet Management Dashboard]
+    Q --> R{Inspection passed?}
+    R -- No --> S[Vehicle repair or replacement\nJoyride Fleet Management Dashboard]
+    R -- Yes --> T[Redistribution planning\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Redistribution and Redeployment]
+    T --> U{Redistribution threshold hit?}
+    U -- No --> V[Vehicle redeployment\nJoyride Fleet Management Dashboard]
+    U -- Yes --> W([Suspend])
+    V --> X[Redistribute fleet to balance\nJoyride Fleet Management Dashboard]
+    X --> Y[Vehicle redeployment\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: End State]
+    Y --> Z{Supply cap breached?}
+    Z -- No --> A1([End])
+    Z -- Yes --> B1([Rebalance fleet])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

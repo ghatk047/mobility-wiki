@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Assessment]
+    Start([Start]) --> A[Initial Assessment\nWorkday HCM]
+    A --> B{Assessment complete?}
+    B -- Yes --> C[Training Plan Development\nDatabricks]
+    B -- No --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Training Delivery]
+    C --> D[Training Delivery\nKubernetes]
+    D --> E{Training successful?}
+    E -- Yes --> F[Safety Quiz Evaluation\nSalesforce]
+    E -- No --> D
+  end
+
+  subgraph P3[Phase 3: Certification Review]
+    F --> G[Certification Review\nSnowflake]
+    G --> H{Review complete?}
+    H -- Yes --> I[Issuance of Certification\nZendesk]
+    H -- No --> G
+  end
+
+  subgraph P4[Phase 4: Continuous Monitoring]
+    I --> J[Continuous Monitoring\nRay]
+    J --> K{Monitoring results within tolerance?}
+    K -- Yes --> L[Performance Feedback Loop\nNetSuite]
+    K -- No --> J
+  end
+
+  subgraph P5[Phase 5: Re-certification Planning]
+    L --> M[Re-certification Planning\nWorkday HCM]
+    M --> N{Planning complete?}
+    N -- Yes --> O[Re-certification Execution\nKubernetes]
+    N -- No --> M
+  end
+
+  subgraph P6[Phase 6: Final Review and End]
+    O --> P[Final Review\nSalesforce]
+    P --> Q{Review successful?}
+    Q -- Yes --> End([End])
+    Q -- No --> Rej1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

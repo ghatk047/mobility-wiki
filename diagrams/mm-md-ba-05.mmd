@@ -1,0 +1,44 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Receive Ride Request\nAlpha ML Platform]
+    B --> C{Traffic conditions\nwithin tolerance band?}
+    C -- Yes --> D[Evaluate Traffic Conditions\nGoogle Maps Platform]
+    C -- No --> E[Adjust Route if Necessary\nGoogle Maps Platform]
+  end
+
+  subgraph P2[Phase 2: Detour Tolerance and Rider Compensation]
+    D --> F[Determine Detour Tolerance\nJoyride Fleet Management Dashboard]
+    F --> G{Detour tolerance\nwithin threshold?}
+    G -- No --> H[Recalculate Route with Detour\nAlpha ML Platform]
+    G -- Yes --> I[Calculate Rider Compensation\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Communication and Monitoring]
+    I --> J{Compensation acceptable\nto rider?}
+    J -- Yes --> K[Communicate to Rider\nTwilio]
+    J -- No --> L[Adjust Compensation Offer\nData Scientist - Matching]
+    K --> M[Monitor Trip Execution\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Route Adjustment and Feedback]
+    M --> N{Trip execution\nwithin target utilisation?}
+    N -- Yes --> O[Finalize Compensation Payment\nStripe Connect]
+    N -- No --> P[Adjust Route if Necessary\nGoogle Maps Platform]
+  end
+
+  subgraph P5[Phase 5: Record Keeping and Reevaluation]
+    O --> Q[Update System Records\nJoyride Fleet Management Dashboard]
+    Q --> R{Supply gap\nclosed below 10 percent?}
+    R -- No --> S[Reevaluate Detour Tolerance\nJoyride Fleet Management Dashboard]
+    R -- Yes --> T([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

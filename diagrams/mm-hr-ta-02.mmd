@@ -1,0 +1,89 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Job Posting]
+    Start([Start]) --> JobPost[Job Posting\nWorkday HCM]
+    JobPost --> Source[Candidate Sourcing\nWorkday HCM, Snowflake]
+    Source --> Screen[Initial Screening\nWorkday HCM, Snowflake]
+    Screen --> Schedule[Interview Scheduling\nWorkday HCM, Apache Kafka]
+  end
+
+  subgraph P2[Phase 2: Interviewing]
+    Schedule --> Conduct[Interview Conduct\nWorkday HCM, Databricks]
+    Conduct --> Prep[Offer Preparation\nWorkday HCM, NetSuite]
+  end
+
+  subgraph P3[Phase 3: Offer Management]
+    Prep --> Deliver[Offer Delivery\nWorkday HCM, Zendesk]
+    Deliver --> Onboard[Onboarding Preparation\nWorkday HCM, Snowflake]
+  end
+
+  subgraph P4[Phase 4: New Hire Integration]
+    Onboard --> Integrate[New Hire Integration\nWorkday HCM, Snowflake]
+    Integrate --> Review[Post-Onboarding Review\nWorkday HCM, Snowflake]
+  end
+
+  subgraph P5[Phase 5: Completion]
+    Review --> End([End])
+  end
+
+  subgraph P6[Exception Handling]
+    Reject1([Reject]) --> Start
+    Hold1([Hold]) --> Source
+    Escalate1([Escalate]) --> Conduct
+  end
+
+  JobPost --> DecA{Posting successful?}
+  DecA -- No --> Reject1
+  DecA -- Yes --> Source
+
+  Source --> DecB{Candidates found?}
+  DecB -- No --> Hold1
+  DecB -- Yes --> Screen
+
+  Screen --> DecC{Screening complete?}
+  DecC -- No --> Hold1
+  DecC -- Yes --> Schedule
+
+  Schedule --> DecD{Interview scheduled?}
+  DecD -- No --> Reject1
+  DecD -- Yes --> Conduct
+
+  Conduct --> DecE{Interview conducted?}
+  DecE -- No --> Escalate1
+  DecE -- Yes --> Prep
+
+  Prep --> DecF{Offer prepared?}
+  DecF -- No --> Reject1
+  DecF -- Yes --> Deliver
+
+  Deliver --> DecG{Offer delivered?}
+  DecG -- No --> Reject1
+  DecG -- Yes --> Onboard
+
+  Onboard --> DecH{Onboarding prepared?}
+  DecH -- No --> Hold1
+  DecH -- Yes --> Integrate
+
+  Integrate --> DecI{Integration complete?}
+  DecI -- No --> Hold1
+  DecI -- Yes --> Review
+
+  Review --> DecJ{Review completed?}
+  DecJ -- No --> Escalate1
+  DecJ -- Yes --> End
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecJ fill:#10b3c6,color:#fff,stroke:#10b3c6

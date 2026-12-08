@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Validation]
+    A([Start]) --> B[Validate trip request\nAlpha ML Platform]
+    B --> C{Request data\ncompleteness above 95%?}
+    C -- No --> D[Ingest missing data\nAlpha ML Platform]
+    C -- Yes --> E[Generate waypoints\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Fleet Availability Check]
+    E --> F[Fleet availability\nabove 80%?]
+    F -- No --> G[Rebalance fleet\nAlpha Ride H3]
+    F -- Yes --> H[Optimize route\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Waypoint Validation and Trip Assignment]
+    H --> I{Waypoints valid?\nPopulus Mobility Manager}
+    I -- No --> J[Geocode waypoints\nGoogle Maps Platform]
+    I -- Yes --> K[Assign trip\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Real-time Monitoring and ETA Updates]
+    K --> L[Monitor trip\nAlpha ML Platform Online Prediction Service]
+    L --> M{Real-time data\nwithin tolerance band?}
+    M -- No --> N[Re-optimize route\nAlpha ML Platform]
+    M -- Yes --> O[Update ETA\nAlpha Ride AlphaETA]
+  end
+
+  subgraph P5[Phase 5: Compliance Reporting and Post-Trip Analysis]
+    O --> P[Generate compliance report\nRide Report]
+    P --> Q{Compliance criteria met?\nData Scientist - Matching}
+    Q -- No --> R[Re-evaluate trip\nAlpha ML Platform]
+    Q -- Yes --> S[Analyze post-trip data\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Exception Handling and Escalation]
+    S --> T{Exception detected?\nData Scientist - Matching}
+    T -- No --> U([End])
+    T -- Yes --> V([Escalate exception\nto senior analyst])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

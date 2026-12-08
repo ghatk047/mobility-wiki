@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Certification Progress]
+    Start([Start]) --> CertProg[Review FAA Type Certification Progress\nFAA Type Certification Process 5 stages]
+    CertProg --> DecCert{Certification progress above 70 percent?}
+    DecCert -- No --> CertProg
+    DecCert -- Yes --> TIAObt[Obtain Type Inspection Authorization TIA\nFAA UAM ConOps 2.0]
+    TIAObt --> DecTIA{TIA obtained within 30 days?}
+    DecTIA -- No --> Reject1([Reject])
+    DecTIA -- Yes --> OpsReqDev[Develop Flight Operations and MRO Software Requirements\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: Requirements Development]
+    OpsReqDev --> DecOpsReq{Requirements finalized within 60 days?}
+    DecOpsReq -- No --> OpsReqDev
+    DecOpsReq -- Yes --> DERDesig[Designate Engineering Representative DER\nFAA Type Certification Process 5 stages]
+    DERDesig --> DecDER{DER designated within 14 days?}
+    DecDER -- No --> Reject1
+    DecDER -- Yes --> VertiportReqDev[Develop Vertiport Scheduling and Turnaround Systems Requirements\nVertiport scheduling and turnaround systems]
+  end
+
+  subgraph P3[Phase 3: Provider Engagement]
+    VertiportReqDev --> DecVertiport{Requirements finalized within 60 days?}
+    DecVertiport -- No --> VertiportReqDev
+    DecVertiport -- Yes --> PSUEngage[Engage Provider of Services for UAM PSU\nFAA UAM ConOps 2.0]
+    PSUEngage --> DecPSU{PSU engaged within 30 days?}
+    DecPSU -- No --> Reject1
+    DecPSU -- Yes --> AlphaAutoAirReqDev[Develop Alpha Autonomous Air Autonomous Ground Supervision Requirements\nAlpha Autonomous Air autonomous ground supervision]
+  end
+
+  subgraph P4[Phase 4: Deconfliction Planning]
+    AlphaAutoAirReqDev --> DecAlphaAutoAir{Requirements finalized within 60 days?}
+    DecAlphaAutoAir -- No --> AlphaAutoAirReqDev
+    DecAlphaAutoAir -- Yes --> StratDeconf[Conduct Strategic Deconfliction Planning\nFAA UAM ConOps 2.0]
+    StratDeconf --> DecStrat{Planning completed within 45 days?}
+    DecStrat -- No --> Reject1
+    DecStrat -- Yes --> SpecReview[Review and Finalize Operations Specifications\nFAA Type Certification Process 5 stages]
+  end
+
+  subgraph P5[Phase 5: Submission]
+    SpecReview --> DecSpec{Specifications finalized within 30 days?}
+    DecSpec -- No --> SpecReview
+    DecSpec -- Yes --> SubmitSpec[Submit Final Specifications to FAA\nFAA Type Certification Process 5 stages]
+    SubmitSpec --> DecSubmit{Submission approved by FAA?}
+    DecSubmit -- No --> Reject1
+    DecSubmit -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecCert fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecTIA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecOpsReq fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecDER fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecVertiport fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPSU fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecAlphaAutoAir fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecStrat fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecSpec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecSubmit fill:#10b3c6,color:#fff,stroke:#10b3c6

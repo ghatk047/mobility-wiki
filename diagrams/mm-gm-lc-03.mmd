@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    A([Start]) --> B[Ingest supply and demand events\nSnowflake]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> E[Generate short-horizon forecast\nDatabricks]
+    E --> F{Forecast error within tolerance band?}
+    F -- No --> G[Trigger retraining and\nfall back to baseline model]
+    G --> E
+    F -- Yes --> H[Publish positioning guidance\nto supply heat map]
+  end
+
+  subgraph P2[Phase 2: Strategy Generation]
+    H --> I[Generate growth strategy based on\nforecasted utilisation above target?]
+    I --> J{Projected utilisation above target?}
+    J -- No --> H
+    J -- Yes --> K[Develop corrective action plan\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Action Implementation]
+    K --> L[Implement corrective actions\nKubernetes]
+    L --> M{Supply gap closed below 10 percent?}
+    M -- No --> L
+    M -- Yes --> N[Continuous monitoring and adjustment\nSnowflake]
+    N --> O{Forecast error within tolerance band?}
+    O -- No --> P[Trigger retraining and\nfall back to baseline model]
+    O -- Yes --> Q[End]
+  end
+
+  subgraph P4[Phase 4: Compliance Review]
+    Q --> R[Regulatory compliance review\nPopulus Mobility Manager]
+    R --> S{Compliance issues detected?}
+    S -- No --> T[Implement compliance measures\nJoyride Fleet Management Dashboard]
+    S -- Yes --> U[Escalate to legal team\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop]
+    U --> V[Establish feedback loop\nZendesk]
+    V --> W{Feedback analysis completed?}
+    W -- No --> V
+    W -- Yes --> X[Continuous monitoring and adjustment\nDatabricks]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

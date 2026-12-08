@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Validation Scope]
+    A([Start]) --> B[Define validation scope\nCastle Alpha AV internal]
+    B --> C{Scope defined above\nthreshold?}
+    C -- No --> B
+    C -- Yes --> D[Prepare test scenarios\nAlphaSim Alpha AV internal]
+  end
+
+  subgraph P2[Phase 2: Closed-Course Testing]
+    D --> E[Conduct closed-course testing\nCastle Alpha AV internal]
+    E --> F{Test results above\nquality threshold?}
+    F -- No --> G[Review and adjust test scenarios\nAlphaSim Alpha AV internal]
+    G --> H{Adjusted scenarios\napproved?}
+    H -- No --> D
+    H -- Yes --> I[Conduct closed-course testing\nCastle Alpha AV internal]
+  end
+
+  subgraph P3[Phase 3: Public Road Testing Preparation]
+    I --> J[Review closed-course results\nSimulation City Alpha AV internal]
+    J --> K{Results meet safety standards?}
+    K -- No --> L[Adjust test scenarios\nAlphaSim Alpha AV internal]
+    L --> M{Adjusted scenarios\napproved?}
+    M -- No --> I
+    M -- Yes --> N[Prepare public road test plan\nSimulation City Alpha AV internal]
+  end
+
+  subgraph P4[Phase 4: Public Road Testing]
+    N --> O[Conduct supervised public road testing\nZeekr platform Geely / Zeekr]
+    O --> P{Testing results above\nquality threshold?}
+    P -- No --> Q[Review and adjust test plan\nAlphaSim Alpha AV internal]
+    Q --> R{Adjusted plan\napproved?}
+    R -- No --> N
+    R -- Yes --> S[Conduct supervised public road testing\nZeekr platform Geely / Zeekr]
+  end
+
+  subgraph P5[Phase 5: Regulatory Submission]
+    S --> T[Review public road test results\nAlphaSim Alpha AV internal]
+    T --> U{Results meet regulatory standards?}
+    U -- No --> V[Adjust test plan\nAlphaSim Alpha AV internal]
+    V --> W{Adjusted plan\napproved?}
+    W -- No --> S
+    W -- Yes --> X[Prepare regulatory submission\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+  end
+
+  subgraph P6[Phase 6: Deployment]
+    X --> Y{Submission approved by\nregulatory body?}
+    Y -- No --> Z[Review and resubmit\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    Z --> AA{Resubmission approved?}
+    AA -- No --> X
+    AA -- Yes --> AB[Deploy to public service\nZeekr platform Geely / Zeekr]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

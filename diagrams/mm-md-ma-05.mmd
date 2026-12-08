@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    Start([Start]) --> DetectC[N1.1 Detect Cancellation/No-Show\nAlpha ML Platform]
+    DetectC --> UpdateDriver[N1.2 Update Driver State\nHot-index updater / map-matching service]
+  end
+
+  subgraph P2[Phase 2: Identification]
+    UpdateDriver --> IdentifyResources[N2.1 Identify Nearby Resources\nAlpha ML Platform]
+    IdentifyResources --> EvaluateAvailability[N2.2 Evaluate Resource Availability\nAlpha Ride AlphaETA]
+  end
+
+  subgraph P3[Phase 3: Assignment]
+    EvaluateAvailability --> AssignResource[N3.1 Assign New Resource\nAlpha ML Platform]
+    AssignResource --> NotifyRider[N3.2 Update Rider Notification\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Monitoring]
+    NotifyRider --> MonitorAssignment[N4.1 Monitor Assignment Performance\nAlpha ML Platform]
+    MonitorAssignment --> AdjustStrategy[N4.2 Adjust Assignment Strategy\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Fleet Update]
+    AdjustStrategy --> UpdateFleet[N5.1 Update Fleet Management\nJoyride Fleet Management Dashboard]
+    UpdateFleet --> LogEvent[N5.2 Log Event for Analysis\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    LogEvent --> End([End])
+  end
+
+  DetectC -- No --> Start
+  EvaluateAvailability -- No --> IdentifyResources
+  AssignResource -- Exception --> Hold1([Hold])
+  NotifyRider -- Exception --> Hold1
+  UpdateFleet -- Exception --> Hold1
+  LogEvent -- Exception --> Hold1
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DetectC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style EvaluateAvailability fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssignResource fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style NotifyRider fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorAssignment fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AdjustStrategy fill:#10b3c6,color:#fff,stroke:#10b3c6

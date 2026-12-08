@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Obtain Approval]
+    A([Start]) --> B[Obtain Local Authority Approval\nCA DMV Autonomous Vehicle Disengagement Report]
+    B --> C{Approval granted?}
+    C -- No --> D[Escalate to Regulatory Affairs Manager]
+    D --> B
+    C -- Yes --> E[Deploy AV Fleet\nZeekr platform]
+  end
+
+  subgraph P2[Phase 2: Initial Testing and Tooling Update]
+    E --> F[Conduct Initial Testing\nAlphaSim Alpha AV internal]
+    F --> G{Testing successful?}
+    G -- No --> H[Update Safety Protocols\nCastle Alpha AV internal]
+    H --> F
+    G -- Yes --> I[Update Remote Assistance Tooling\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P3[Phase 3: Public Service Preparation and Waitlist Release]
+    I --> J[Prepare Public Service Opening Plan\nSimulation City Alpha AV internal]
+    J --> K{Plan approved?}
+    K -- No --> L[Review and Adjust Plan\nSafety Case Engineer]
+    L --> J
+    K -- Yes --> M[Release Rider Waitlist\nZeekr platform]
+  end
+
+  subgraph P4[Phase 4: Initial Public Service Monitoring]
+    M --> N[Monitor Initial Public Service\nCA DMV Autonomous Vehicle Disengagement Report]
+    N --> O{Disengagements within tolerance?}
+    O -- No --> P[Adjust Fleet Deployment\nZeekr platform]
+    P --> M
+    O -- Yes --> Q[Review and Update Safety Protocols\nCastle Alpha AV internal]
+  end
+
+  subgraph P5[Phase 5: Final Review and Opening]
+    Q --> R[Finalize Public Service Opening\nZeekr platform]
+    R --> S{Opening approved?}
+    S -- No --> T[Adjust Deployment Strategy\nAV Deployment Manager]
+    T --> M
+    S -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style L fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

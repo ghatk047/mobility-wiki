@@ -1,0 +1,40 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Aircraft Arrival]
+    Start([Start]) --> ArrNotify[Aircraft Arrival Notification\nSkyports Infrastructure]
+    ArrNotify --> Inspect{Initial Inspection Passed?}
+    Inspect -- Yes --> ChargeInit[Charging System Initialization\nFlight operations and MRO software]
+    Inspect -- No --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Charging]
+    ChargeInit --> Charge[Aircraft Charging\nFlight operations and MRO software]
+    Charge --> PostCharge{Post-Charge Inspection Passed?}
+    PostCharge -- Yes --> Maintain[Aircraft Maintenance and Servicing\nMaintenance Controller]
+    PostCharge -- No --> Rej1
+  end
+
+  subgraph P3[Phase 3: Maintenance]
+    Maintain --> FinalInspect{Final Inspection Passed?}
+    FinalInspect -- Yes --> Dispatch[Dispatch Notification\nSkyports Infrastructure]
+    FinalInspect -- No --> Rej1
+  end
+
+  subgraph P4[Phase 4: Rework Loop for Initial Inspection]
+    Rej1 --> ArrNotify
+  end
+
+  subgraph P5[Phase 5: Rework Loop for Post-Charge Inspection]
+    Rej1 --> ChargeInit
+  end
+
+  subgraph P6[Phase 6: Completion]
+    Dispatch --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Inspect fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PostCharge fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalInspect fill:#10b3c6,color:#fff,stroke:#10b3c6

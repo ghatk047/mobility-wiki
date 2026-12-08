@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Completion]
+    A([Start]) --> B[Order completion\nnotification Stripe Connect]
+    B --> C{Data ingestion\nsuccessful?}
+    C -- Yes --> D[Payout request\ngeneration Stripe Connect]
+    C -- No --> E[Backfill from last\nknown state and flag degraded\nconfidence Snowflake]
+    E --> B
+  end
+
+  subgraph P2[Phase 2: Commission Calculation]
+    D --> F[Commission calculation\nSnowflake]
+    F --> G{Projected utilisation\nabove target?}
+    G -- Yes --> H[Tax reporting preparation\nWorkday HCM]
+    G -- No --> I[Adjustment to\ncommission Snowflake]
+    I --> F
+  end
+
+  subgraph P3[Phase 3: Payout Processing]
+    H --> J[Payout request\ngeneration Stripe Connect]
+    J --> K{Supply gap closed\nbelow 10 percent?}
+    K -- No --> L[Payout processing\nSnowflake]
+    K -- Yes --> M[Audit trail generation\nDatabricks]
+    L --> K
+  end
+
+  subgraph P4[Phase 4: Compliance Monitoring]
+    M --> N[Compliance monitoring\nWorkday HCM]
+    N --> O{Conformity finding\nraised?}
+    O -- No --> P[Dispute resolution\nZendesk]
+    O -- Yes --> Q[Reporting and analytics\nDatabricks]
+    P --> R{Merchant accepted in time?}
+    R -- No --> M
+    R -- Yes --> S[Continuous improvement\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Dispute Resolution]
+    S --> T[Dispute resolution\nZendesk]
+    T --> U{Dispute resolved?}
+    U -- No --> V[Escalate dispute\nto legal Zendesk]
+    U -- Yes --> W[End]
+  end
+
+  subgraph P6[Phase 6: Reporting and Analytics]
+    Q --> X[Reporting and analytics\nDatabricks]
+    X --> Y{Standards met?}
+    Y -- No --> Z[Continuous improvement\nSnowflake]
+    Y -- Yes --> W
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6

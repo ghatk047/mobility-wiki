@@ -1,0 +1,46 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Receive Support Request]
+    A([Start]) --> B[Receive Support Request\nAlpha AV internal]
+    B --> C{Issue identified?}
+    C -- No --> B
+    C -- Yes --> D[Identify Issue Type\nRemote Assistance Operator]
+  end
+
+  subgraph P2[Phase 2: Assess Vehicle Status]
+    D --> E[Assess Vehicle Status\nAutonomous Specialist]
+    E --> F{Vehicle status assessed?\nThreshold met?}
+    F -- No --> G[Initiate Remote Assistance\nRemote Assistance Operator]
+    G --> H{Assistance initiated?\nSuccess?}
+    H -- No --> E
+    F -- Yes --> I[Monitor Vehicle Performance\nFleet Response Specialist]
+  end
+
+  subgraph P3[Phase 3: Evaluate Assistance Effectiveness]
+    I --> J[Evaluate Assistance Effectiveness\nRemote Assistance Operator]
+    J --> K{Assistance effective?\nThreshold met?}
+    K -- No --> G
+    K -- Yes --> L[Implement Corrective Actions\nAV Depot Technician]
+  end
+
+  subgraph P4[Phase 4: Update Support Ticket]
+    L --> M[Update Support Ticket\nFleet Response Specialist]
+    M --> N{Ticket updated?\nSuccess?}
+    N -- No --> J
+    N -- Yes --> O[Review and Document Incident\nSafety Case Engineer]
+  end
+
+  subgraph P5[Phase 5: Report to Regulatory Authorities]
+    O --> P{Incident reviewed?\nThreshold met?}
+    P -- No --> M
+    P -- Yes --> Q[Report to Regulatory Authorities\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

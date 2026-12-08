@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Application]
+    Start([Start]) --> A[Submit initial permit application\nJoyride Fleet Management Dashboard]
+    A --> B{Application completeness above 90 percent?}
+    B -- No --> C[Re-enter application details\nJoyride Fleet Management Dashboard]
+    C --> A
+    B -- Yes --> D[Review and approve application\nPopulus Mobility Manager]
+    D --> E{Approval received within 5 business days?}
+    E -- No --> Reject1([Reject])
+    E -- Yes --> F[Issue initial permit\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Compliance Check]
+    F --> G[Conduct fleet cap compliance check\nJoyride Fleet Management Dashboard]
+    G --> H{Fleet cap exceeded?}
+    H -- Yes --> I[Adjust fleet size\nJoyride Fleet Management Dashboard]
+    I --> G
+    H -- No --> J[Prepare annual renewal application\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Renewal Application]
+    J --> K{Application completeness above 90 percent?}
+    K -- No --> L[Re-enter renewal details\nJoyride Fleet Management Dashboard]
+    L --> J
+    K -- Yes --> M[Submit annual renewal application\nJoyride Fleet Management Dashboard]
+    M --> N{Approval received within 5 business days?}
+    N -- No --> Reject1
+    N -- Yes --> O[Issue renewed permit\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Data Privacy Check]
+    O --> P[Conduct data privacy compliance check\nJoyride Fleet Management Dashboard]
+    P --> Q{Data privacy breached?}
+    Q -- Yes --> R[Remediate privacy issues\nJoyride Fleet Management Dashboard]
+    R --> P
+    Q -- No --> S[Prepare annual compliance audit\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Compliance Audit]
+    S --> T{Application completeness above 90 percent?}
+    T -- No --> U[Re-enter audit details\nJoyride Fleet Management Dashboard]
+    U --> S
+    T -- Yes --> V[Submit annual compliance audit\nJoyride Fleet Management Dashboard]
+    V --> W{Approval received within 5 business days?}
+    W -- No --> Reject1
+    W -- Yes --> X[Issue compliance certificate\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    X --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

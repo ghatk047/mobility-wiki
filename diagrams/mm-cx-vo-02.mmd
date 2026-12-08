@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Feedback Collection]
+    A([Start]) --> B[Collect verbatim\nfeedback from customer\nZendesk]
+    B --> C{Feedback volume\nabove threshold?}
+    C -- No --> B
+    C -- Yes --> D[Initial classification\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Sentiment and Theme Analysis]
+    D --> E{Sentiment score\nwithin tolerance band?}
+    E -- No --> F[Reclassify feedback\nSnowflake]
+    E -- Yes --> G[Extract themes\nSnowflake]
+    G --> H{Themes identified?\nSnowflake}
+    H -- No --> G
+    H -- Yes --> I[Send to root cause\nanalysis\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Root Cause Analysis and Action Plan]
+    I --> J{Root cause found?\nSnowflake}
+    J -- No --> K[Escalate issue\nto support lead\nSnowflake]
+    J -- Yes --> L[Develop action plan\nSnowflake]
+    K --> M[Create escalation\nplan\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Implementation and Monitoring]
+    L --> N{Action plan implemented?\nSnowflake}
+    N -- No --> L
+    N -- Yes --> O[Monitor implementation\nSnowflake]
+    M --> P[Monitor escalation\nplan\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Feedback Loop Closure and Continuous Improvement]
+    O --> Q{Implementation successful?\nSnowflake}
+    Q -- No --> O
+    Q -- Yes --> R[Close feedback loop\nZendesk]
+    P --> S{Escalation plan effective?\nSnowflake}
+    S -- No --> M
+    S -- Yes --> T[Continuous improvement\nDatabricks]
+  end
+
+  subgraph P6[Phase 6: Reporting and Review]
+    T --> U[Generate reports and\nreview outcomes\nSnowflake]
+    U --> V{Review complete?\nSnowflake}
+    V -- No --> U
+    V -- Yes --> W([End])
+  end
+
+  R --> S
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

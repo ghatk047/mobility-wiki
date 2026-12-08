@@ -1,0 +1,51 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> NodeA[Data Aggregation\nAlpha ML Platform, Hot-index updater / map-matching service]
+    NodeA --> DecA{Aggregation successful?}
+    DecA -- No --> Exception1([Exception])
+    DecA -- Yes --> NodeB[Demand Forecasting\nAlpha ML Platform, Alpha Ride AlphaETA]
+  end
+
+  subgraph P2[Phase 2: Supply and Demand Assessment]
+    NodeB --> DecB{Forecast error within tolerance?}
+    DecB -- No --> NodeC[Retrain model and fallback\nAlpha ML Platform]
+    NodeC --> NodeB
+    DecB -- Yes --> NodeD[Supply Assessment\nAlpha ML Platform, Joyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Undersupply Detection]
+    NodeD --> DecC{Redistribution threshold hit?}
+    DecC -- No --> NodeE[Alert Generation\nAlpha ML Platform, Twilio]
+    DecC -- Yes --> NodeF[Undersupply Detection\nAlpha ML Platform, Alpha Ride AlphaETA]
+  end
+
+  subgraph P4[Phase 4: Response Coordination]
+    NodeF --> DecD{Undersupply detected?}
+    DecD -- No --> NodeG[Monitoring Post-Response\nAlpha ML Platform, Alpha Ride AlphaETA]
+    DecD -- Yes --> NodeH[Response Coordination\nAlpha ML Platform, Joyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Fleet Redistribution and Remote Assistance]
+    NodeH --> DecE{Redistribution successful?}
+    DecE -- No --> NodeI[Fleet Redistribution\nAlpha ML Platform, Joyride Fleet Management Dashboard]
+    NodeI --> NodeH
+    DecE -- Yes --> NodeJ[Remote Assistance Activation\nAlpha ML Platform, Remote assistance / fleet response tooling undocumented]
+  end
+
+  subgraph P6[Phase 6: Feedback Loop and Monitoring]
+    NodeJ --> DecF{Feedback loop integrated?}
+    DecF -- No --> NodeK[Feedback Loop Integration\nAlpha ML Platform, Alpha Ride H3]
+    NodeK --> NodeJ
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

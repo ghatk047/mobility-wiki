@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: User Location Verification]
+    A([Start]) --> B[Verify user location\nAlpha ML Platform]
+    B --> C{User location valid?}
+    C -- No --> D([Reject])
+    C -- Yes --> E[Calculate ETA\nAlpha Ride AlphaETA]
+    E --> F{ETA calculation successful?}
+    F -- No --> G([Suspend])
+  end
+
+  subgraph P2[Phase 2: Complex Venue Handling]
+    F -- Yes --> H[Handle complex venue\nHot-index updater / map-matching service]
+    H --> I{Venue handled successfully?}
+    I -- No --> J[Rehandle venue\nHot-index updater / map-matching service]
+    I -- Yes --> K[Match driver/courier\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Driver/Courier Matching]
+    K --> L{Driver/courier eligible?}
+    L -- No --> M([Hold])
+    L -- Yes --> N[Optimize route\nGoogle Maps Platform]
+    N --> O{Route optimization successful?}
+    O -- No --> N
+    O -- Yes --> P[Confirm pickup point\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Route Optimization and AV Dispatch]
+    P --> Q{Projected utilisation above target?}
+    Q -- No --> R[Optimize route again\nGoogle Maps Platform]
+    Q -- Yes --> S[Dispatch autonomous vehicle if applicable\nZeekr platform]
+    S --> T{AV dispatch successful?}
+    T -- No --> U[Re-dispatch AV\nSimulation City]
+  end
+
+  subgraph P5[Phase 5: Courier/Robot Assignment and Routing]
+    S -- Yes --> V[Assign courier/robot if applicable\nAlpha Autonomous Delivery Platform]
+    V --> W{Courier/robot assigned?}
+    W -- No --> X[Re-assign courier/robot\nAlpha Autonomous Delivery Platform]
+    W -- Yes --> Y[Route courier/robot\nGoogle Maps Platform]
+  end
+
+  subgraph P6[Phase 6: Confirmation and End]
+    Y --> Z{All tasks completed successfully?}
+    Z -- No --> P
+    Z -- Yes --> A1([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style A1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

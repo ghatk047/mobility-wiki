@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Receipt and Customs Initiation]
+    A([Start]) --> B[Shipment receipt notification\nSalesforce]
+    B --> C{Customs clearance required?}
+    C -- Yes --> D[Customs clearance initiation\nNetSuite]
+    C -- No --> E[Direct to inventory update\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Customs and Inspection]
+    D --> F[Customs inspection and approval\nZendesk]
+    F --> G{Forecast validation passed?\n95% accuracy}
+    G -- Yes --> H[Vehicle/part unpacking and inventory update\nSnowflake]
+    G -- No --> I[Re-work customs clearance\nNetSuite]
+  end
+
+  subgraph P3[Phase 3: Quality Inspection and Reporting]
+    H --> J[Quality inspection and compliance check\nDatabricks]
+    J --> K{Projected utilisation above target?\n70%}
+    K -- Yes --> L[Defect reporting and resolution\nWorkday HCM]
+    K -- No --> M[Return to unpacking\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Deployment and Monitoring]
+    L --> N[Vehicle/part deployment to operational area\nJoyride Fleet Management Dashboard]
+    N --> O{Supply gap closed below 10%?\n90%}
+    O -- No --> P[Re-work deployment\nJoyride Fleet Management Dashboard]
+    O -- Yes --> Q[Post-deployment monitoring and reporting\nApache Kafka]
+  end
+
+  subgraph P5[Phase 5: Performance Review and Documentation]
+    Q --> R[Performance review and feedback loop\nRay]
+    R --> S{Standards met?\n80%}
+    S -- No --> T[Re-work deployment\nJoyride Fleet Management Dashboard]
+    S -- Yes --> U[Documentation and record keeping\nSalesforce]
+  end
+
+  subgraph P6[Phase 6: Finalisation]
+    U --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+
+  C -- No --> I

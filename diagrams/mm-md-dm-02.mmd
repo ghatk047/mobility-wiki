@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Demand Forecasting Initialization]
+    Start([Start]) --> InitForecast[Initialize demand forecasting\nAlpha ML Platform]
+    InitForecast --> DecInit{Feed completeness above 95 percent?}
+    DecInit -- No --> Backfill[Backfill missing data\nAlpha ML Platform]
+    Backfill --> InitForecast
+    DecInit -- Yes --> SupplyAnalysis[Supply positioning analysis\nAlpha Ride H3]
+  end
+
+  subgraph P2[Phase 2: Heat Map Generation and Publication]
+    SupplyAnalysis --> GenerateHeatMap[Generate heat map\nAlpha ML Platform Online Prediction Service]
+    GenerateHeatMap --> DecHeatMap{Heat map accuracy above threshold?}
+    DecHeatMap -- No --> ReheatMap[Regenerate heat map with adjustments\nAlpha ML Platform Online Prediction Service]
+    ReheatMap --> GenerateHeatMap
+    DecHeatMap -- Yes --> PublishHeatMap[Publish heat map to dispatchers\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Vehicle and Courier Management]
+    PublishHeatMap --> RebalanceVehicles[Vehicle rebalancing for micromobility\nJoyride Fleet Management Dashboard]
+    RebalanceVehicles --> DecRebalance{Supply gap closed below 10 percent?}
+    DecRebalance -- No --> AdjustRebalance[Adjust rebalancing strategy\nJoyride Fleet Management Dashboard]
+    AdjustRebalance --> RebalanceVehicles
+    DecRebalance -- Yes --> AssignCouriers[Courier assignment for delivery\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Remote Assistance and Fleet Updates]
+    AssignCouriers --> AssistAVs[Remote assistance for autonomous vehicles\nProduction AV software stack perception, prediction, planning, control]
+    AssistAVs --> DecAssist{Assistance success rate above threshold?}
+    DecAssist -- No --> RetrainAssist[Retrain AV software\nProduction AV software stack perception, prediction, planning, control]
+    RetrainAssist --> AssistAVs
+    DecAssist -- Yes --> UpdateFleet[Update fleet status for ride-hail\nHot-index updater / map-matching service]
+  end
+
+  subgraph P5[Phase 5: Compliance Monitoring and Adjustment]
+    UpdateFleet --> MonitorCompliance[Monitor compliance and fleet caps\nRide Report]
+    MonitorCompliance --> DecCompliance{Compliance rate above threshold?}
+    DecCompliance -- No --> AdjustSupply[Adjust supply based on compliance\nStripe Connect]
+    AdjustSupply --> MonitorCompliance
+    DecCompliance -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Backfill fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ReheatMap fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AdjustRebalance fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RetrainAssist fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecInit fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecHeatMap fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecRebalance fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecAssist fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecCompliance fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,51 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Identification]
+    A([Start]) --> B[Identify Incident\nCA DMV Autonomous Vehicle Disengagement Report]
+    B --> C{Disengagement triggered?}
+    C -- No --> B
+    C -- Yes --> D[Notify Stakeholders\nInternal communication platform]
+  end
+
+  subgraph P2[Phase 2: Impact Evaluation]
+    D --> E[Evaluate Incident Impact\nAlphaSim Alpha AV internal]
+    E --> F{Impact exceeds threshold?}
+    F -- No --> G[Determine ODD Restriction\nGeofencing system undocumented]
+    F -- Yes --> Hold1([Hold])
+  end
+
+  subgraph P3[Phase 3: Service Suspension]
+    G --> H{Restriction valid?}
+    H -- No --> E
+    H -- Yes --> I[Suspend Services\nDispatch system undocumented]
+  end
+
+  subgraph P4[Phase 4: Safety Case Review]
+    I --> J[Initiate Safety Case Review\nInternal review board undocumented]
+    J --> K{Review complete?}
+    K -- No --> J
+    K -- Yes --> L[Update Regulatory Authorities\nCA DMV external]
+  end
+
+  subgraph P5[Phase 5: Service Resumption]
+    L --> M{Regulatory approval received?}
+    M -- No --> Hold1
+    M -- Yes --> N[Resume Services\nDispatch system undocumented]
+  end
+
+  subgraph P6[Phase 6: Performance Monitoring]
+    N --> O[Monitor Post-Resume Performance\nAlphaSim Alpha AV internal]
+    O --> P{Performance meets standards?}
+    P -- No --> J
+    P -- Yes --> Q[Update Safety Case\nInternal safety case database undocumented]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

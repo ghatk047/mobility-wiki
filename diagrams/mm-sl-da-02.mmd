@@ -1,0 +1,45 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Receive Deactivation Request\nAlpha ML Platform]
+    B --> C{Deactivation request valid?}
+    C -- No --> E([Reject])
+    C -- Yes --> D[Review Deactivation Criteria\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Notice and Explanation]
+    D --> F{Criteria met for deactivation?}
+    F -- No --> B
+    F -- Yes --> G[Generate Deactivation Notice\nTwilio]
+    G --> H[Provide Explanation and Appeal Rights\nTwilio]
+  end
+
+  subgraph P3[Phase 3: Appeal Handling]
+    H --> I[Receive Appeal Request\nAlpha ML Platform]
+    I --> J{Appeal request valid?}
+    J -- No --> E
+    J -- Yes --> K[Review Appeal Case\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Final Decision]
+    K --> L{Appeal case approved?}
+    L -- No --> G
+    L -- Yes --> M[Generate Appeal Response\nTwilio]
+    M --> N[Finalize Deactivation or Reinstatement\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Status Update]
+    N --> O{Deactivation finalized?}
+    O -- No --> K
+    O -- Yes --> P[Update User Status\nAlpha ML Platform]
+    P --> Q[Notify User of Final Decision\nTwilio]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

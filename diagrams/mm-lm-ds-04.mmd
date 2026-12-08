@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Validation]
+    A([Start]) --> B[Receive Catalogue Update Request\nSquare POS]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Validate Catalogue Changes\nToast POS]
+    D --> E{Forecast error within tolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Sync Catalogue with Olo Middleware\nOlo]
+    F --> G{Sync successful?}
+    G -- No --> F
+    G -- Yes --> H[Broadcast Catalogue Changes to Alpha Delivery Platform\nAlpha Autonomous Delivery Platform]
+    H --> I{Broadcast successful?}
+    I -- No --> H
+    I -- Yes --> J[Monitor Delivery Performance\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Adjustment and Integration]
+    J --> K{Projected utilisation above target?}
+    K -- No --> J
+    K -- Yes --> L[Adjust Routing and Scheduling\nAlpha Autonomous Delivery Platform]
+    L --> M{Supply gap closed below 10 percent?}
+    M -- No --> L
+    M -- Yes --> N[Integrate with Serve Robotics for Sidewalk Deliveries\nServe Robotics]
+    N --> O{Integration successful?}
+    O -- No --> N
+    O -- Yes --> P[Coordinate with Alpha Delivery Air for Drone Deliveries\nAlpha Delivery Air]
+    P --> Q{Drone delivery coordination cleared?}
+    Q -- No --> P
+    Q -- Yes --> R[Review and Optimize Catalogue Management Process\nToast POS]
+  end
+
+  subgraph P3[Phase 3: Monitoring and Feedback]
+    R --> S{Merchant accepted in time?}
+    S -- No --> R
+    S -- Yes --> T[Update Merchant POS Systems\nSquare POS]
+    T --> U{System update successful?}
+    U -- No --> T
+    U -- Yes --> V([End])
+  end
+
+  subgraph P4[Phase 4: Exception Handling]
+    I --> W([Exception])
+    F --> X([Exception])
+    H --> Y([Exception])
+    G --> Z([Exception])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

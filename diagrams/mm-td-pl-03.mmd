@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Demand Forecasting]
+    A([Start]) --> B[Demand Forecasting\nSnowflake]
+    B --> C{Forecast error within tolerance band?}
+    C -- No --> D[Adjust forecast parameters\nSnowflake]
+    D --> B
+    C -- Yes --> E[Fleet Allocation Planning\nAlpha Ride H3]
+  end
+
+  subgraph P2[Phase 2: Fleet Allocation Planning]
+    E --> F{Allocation adjustments effective?}
+    F -- No --> G[Re-evaluate allocation criteria\nAlpha Ride H3]
+    G --> E
+    F -- Yes --> H[Vehicle Rebalancing Command\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Real-time Monitoring and Adjustment]
+    H --> I{Real-time fleet monitoring data\nwithin tolerance?}
+    I -- No --> J[Adjust rebalancing strategy\nJoyride Fleet Management Dashboard]
+    J --> H
+    I -- Yes --> K[Permit Compliance Check\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Permit and Compliance]
+    K --> L{Compliance check passed?}
+    L -- No --> M[Review and update permits\nGeospatial Engineer]
+    M --> K
+    L -- Yes --> N[Adjust Fleet Allocation Based on Compliance\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Driver Availability and Scheduling]
+    N --> O{Driver availability above threshold?}
+    O -- No --> P[Reschedule drivers\nAlpha ML Platform]
+    P --> N
+    O -- Yes --> Q[Driver Scheduling and Communication\nTwilio]
+  end
+
+  subgraph P6[Phase 6: Safety and Incident Response]
+    Q --> R{Safety and compliance monitoring data\nwithin tolerance?}
+    R -- No --> S[Review and update safety protocols\nGeospatial Engineer]
+    S --> Q
+    R -- Yes --> T[Incident Response Planning\nZendesk]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

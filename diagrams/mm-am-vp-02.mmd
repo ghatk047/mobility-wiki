@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Flight Intent Reception]
+    S1([Start]) --> RECV[Receive flight intent\nFAA UAM ConOps 2.0]
+    RECV --> DEC1{Data ingestion successful?\nabove 95 percent?}
+    DEC1 -- No --> BACK1([Suspend])
+    DEC1 -- Yes --> STRAT[Conduct strategic deconfliction\nFAA UAM ConOps 2.0]
+    STRAT --> DECONF{Strategic deconfliction successful?\nwithin tolerance band?}
+    DECONF -- No --> RECV
+    DECONF -- Yes --> ALLOC[Allocate vertiport slot\nSkyports Infrastructure]
+    ALLOC --> DEC2{Slot allocation successful?\nabove target utilisation?}
+    DEC2 -- No --> STRAT
+    DEC2 -- Yes --> COORD[Coordinate ground handling\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: Slot Allocation and Ground Handling Coordination]
+    COORD --> DEC3{Ground handling coordinated?\neligible for takeoff?}
+    DEC3 -- No --> COORD
+    DEC3 -- Yes --> PREP[Prepare aircraft for flight\nFlight operations and MRO software]
+    PREP --> DEC4{Aircraft prepared for flight?\nabove maintenance threshold?}
+    DEC4 -- No --> PREP
+    DEC4 -- Yes --> TAKEOFF[Finalize takeoff schedule\nFAA UAM ConOps 2.0]
+    TAKEOFF --> DEC5{Takeoff schedule finalized?\ncompliant with regulations?}
+    DEC5 -- No --> TAKEOFF
+    DEC5 -- Yes --> MONITOR[Monitor flight operations\nFAA UAM ConOps 2.0]
+  end
+
+  subgraph P3[Phase 3: Flight Operations Monitoring and Off-Nominal Handling]
+    MONITOR --> DEC6{Flight operations within\nexpected parameters?}
+    DEC6 -- No --> STRAT
+    DEC6 -- Yes --> HANDLE[Handle off-nominal situations\nFAA UAM ConOps 2.0]
+    HANDLE --> DEC7{Off-nominal situation handled?\neligible for next phase?}
+    DEC7 -- No --> MONITOR
+    DEC7 -- Yes --> UPDATE[Update flight intent database\nFAA UAM ConOps 2.0]
+    UPDATE --> PREP
+  end
+
+  subgraph P4[Phase 4: Prepare for Next Flight]
+    UPDATE --> NEXT[Prepare for next flight\nSkyports Infrastructure]
+    NEXT --> DEC8{Next flight ready?\neligible to start process?}
+    DEC8 -- No --> BACK1
+    DEC8 -- Yes --> S1
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Re-work Loops]
+    STRAT --> RECV
+    PREP --> ALLOC
+  end
+
+  style S1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACK1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style STRAT fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ALLOC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style COORD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PREP fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TAKEOFF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MONITOR fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style HANDLE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UPDATE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style NEXT fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trigger Detection]
+    Start([Start]) --> A[Detect deactivation trigger\nAlpha ML Platform]
+    A --> B{Trigger above threshold?}
+    B -- No --> A
+    B -- Yes --> C[Initiate review process\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P2[Phase 2: Initial Review]
+    C --> D{Review meets criteria?}
+    D -- No --> Hold1([Hold])
+    D -- Yes --> E[Collect evidence\nStripe Connect Stripe]
+  end
+
+  subgraph P3[Phase 3: Evidence Collection]
+    E --> F{Evidence collection complete?}
+    F -- No --> BACKFILL[Backfill missing evidence\nand flag degraded confidence]
+    BACKFILL --> E
+    F -- Yes --> G[Review collected evidence\nBraintree PayPal]
+  end
+
+  subgraph P4[Phase 4: Evidence Review]
+    G --> H{Evidence review complete?}
+    H -- No --> Hold1
+    H -- Yes --> I[Make deactivation decision\nTwilio Twilio Inc.]
+  end
+
+  subgraph P5[Phase 5: Deactivation Decision]
+    I --> J{Decision above threshold?}
+    J -- No --> Rej1([Reject])
+    J -- Yes --> K[Notify user of deactivation\nOpenStreetMap OSM Foundation]
+  end
+
+  subgraph P6[Phase 6: Appeal Process]
+    K --> L[Submit appeal\nGoogle Maps Platform Google]
+    L --> M{Appeal submitted?}
+    M -- No --> Rej1
+    M -- Yes --> N[Review appeal\nAlpha Autonomous Delivery Platform Alpha Delivery internal]
+
+    N --> O{Review meets criteria?}
+    O -- No --> Hold1
+    O -- Yes --> P[Make final decision on appeal\nServe Robotics Serve Robotics Inc.]
+
+    P --> Q{Final decision above threshold?}
+    Q -- No --> Rej1
+    Q -- Yes --> R[Notify user of appeal outcome\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  R --> End([End])
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Battery End-of-Life Detection]
+    A([Start]) --> B[Battery End-of-Life Detection\nJoyride Fleet Management Dashboard]
+    B --> C{Battery at end-of-life?}
+    C -- No --> B
+    C -- Yes --> D[Battery Condition Assessment\nSnowflake Analytics Warehouse]
+  end
+
+  subgraph P2[Phase 2: Battery Condition Assessment]
+    D --> E{Battery condition meets criteria?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Battery Repurposing Proposal\nDatabricks Lakehouse]
+  end
+
+  subgraph P3[Phase 3: Battery Repurposing Approval]
+    F --> G{Proposal approved?}
+    G -- No --> Hold1([Hold])
+    G -- Yes --> H[Battery Repurposing Execution\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Battery Repurposing Execution]
+    H --> I{Execution successful?}
+    I -- No --> Rej2([Reject])
+    I -- Yes --> J[Battery Repurposing Monitoring\nSnowflake Analytics Warehouse]
+  end
+
+  subgraph P5[Phase 5: Battery Repurposing Evaluation]
+    J --> K{Monitoring results meet criteria?}
+    K -- No --> Retrain1[Hold for re-evaluation\nDatabricks Lakehouse]
+    Retrain1 --> D
+    K -- Yes --> L[Battery Repurposing Feedback Loop\nPopulus Mobility Manager]
+  end
+
+  subgraph P6[Phase 6: Battery Repurposing Reporting and Compliance Review]
+    L --> M{Feedback loop successful?}
+    M -- No --> Rej3([Reject])
+    M -- Yes --> N[Battery Repurposing Reporting\nJoyride Fleet Management Dashboard]
+    N --> O{Reporting complete?}
+    O -- No --> N
+    O -- Yes --> P[Battery Repurposing Compliance Review\nSnowflake Analytics Warehouse]
+    P --> Q{Compliance review passed?}
+    Q -- No --> Rej3
+    Q -- Yes --> R([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

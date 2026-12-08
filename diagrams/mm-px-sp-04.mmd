@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Emergency Declaration]
+    Start([Start]) --> NodeA[Receive Emergency Declaration\nPopulus Mobility Manager Populus AI]
+    NodeA --> DecA{Emergency Severity above threshold?}
+    DecA -- Yes --> NodeB[Initiate Surge Pricing Policy\nAlpha ML Platform Alpha Ride internal]
+    DecA -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Real-Time Monitoring]
+    NodeB --> NodeC[Monitor Real-Time Demand\nAlpha Ride AlphaETA Alpha Ride internal]
+    NodeC --> DecB{Demand exceeds surge cap?}
+    DecB -- Yes --> NodeD[Adjust Surge Pricing\nAlpha ML Platform Alpha Ride internal]
+    DecB -- No --> NodeC
+  end
+
+  subgraph P3[Phase 3: Notification and Compliance]
+    NodeD --> NodeE[Notify Service Providers\nStripe Connect Stripe]
+    NodeE --> DecC{Notification Acknowledged?}
+    DecC -- Yes --> NodeF[Verify Compliance with City Regulations\nRide Report Ride Report]
+    DecC -- No --> Hold2([Hold])
+  end
+
+  subgraph P4[Phase 4: Impact Assessment]
+    NodeF --> NodeG[Monitor Emergency Impact\nAlpha Ride AlphaETA Alpha Ride internal]
+    NodeG --> DecD{Impact below tolerance?}
+    DecD -- Yes --> NodeH[Adjust Pricing Based on Impact\nAlpha ML Platform Alpha Ride internal]
+    DecD -- No --> NodeG
+  end
+
+  subgraph P5[Phase 5: Final Updates]
+    NodeH --> NodeI[Update Service Provider Notifications\nStripe Connect Stripe]
+    NodeI --> DecE{Notification Updated?}
+    DecE -- Yes --> NodeJ[Final Compliance Check\nRide Report Ride Report]
+    DecE -- No --> Hold3([Hold])
+  end
+
+  subgraph P6[Phase 6: Completion]
+    NodeJ --> DecF{Compliance Verified?}
+    DecF -- Yes --> End([End])
+    DecF -- No --> Hold1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

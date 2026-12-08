@@ -1,0 +1,66 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Regulatory Changes]
+    A([Start]) --> B[Identify regulatory\nchanges in Salesforce]
+    B --> C{Regulatory changes identified?}
+    C -- No --> B
+    C -- Yes --> D[Analyze impact on\nbusiness strategy]
+  end
+
+  subgraph P2[Phase 2: Analyze Demand Trends]
+    D --> E[Ingest data from GBFS feed and trip event stream\nSnowflake]
+    E --> F{Feed completeness above 95 percent?}
+    F -- No --> G[Backfill from last known state and flag degraded confidence\nSnowflake]
+    F -- Yes --> H[Generate short-horizon forecast using Alpha ML Platform online prediction\nDatabricks]
+    H --> I{Forecast error within tolerance band?}
+    I -- No --> J[Trigger retraining and fall back to baseline model\nDatabricks]
+    I -- Yes --> K[Publish positioning guidance to supply heat map\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Develop Scenario Scenarios]
+    K --> L[Develop scenarios based on forecasted trends\nDatabricks]
+    L --> M{Scenarios developed?}
+    M -- No --> L
+    M -- Yes --> N[Estimate financial impact using NetSuite]
+  end
+
+  subgraph P4[Phase 4: Estimate Financial Impact]
+    N --> O{Projected utilisation above target?}
+    O -- No --> P[Re-adjust scenarios to meet target\nDatabricks]
+    O -- Yes --> Q[Review and validate scenarios with Workday]
+  end
+
+  subgraph P5[Phase 5: Review and Validate Scenarios]
+    Q --> R{Scenarios validated?}
+    R -- No --> Q
+    R -- Yes --> S[Prepare investor communications using Zendesk]
+  end
+
+  subgraph P6[Phase 6: Monitor Market Conditions]
+    S --> T[Monitor market conditions using Apache Kafka]
+    T --> U{Market conditions met target utilisation?}
+    U -- No --> V[Adjust scenario plan using Kubernetes]
+    U -- Yes --> W[Review and approve final plan with Salesforce]
+  end
+
+  subgraph P7[Phase 7: Implement Strategic Actions]
+    W --> X[Implement strategic actions using Ray]
+    X --> Y{Strategic actions completed?}
+    Y -- No --> X
+    Y -- Yes --> Z([End])
+  end
+
+  A --> P1
+  P2 --> P3
+  P4 --> P5
+  P6 --> P7
+  W --> P6
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

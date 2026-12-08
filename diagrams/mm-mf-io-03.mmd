@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Command Initiation]
+    A([Start]) --> B[Command Initiation\nJoyride Fleet Management Dashboard]
+    B --> C{Data ingestion successful?\n95 percent threshold}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> E[Generate short-horizon forecast\nAlpha ML Platform online prediction]
+  end
+
+  subgraph P2[Phase 2: Command Execution]
+    E --> F{Forecast error within\ntolerance band?}
+    F -- No --> G[Trigger retraining and fall back to baseline model]
+    F -- Yes --> H[Command Execution\nAlpha Mobility in-house e-bike platform]
+    H --> I{Adjustment successful?\n10 percent threshold}
+    I -- No --> J[Retry command execution]
+    I -- Yes --> K[Status Update\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Policy Compliance Check]
+    K --> L{Strategy generated?\nProjected utilisation above target?}
+    L -- No --> M[Compliance Response\nJoyride Fleet Management Dashboard]
+    L -- Yes --> N[Policy Compliance Check\nPopulus Mobility Manager]
+  end
+
+  subgraph P4[Phase 4: Redistribution Planning]
+    N --> O{Redistribution threshold hit?\nSupply gap closed below 10 percent?}
+    O -- No --> P[Redistribution Planning\nJoyride Fleet Management Dashboard]
+    O -- Yes --> Q[Vehicle Redistribution\nRebalancing Driver]
+    Q --> R{Disengagement triggered?\nSurge cap breached?}
+    R -- No --> S[Vehicle Redistribution\nRebalancing Driver]
+    R -- Yes --> T([Escalate])
+  end
+
+  subgraph P5[Phase 5: Post-Action Review]
+    S --> U[Post-Action Review\nJoyride Fleet Management Dashboard]
+    U --> V{Standards met?\nOperational excellence criteria}
+    V -- No --> W[Continuous Improvement\nJoyride Fleet Management Dashboard]
+    V -- Yes --> X([End])
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    W --> Y[Identify improvement opportunities and\ncorrective actions\nJoyride Fleet Management Dashboard]
+    Y --> Z{Action plan approved?\nFleet optimization strategy}
+    Z -- No --> W
+    Z -- Yes --> X([End])
+  end
+
+  D --> E
+  J --> H
+  T --> Q
+  Z --> Y
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6

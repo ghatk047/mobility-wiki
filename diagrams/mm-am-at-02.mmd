@@ -1,0 +1,66 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Certification Review]
+    Start([Start]) --> CertReview[Certification Stage Review\nFAA Type Certification Process]
+    CertReview --> CertDec{Certification Approved?}
+    CertDec -- No --> CertException([Reject])
+    CertDec -- Yes --> TIAApp[Type Inspection Authorization TIA Application\nFAA Type Inspection Authorization]
+  end
+
+  subgraph P2[Phase 2: PSU Onboarding and Operational Intent]
+    TIAApp --> TIADec{TIA Approved?}
+    TIADec -- No --> CertException
+    TIADec -- Yes --> PSUOnboard[PSU Service Onboarding\nProvider of Services for UAM PSU]
+    PSUOnboard --> PSUDec{Onboarding Successful?}
+    PSUDec -- No --> PSUHold([Hold])
+    PSUDec -- Yes --> OpIntShare[Operational Intent Sharing\nProvider of Services for UAM PSU]
+  end
+
+  subgraph P3[Phase 3: Flight Test Coordination]
+    OpIntShare --> OpIntDec{Operational Intent Shared?}
+    OpIntDec -- No --> PSUHold
+    OpIntDec -- Yes --> FlightTestCoord[Flight Test Coordination\nFAA Type Inspection Authorization TIA]
+    FlightTestCoord --> FlightTestDec{Flight Test Approved?}
+    FlightTestDec -- No --> FlightTestRetrain[Re-evaluate flight test criteria\nFAA Type Inspection Authorization TIA]
+    FlightTestRetrain --> FlightTestCoord
+    FlightTestDec -- Yes --> ConformingFlightTest[Conforming Aircraft Flight Test\nFlight operations and MRO software]
+  end
+
+  subgraph P4[Phase 4: Strategic Deconfliction and Vertiport Coordination]
+    ConformingFlightTest --> FlightTestResult{Flight Test Successful?}
+    FlightTestResult -- No --> FlightTestRetrain
+    FlightTestResult -- Yes --> StratDeconf[Strategic Deconfliction Planning\nFAA UAM ConOps 2.0]
+    StratDeconf --> StratDec{Deconfliction Plan Approved?}
+    StratDec -- No --> PSUHold
+    StratDec -- Yes --> VertiportCoord[Vertiport Operations Coordination\nSkyports Infrastructure]
+  end
+
+  subgraph P5[Phase 5: Autonomous Ground Supervision and Final Review]
+    VertiportCoord --> VertiportDec{Vertiport Coordination Successful?}
+    VertiportDec -- No --> PSUHold
+    VertiportDec -- Yes --> AutoGroundSupervision[Autonomous Ground Supervision Setup\nAlpha Autonomous Air autonomous ground supervision]
+    AutoGroundSupervision --> AutoDec{Autonomous Supervision Setup Complete?}
+    AutoDec -- No --> AutoGroundRetrain[Re-evaluate ground supervision criteria\nAlpha Autonomous Air autonomous ground supervision]
+    AutoGroundRetrain --> AutoGroundSupervision
+    AutoDec -- Yes --> FinalRegReview[Final Regulatory Review\nFAA Type Certification Process]
+  end
+
+  subgraph P6[Phase 6: Completion and End]
+    FinalRegReview --> FinalDec{Final Review Approved?}
+    FinalDec -- No --> CertException
+    FinalDec -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style CertException fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style PSUHold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style CertDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TIADec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PSUDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style OpIntDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FlightTestDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style StratDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VertiportDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AutoDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalDec fill:#10b3c6,color:#fff,stroke:#10b3c6

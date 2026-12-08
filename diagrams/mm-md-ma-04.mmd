@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Placement Notification]
+    Start([Start]) --> NodeA[Order Placement Notification\nToast POS, Square POS, Olo]
+    NodeA --> DecA{Order completeness above 95 percent?}
+    DecA -- Yes --> NodeB[Order Validation and Enrichment\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Supply Availability Check]
+    NodeB --> NodeC[Supply Availability Check\nAlpha Ride H3, Joyride Fleet Management Dashboard]
+    NodeC --> DecB{Supply availability above threshold?}
+    DecB -- Yes --> NodeD[Routing and ETA Calculation\nAlpha Ride AlphaETA, Google Maps Platform]
+    DecB -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Courier Assignment]
+    NodeD --> NodeE[Courier Assignment\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeE --> DecC{Assignment success rate above 80 percent?}
+    DecC -- Yes --> NodeF[Courier Notification\nTwilio, Braintree]
+    DecC -- No --> NodeC
+  end
+
+  subgraph P4[Phase 4: Pickup Confirmation and Handoff]
+    NodeF --> NodeG[Pickup Confirmation\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    NodeG --> DecD{Pickup confirmation rate above 90 percent?}
+    DecD -- Yes --> NodeH[Order Handoff to Delivery System\nAlpha Autonomous Delivery Platform, Serve Robotics]
+    DecD -- No --> NodeE
+  end
+
+  subgraph P5[Phase 5: Post-Pickup Monitoring]
+    NodeH --> NodeI[Post-Pickup Monitoring\nAlpha ML Platform, Joyride Fleet Management Dashboard]
+    NodeI --> DecE{Monitoring success rate above 70 percent?}
+    DecE -- Yes --> NodeJ[Feedback Loop and Optimization\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    DecE -- No --> Exception2([Hold])
+  end
+
+  subgraph P6[Phase 6: Final Check and End]
+    NodeJ --> DecF{Optimization success rate above 85 percent?}
+    DecF -- Yes --> End([End])
+    DecF -- No --> NodeI
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

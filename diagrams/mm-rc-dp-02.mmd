@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Validation]
+    A([Start]) --> B[Receive DSAR request\nStripe Connect]
+    B --> C{Data ingestion successful?\nFeed completeness above 95 percent?} 
+    C -- No --> D[Request validation failed\nStripe Connect]
+    C -- Yes --> E[Validate data subject identity\nCheckr Checkr, Inc.]
+    E --> F{Identity verified?\nClearance finding raised?} 
+    F -- No --> G[Request denied\nRegulatory Affairs Director]
+    F -- Yes --> H[Generate access strategy\nAlpha Mobility AI-equipped e-scooter]
+  end
+
+  subgraph P2[Phase 2: Access Request Fulfillment]
+    H --> I[Fulfill data access request\nJoyride Fleet Management Dashboard]
+    I --> J{Access granted?\nProjected utilisation above target?} 
+    J -- No --> K[Revalidate and retry\nJoyride Fleet Management Dashboard]
+    J -- Yes --> L[Notify requester\nTwilio Twilio Inc.]
+  end
+
+  subgraph P3[Phase 3: Deletion Request Processing]
+    G --> M[Process deletion request\nAlpha Mobility in-house e-bike platform]
+    M --> N{Data deletion successful?\nSupply gap closed below 10 percent?} 
+    N -- No --> O[Retry data deletion\nAlpha Mobility in-house e-bike platform]
+    N -- Yes --> P[Confirm deletion\nRegulatory Affairs Director]
+  end
+
+  subgraph P4[Phase 4: Portability Request Preparation]
+    H --> Q[Prepare data portability request\nAlpha Mobility AI-equipped e-scooter]
+    Q --> R{Data preparation complete?\nProjected utilisation above target?} 
+    R -- No --> S[Revalidate and retry\nAlpha Mobility AI-equipped e-scooter]
+    R -- Yes --> T[Notify requester\nTwilio Twilio Inc.]
+  end
+
+  subgraph P5[Phase 5: Internal Review and Approval]
+    L --> U[Internal review and approval\nCheckr Checkr, Inc.]
+    U --> V{Approval granted?\nCompliance standards met?} 
+    V -- No --> W[Request denied\nRegulatory Affairs Director]
+    V -- Yes --> X[Final action execution\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Final Action Execution]
+    X --> Y[Execute final action\nJoyride Fleet Management Dashboard]
+    Y --> Z{Action executed?\nCompliance standards met?} 
+    Z -- No --> A([Start])
+    Z -- Yes --> AA([End])
+  end
+
+  D --> B
+  O --> M
+  S --> Q
+  W --> U
+  Y --> X
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AA fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

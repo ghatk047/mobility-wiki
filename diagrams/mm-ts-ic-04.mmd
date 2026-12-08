@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Reporting]
+    A([Start]) --> B[Report incident\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    B --> C{Incident severity above threshold?}
+    C -- No --> B
+    C -- Yes --> D[Notify safety team\nSafety Management System]
+  end
+
+  subgraph P2[Phase 2: Claim Assessment]
+    D --> E[Assess claim eligibility\nStripe Connect, Braintree]
+    E --> F{Eligibility criteria met?}
+    F -- No --> Rej1([Reject])
+    F -- Yes --> G[Review policy coverage\nStripe Connect, Braintree]
+  end
+
+  subgraph P3[Phase 3: Background Check and Policy Review]
+    G --> H{Policy review approved?}
+    H -- No --> G
+    H -- Yes --> I[Conduct background check\nCheckr]
+  end
+
+  subgraph P4[Phase 4: Compensation Calculation and Approval]
+    I --> J{Background check cleared?}
+    J -- No --> I
+    J -- Yes --> K[Calculate compensation amount\nStripe Connect, Braintree]
+    K --> L{Compensation within budget?}
+    L -- No --> Rej1
+    L -- Yes --> M[Approve claim by manager\nStripe Connect, Braintree]
+  end
+
+  subgraph P5[Phase 5: Payment Processing and Post-Settlement Review]
+    M --> N{Manager approval granted?}
+    N -- No --> K
+    N -- Yes --> O[Process payment\nStripe Connect, Braintree]
+    O --> P{Payment successful?}
+    P -- No --> Rej1
+    P -- Yes --> Q[Conduct post-settlement review\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Claim Closure and Reporting]
+    Q --> R{Review complete?}
+    R -- No --> Q
+    R -- Yes --> S[Close claim\nStripe Connect, Braintree]
+    S --> T{Claim closure successful?}
+    T -- No --> Rej1
+    T -- Yes --> U[Generate reporting analytics\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

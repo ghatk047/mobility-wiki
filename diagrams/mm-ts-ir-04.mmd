@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Detection]
+    A([Start]) --> B[Incident Detection\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state and flag degraded confidence\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    C -- Yes --> E[Recognise pattern\nAlpha Autonomous Delivery Platform]
+    D --> B
+    E --> F{Pattern recognised?\nwithin tolerance band?}
+    F -- No --> G[Incident Detection\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    F -- Yes --> H[Initial Assessment\nAlpha Ride H3, Google Maps Platform]
+  end
+
+  subgraph P2[Phase 2: Initial and Data Collection]
+    H --> I{Data collection successful?\nabove threshold?}
+    I -- No --> J[Backfill from last known state and flag degraded confidence\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    I -- Yes --> K[Incident Review\nStripe Connect, Braintree]
+  end
+
+  subgraph P3[Phase 3: Background Check and Fraud Investigation]
+    K --> L{Background check cleared?\neligible?}
+    L -- No --> M[Rejection\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    L -- Yes --> N[Fraud investigation initiated\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    M --> O([End])
+  end
+
+  subgraph P4[Phase 4: Claim Handling and Case Closure]
+    N --> P{Claim handled?\neligible for payout?}
+    P -- No --> Q[Incident Review\nStripe Connect, Braintree]
+    P -- Yes --> R[Case closure initiated\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    Q --> R
+  end
+
+  subgraph P5[Phase 5: Preventive Measures and Reporting]
+    R --> S{Preventive measures implemented?\ncap breached?}
+    S -- No --> T[Incident Review\nStripe Connect, Braintree]
+    S -- Yes --> U[Reporting and Compliance\nCA DMV Autonomous Vehicle Disengagement Report, Ride Report]
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    U --> V{Reporting completed?\ncompliant?}
+    V -- No --> W[Escalate to Special Investigations Unit\nAlpha ML Platform, Alpha Autonomous Delivery Platform]
+    V -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

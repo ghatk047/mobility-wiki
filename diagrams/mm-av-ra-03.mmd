@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection and Classification]
+    Start([Start]) --> DetectStrandedVehicle[Detect Stranded Vehicle\nProduction AV software stack]
+    DetectStrandedVehicle --> ClassifyDisengagementType[Classify Disengagement Type\nProduction AV software stack]
+  end
+
+  subgraph P2[Phase 2: Remote Assistance Initiation]
+    ClassifyDisengagementType --> InitiateRemoteAssistance[Initiate Remote Assistance\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P3[Phase 3: Technician Assignment and Arrival]
+    InitiateRemoteAssistance --> AssignTechnicianToVehicle[Assign Technician to Vehicle\nRemote assistance / fleet response tooling]
+    AssignTechnicianToVehicle --> TechnicianArrivesAtVehicle[Technician Arrives at Vehicle\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P4[Phase 4: Vehicle Condition Assessment and Repair]
+    TechnicianArrivesAtVehicle --> AssessVehicleCondition[Assess Vehicle Condition\nRemote assistance / fleet response tooling]
+    AssessVehicleCondition --> PerformRepairsOrReplaceVehicle[Perform Repairs or Replace Vehicle\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P5[Phase 5: Fleet Status Update and Reporting]
+    PerformRepairsOrReplaceVehicle --> UpdateFleetStatus[Update Fleet Status\nRemote assistance / fleet response tooling]
+    UpdateFleetStatus --> ReportIncidentToCADMV[Report Incident to CA DMV\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P6[Phase 6: Protocol Review and Improvement]
+    ReportIncidentToCADMV --> ReviewAndImproveProtocols[Review and Improve Protocols\nRemote assistance / fleet response tooling]
+  end
+
+  DetectStrandedVehicle -- No --> Start
+  ClassifyDisengagementType -- No --> DetectStrandedVehicle
+  AssignTechnicianToVehicle -- Exception --> Hold([Hold])
+  TechnicianArrivesAtVehicle -- Exception --> Hold
+  PerformRepairsOrReplaceVehicle -- Exception --> AssessVehicleCondition
+  UpdateFleetStatus -- Exception --> PerformRepairsOrReplaceVehicle
+  ReportIncidentToCADMV -- Exception --> UpdateFleetStatus
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DetectStrandedVehicle fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ClassifyDisengagementType fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssignTechnicianToVehicle fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TechnicianArrivesAtVehicle fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssessVehicleCondition fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PerformRepairsOrReplaceVehicle fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UpdateFleetStatus fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReportIncidentToCADMV fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ReviewAndImproveProtocols fill:#10b3c6,color:#fff,stroke:#10b3c6

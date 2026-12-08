@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Certification Initiation]
+    A([Start]) --> B[Stage 4 Completion\nVerification FAA Type Cert Process]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> D[TIA Request Submission\nFAA Type Cert Process]
+    C -- Yes --> E
+  end
+
+  subgraph P2[Phase 2: Training and Preparation]
+    E --> F[FAA Pilot Training\nFlight ops MRO software]
+    F --> G{Training completed?\nwithin tolerance band?}
+    G -- No --> H[Hold - Chief Pilot]
+    G -- Yes --> I[Flight Test Prep\nFlight ops MRO software]
+  end
+
+  subgraph P3[Phase 3: Aircraft Inspection and TIA Approval]
+    I --> J[Conforming Aircraft Inspect\nFlight ops MRO software]
+    J --> K{Inspection complete?\nabove target utilisation?}
+    K -- No --> L[Retest - DER, Flight ops MRO software]
+    K -- Yes --> M[TIA Approval\nFAA Type Cert Process]
+  end
+
+  subgraph P4[Phase 4: Initial Flight Test and Data Analysis]
+    M --> N[Initial Flight Test\nFlight ops MRO software]
+    N --> O{Test successful?\nsupply gap closed below 10 percent?}
+    O -- No --> P[Retest - Chief Pilot, Flight ops MRO software]
+    O -- Yes --> Q[Data Analysis and Reporting\nFlight ops MRO software]
+  end
+
+  subgraph P5[Phase 5: Certification Review and Decision]
+    Q --> R[Certification Review Meeting\nFAA Type Cert Process]
+    R --> S{Projected utilisation\nabove target?}
+    S -- No --> T[Re-evaluate - Certification Program Manager, FAA Type Cert Process]
+    S -- Yes --> U[Final Certification Decision\nFAA Type Cert Process]
+  end
+
+  subgraph P6[Phase 6: Final Actions and Closure]
+    U --> V([End])
+    T --> W[Escalate - Certification Program Manager, FAA Type Cert Process]
+    W --> X[Stage 4 Re-Verification\nFAA Type Cert Process]
+    X --> Y{Verification complete?\nabove 95 percent?}
+    Y -- No --> Z[Retest - Certification Program Manager, FAA Type Cert Process]
+    Y -- Yes --> V
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Initiate Geofence Request\nPopulus Mobility Manager]
+    B --> C{Geofence request approved?}
+    C -- No --> Rej1([Reject])
+    C -- Yes --> D[Define Geofence Boundaries\nOpenStreetMap OSM Foundation]
+  end
+
+  subgraph P2[Phase 2: Validation and Compliance]
+    D --> E[Validate Geofence with Regulatory Data\nCalifornia DMV Autonomous Vehicle Disengagement Report California DMV]
+    E --> F{Regulatory compliance met?}
+    F -- No --> Adjust1[Adjust Geofence for Compliance\nPopulus Mobility Manager]
+    Adjust1 --> F
+    F -- Yes --> G[Deploy Geofence to Fleet Management System\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Deployment and Monitoring]
+    G --> H{Deployment successful?}
+    H -- No --> Rej2([Hold])
+    H -- Yes --> I[Monitor Geofence Performance\nSnowflake Snowflake]
+  end
+
+  subgraph P4[Phase 4: Update and Publish]
+    I --> J{Performance within tolerance band?}
+    J -- No --> Adjust2[Update Geofence Based on Performance\nJoyride Fleet Management Dashboard]
+    Adjust2 --> I
+    J -- Yes --> K[Publish Updated Geofence Data\nOpenStreetMap OSM Foundation]
+  end
+
+  subgraph P5[Phase 5: Review and Documentation]
+    K --> L{Publish successful?}
+    L -- No --> Rej3([Escalate])
+    L -- Yes --> M[Review and Document Changes\nWorkday HCM Workforce Management]
+  end
+
+  subgraph P6[Phase 6: Notification]
+    M --> N{Documentation complete?}
+    N -- No --> Rej1
+    N -- Yes --> O[Notify Stakeholders of Changes\nZendesk Zendesk]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style O fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6

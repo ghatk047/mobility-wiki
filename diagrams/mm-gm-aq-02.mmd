@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Objectives]
+    Start([Start]) --> Step1_1[Define Campaign Objectives\nSnowflake]
+    Step1_1 --> Dec1{Objectives met?\nThresholds achieved?}
+    Dec1 -- Yes --> Step2_1[Launch Campaign\nStripe Connect]
+    Dec1 -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Develop and Monitor]
+    Step2_1 --> Step2_2[Develop Attribution Model\nDatabricks]
+    Step2_2 --> Step3_1[Monitor Campaign Performance\nSnowflake]
+    Step3_1 --> Dec2{Performance within tolerance?\nMetrics met?}
+    Dec2 -- Yes --> Step4_1[Evaluate Incremental Growth\nSnowflake]
+    Dec2 -- No --> Hold2([Hold])
+  end
+
+  subgraph P3[Phase 3: Adjust and Optimize]
+    Step4_1 --> Step3_2[Adjust Attribution Model\nDatabricks]
+    Step3_2 --> Step4_2[Optimize Campaign Budget\nStripe Connect]
+    Step4_2 --> Dec3{Budget optimization successful?\nCosts within limits?}
+    Dec3 -- Yes --> Step5_1[Update Marketing Strategy\nSalesforce]
+    Dec3 -- No --> Hold3([Hold])
+  end
+
+  subgraph P4[Phase 4: Reporting and Planning]
+    Step5_1 --> Step5_2[Report Findings to Stakeholders\nSalesforce]
+    Step5_2 --> Step6_1[Plan Next Campaign\nStripe Connect]
+    Step6_1 --> Dec4{Campaign planning successful?\nAll criteria met?}
+    Dec4 -- Yes --> End([End])
+    Dec4 -- No --> Hold4([Hold])
+  end
+
+  subgraph P5[Phase 5: Exception Handling]
+    Hold1 --> Step1_1
+    Hold2 --> Step3_1
+    Hold3 --> Step4_2
+    Hold4 --> Step6_1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6

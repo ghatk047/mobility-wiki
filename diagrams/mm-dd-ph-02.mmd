@@ -1,0 +1,67 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Confirmation and Package Selection]
+    Start([Start]) --> Step1[Order confirmation received\nFAA Part 107]
+    Step1 --> Decision1{Order valid?}
+    Decision1 -- No --> Exception1([Reject])
+    Decision1 -- Yes --> Step2[Package selection completed\nAlpha Drone Platform 2]
+    Step2 --> Decision2{Package preparation complete?}
+    Decision2 -- No --> Step2
+    Decision2 -- Yes --> P2Start([End of Phase 1])
+  end
+
+  subgraph P2[Phase 2: Containerisation and Loading]
+    P2Start --> Step3[Containerise package\nAlpha Drone Platform 2]
+    Step3 --> Decision3{Loading successful?}
+    Decision3 -- No --> Step3
+    Decision3 -- Yes --> Step4[Load into drone compartment\nAmazon MK30]
+    Step4 --> Decision4{Compartment loading complete?}
+    Decision4 -- No --> Step4
+    Decision4 -- Yes --> P3Start([End of Phase 2])
+  end
+
+  subgraph P3[Phase 3: Visual Inspection and Readiness Check]
+    P3Start --> Step5[Visual inspection\nFAA Part 135]
+    Step5 --> Decision5{Inspection passed?}
+    Decision5 -- No --> Exception2([Hold])
+    Decision5 -- Yes --> P4Start([End of Phase 3])
+  end
+
+  subgraph P4[Phase 4: Dispatch Preparation and Route Planning]
+    P4Start --> Step6[Dispatch preparation\nASTM F3548-21]
+    Step6 --> Decision6{Preparation complete?}
+    Decision6 -- No --> Step6
+    Decision6 -- Yes --> Step7[Route planning completed\nAmazon MK30]
+    Step7 --> Decision7{Route plan valid?}
+    Decision7 -- No --> Step7
+    Decision7 -- Yes --> P5Start([End of Phase 4])
+  end
+
+  subgraph P5[Phase 5: Obtain BVLOS Waiver Approval]
+    P5Start --> Step8[Submit BVLOS waiver request\nFAA Part 107]
+    Step8 --> Decision8{Waiver approved?}
+    Decision8 -- No --> Exception3([Escalate])
+    Decision8 -- Yes --> P6Start([End of Phase 5])
+  end
+
+  subgraph P6[Phase 6: Final Check and Handoff to Nest Operations]
+    P6Start --> Step9[Final check\nAlpha Drone Platform 2]
+    Step9 --> Decision9{Handoff successful?}
+    Decision9 -- No --> Step9
+    Decision9 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Decision1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision8 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Decision9 fill:#10b3c6,color:#fff,stroke:#10b3c6

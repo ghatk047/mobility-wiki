@@ -1,0 +1,46 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Placement Notification]
+    Start([Start]) --> OPN[Order Placement Notification\nAlpha Delivery Air]
+    OPN --> ORP[Order Readiness Prediction\nAlpha Autonomous Delivery Platform]
+    ORP --> DEC1{Prediction successful?}
+    DEC1 -- No --> EXC1([Exception])
+    DEC1 -- Yes --> CA[Courier Assignment\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P2[Phase 2: Courier Assignment]
+    CA --> DEC2{Courier assigned?}
+    DEC2 -- No --> EXC1
+    DEC2 -- Yes --> ARD[Autonomous Robot Dispatch\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Drone Delivery Initiation]
+    ARD --> DD[Drone Delivery Initiation\nAlpha Delivery Air]
+    DD --> OSU[Order Status Update\nAlpha Delivery Air]
+    OSU --> DEC3{Update successful?}
+    DEC3 -- No --> EXC1
+    DEC3 -- Yes --> CAN[Courier Arrival Notification\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Courier Arrival Notification]
+    CAN --> OCC[Order Completion Confirmation\nToast POS]
+    OCC --> DEC4{Completion confirmed?}
+    DEC4 -- No --> EXC1
+    DEC4 -- Yes --> PDR[Post-Delivery Review\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P5[Phase 5: Post-Delivery Review]
+    PDR --> SOC[System Optimization\nAlpha Autonomous Delivery Platform]
+    SOC --> DEC5{Optimization complete?}
+    DEC5 -- No --> EXC1
+    DEC5 -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style EXC1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DEC1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DEC5 fill:#10b3c6,color:#fff,stroke:#10b3c6

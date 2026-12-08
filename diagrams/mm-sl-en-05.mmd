@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Trip Completion]
+    A([Start]) --> B[Trip completion\nnotification received\nAlpha ML Platform]
+    B --> C{Data ingestion\nsuccessful?}
+    C -- Yes --> D[Rider rating submitted\nStripe Connect]
+    C -- No --> E[Ingest data from\ndifferent sources\nAlpha ML Platform]
+    D --> F{Rating above\nthreshold?}
+    F -- Yes --> G[Benefit eligibility\ncleared\nJoyride Fleet Management Dashboard]
+    F -- No --> H[Re-evaluate rating\nand re-assign if necessary\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Performance Evaluation]
+    G --> I[Performance evaluation\ncompleted\nAlpha ML Platform]
+    I --> J{Projected utilisation\nabove target?}
+    J -- Yes --> K[Benefit assignment\ncleared\nStripe Connect]
+    J -- No --> L[Re-evaluate performance\nand re-assign if necessary\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Benefit Assignment]
+    K --> M[Benefits communicated\nto rider\nTwilio]
+    M --> N{Communication successful?}
+    N -- Yes --> O[Benefit assignment\ncompleted\nStripe Connect]
+    N -- No --> H
+  end
+
+  subgraph P4[Phase 4: Feedback Collection]
+    L --> P[Feedback collected\nAlpha ML Platform]
+    P --> Q{Feedback quality\ntested?}
+    Q -- Yes --> R[Review and adjust benefits\nJoyride Fleet Management Dashboard]
+    Q -- No --> S[Retrain feedback model\nand re-collect if necessary\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Continuous Improvement]
+    R --> T{Supply gap closed\nbelow 10 percent?}
+    T -- Yes --> U[Continuous improvement\ninitiated\nStripe Connect]
+    T -- No --> V[Re-evaluate benefits\nand re-assign if necessary\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Performance Monitoring]
+    U --> W[Performance monitored\ncontinuously\nAlpha ML Platform]
+    W --> X{Continuous improvement\ntargets met?}
+    X -- Yes --> Y([End])
+    X -- No --> T
+  end
+
+  E --> B
+  H --> D
+  S --> L
+  V --> I
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6

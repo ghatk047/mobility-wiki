@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Requisition Initiation]
+    A([Start]) --> B[Initiate requisition\nWorkday HCM]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Review and approve\nrequisition Workday HCM]
+    D --> E{Forecast validation passed?\nwithin tolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Conduct market analysis\nDatabricks]
+    F --> G{Strategy generated?\nabove target utilisation?}
+    G -- No --> F
+    G -- Yes --> H[Set compensation package\nWorkday HCM]
+  end
+
+  subgraph P2[Phase 2: Candidate Screening and Recruitment]
+    H --> I[Recruitment campaign launch\nSalesforce]
+    I --> J{Data ingestion successful?\nabove 95 percent?}
+    J -- No --> I
+    J -- Yes --> K[Screen candidate applications\nSalesforce]
+    K --> L{Candidate screening passed?\neligible for interview?}
+    L -- No --> K
+    L -- Yes --> M[Interview candidate\nZendesk]
+    M --> N{Interview outcome\nclear to hire?}
+    N -- No --> M
+    N -- Yes --> O[Make hiring decision\nWorkday HCM]
+  end
+
+  subgraph P3[Phase 3: Hiring and Headcount Control]
+    O --> P{Adjustment successful?\nsupply gap below 10 percent?}
+    P -- No --> O
+    P -- Yes --> Q[Extend offer\nWorkday HCM]
+    Q --> R{Final headcount control approved?\ncap not breached?}
+    R -- No --> Q
+    R -- Yes --> S[Finalize headcount control\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Onboarding and Integration]
+    S --> T[Onboarding plan developed\nWorkday HCM]
+    T --> U{Training completed?\neligible for onboarding?}
+    U -- No --> T
+    U -- Yes --> V[Assign to team\nNetSuite]
+  end
+
+  subgraph P5[Phase 5: Confirmation and Compliance]
+    V --> W[Probation review and confirmation\nNetSuite]
+    W --> X{Standards met?\neligible for permanent role?}
+    X -- No --> V
+    X -- Yes --> Y([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Quality Defect Detection]
+    Start([Start]) --> DetectDefect[Quality Defect Detection\nJoyride Fleet Management Dashboard]
+    DetectDefect --> EscalateSupplier{Defect meets escalation criteria?}
+    EscalateSupplier -- Yes --> InitialEscalation[Initial Escalation to Supplier\nZendesk]
+    EscalateSupplier -- No --> DetectDefect
+  end
+
+  subgraph P2[Phase 2: Root Cause Analysis]
+    InitialEscalation --> RootCauseAnalysis[Root Cause Analysis\nDatabricks]
+    RootCauseAnalysis --> EvaluateResponse{Supplier response meets expectations?}
+    EvaluateResponse -- Yes --> CorrectiveActionPlan[Corrective Action Plan Development\nSnowflake]
+    EvaluateResponse -- No --> SupplierReview[Supplier Performance Review\nWorkday HCM]
+  end
+
+  subgraph P3[Phase 3: Implementation of Corrective Actions]
+    CorrectiveActionPlan --> ImplementActions[Implementation of Corrective Actions\nJoyride Fleet Management Dashboard]
+    ImplementActions --> VerifyActions{Corrective actions verified?}
+    VerifyActions -- Yes --> ReviewActions[Review of Corrective Actions\nJoyride Fleet Management Dashboard]
+    VerifyActions -- No --> ImplementActions
+  end
+
+  subgraph P4[Phase 4: Continuous Improvement Planning]
+    ReviewActions --> ContinuousImprovement[Continuous Improvement Planning\nDatabricks]
+    ContinuousImprovement --> FinalEscalation{Final escalation criteria met?}
+    FinalEscalation -- Yes --> End([End])
+    FinalEscalation -- No --> SupplierReview
+  end
+
+  subgraph P5[Phase 5: Supplier Performance Review]
+    SupplierReview --> ImprovePerformance{Supplier performance improved?}
+    ImprovePerformance -- Yes --> ContinuousImprovement
+    ImprovePerformance -- No --> EscalateSupplier
+  end
+
+  subgraph P6[Phase 6: Final Documentation and Closeout]
+    End --> DocumentFinal[Final Escalation and Documentation\nZendesk]
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style EscalateSupplier fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style EvaluateResponse fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style VerifyActions fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalEscalation fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ImprovePerformance fill:#10b3c6,color:#fff,stroke:#10b3c6

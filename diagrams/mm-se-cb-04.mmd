@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> Step1_1[Data Collection from Fleet Management Dashboards\nJoyride Fleet Management Dashboard]
+    Step1_1 --> Dec1_1{Data collection complete?}
+    Dec1_1 -- Yes --> Step2_1[Data Ingestion and Integration\nSnowflake]
+    Dec1_1 -- No --> Exception1([Exception])
+  end
+
+  subgraph P2[Phase 2: Emissions Calculation]
+    Step2_1 --> Dec2_1{Emissions data valid?}
+    Dec2_1 -- Yes --> Step3_1[Emissions Calculation and Reporting\nDatabricks]
+    Dec2_1 -- No --> Exception1
+    Step3_1 --> Dec3_1{Emissions report accurate?}
+    Dec3_1 -- Yes --> Step4_1[Battery Recycling and Reuse Analysis\nSnowflake]
+    Dec3_1 -- No --> Step3_1
+  end
+
+  subgraph P3[Phase 3: Regulatory Compliance]
+    Step4_1 --> Dec4_1{Battery recycling data complete?}
+    Dec4_1 -- Yes --> Step5_1[Regulatory Compliance Review\nRide Report]
+    Dec4_1 -- No --> Exception1
+    Step5_1 --> Dec5_1{Compliance with GHG Protocol Scope 3?}
+    Dec5_1 -- Yes --> Step6_1[Stakeholder Reporting Preparation\nSalesforce]
+    Dec5_1 -- No --> Step5_1
+  end
+
+  subgraph P4[Phase 4: Internal Audit]
+    Step6_1 --> Dec6_1{Stakeholder report complete?}
+    Dec6_1 -- Yes --> Step7_1[Internal Audit and Assurance\nWorkday HCM]
+    Dec6_1 -- No --> Exception1
+    Step7_1 --> Dec7_1{Audit findings resolved?}
+    Dec7_1 -- Yes --> Step8_1[External Audit and Certification\nZendesk]
+    Dec7_1 -- No --> Step7_1
+  end
+
+  subgraph P5[Phase 5: Stakeholder Engagement]
+    Step8_1 --> Dec8_1{Certification complete?}
+    Dec8_1 -- Yes --> Step9_1[Stakeholder Engagement and Communication\nSalesforce]
+    Dec8_1 -- No --> Exception1
+    Step9_1 --> Dec9_1{Engagement successful?}
+    Dec9_1 -- Yes --> Step10_1[Continuous Improvement Planning\nDatabricks]
+    Dec9_1 -- No --> Step9_1
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement]
+    Step10_1 --> Dec10_1{Improvement plan complete?}
+    Dec10_1 -- Yes --> End([End])
+    Dec10_1 -- No --> Exception1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec9_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec10_1 fill:#10b3c6,color:#fff,stroke:#10b3c6

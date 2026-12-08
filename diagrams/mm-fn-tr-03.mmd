@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identification]
+    A([Start]) --> B[Identify Foreign Exchange Exposures\nSnowflake]
+    B --> C{Exposure above\nrisk threshold?}
+    C -- No --> B
+    C -- Yes --> D[Assess Risk Appetite and Limits\nNetSuite]
+  end
+
+  subgraph P2[Phase 2: Hedging Selection]
+    D --> E{Risk appetite within limits?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Select Hedging Instruments\nDatabricks]
+    F --> G{Instruments selected?}
+    G -- No --> F
+    G -- Yes --> H[Execute Hedging Transactions\nKubernetes]
+  end
+
+  subgraph P3[Phase 3: Monitoring]
+    H --> I{Transaction successful?}
+    I -- No --> Rej1
+    I -- Yes --> J[Monitor Foreign Exchange Rates\nApache Kafka]
+    J --> K{Rate changes significant?}
+    K -- No --> J
+    K -- Yes --> L[Adjust Hedging Strategy\nRay]
+  end
+
+  subgraph P4[Phase 4: Reporting]
+    L --> M{Strategy effective?}
+    M -- No --> Rej1
+    M -- Yes --> N[Prepare Financial Reports\nWorkday]
+    N --> O[Review and Approve Reports\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Policy Update]
+    O --> P{Reports approved?}
+    P -- No --> N
+    P -- Yes --> Q[Update Risk Management Policies\nSalesforce]
+    Q --> R{Policies updated?}
+    R -- No --> Q
+    R -- Yes --> S[Communicate with Stakeholders\nZendesk]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    S --> T{Stakeholders notified?}
+    T -- No --> S
+    T -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,74 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: KPI Definition Review]
+    A([Start]) --> B[Initiate KPI Definition Review\nWorkday]
+    B --> C{Review complete?}
+    C -- Yes --> D[Validate KPI Data Integrity\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Financial Close and Analysis]
+    D --> E{Data integrity valid?}
+    E -- No --> BACKFILL1[Re-initiate KPI Definition Review\nWorkday]
+    BACKFILL1 --> B
+    E -- Yes --> F[Perform Financial Close and Subledger Reconciliation\nNetSuite]
+    F --> G{Close complete?}
+    G -- No --> BACKFILL2[Re-validate KPI Data Integrity\nSnowflake]
+    BACKFILL2 --> D
+    G -- Yes --> H[Generate Contribution Margin Analysis\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Operating Income Statement and Drafting]
+    H --> I{Analysis complete?}
+    I -- No --> BACKFILL3[Re-perform Financial Close and Subledger Reconciliation\nNetSuite]
+    BACKFILL3 --> F
+    I -- Yes --> J[Prepare Operating Income Statement\nSnowflake]
+    J --> K{Statement prepared?}
+    K -- No --> BACKFILL4[Re-generate Contribution Margin Analysis\nDatabricks]
+    BACKFILL4 --> H
+    K -- Yes --> L[Draft Investor Relations Report\nSalesforce]
+  end
+
+  subgraph P4[Phase 4: Review and Approval]
+    L --> M{Report drafted?}
+    M -- No --> BACKFILL5[Re-prepare Operating Income Statement\nSnowflake]
+    BACKFILL5 --> J
+    M -- Yes --> N[Review and Approve IR Report\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Publishing]
+    N --> O{Report approved?}
+    O -- No --> BACKFILL6[Re-draft Investor Relations Report\nSalesforce]
+    BACKFILL6 --> L
+    O -- Yes --> P[Publish IR Report and Regulatory Filings\nSalesforce]
+  end
+
+  subgraph P6[Phase 6: Monitoring and Updating]
+    P --> Q{Publishing complete?}
+    Q -- No --> BACKFILL7[Re-review and Approve IR Report\nZendesk]
+    BACKFILL7 --> N
+    Q -- Yes --> R[Monitor KPI Performance and Compliance\nKubernetes]
+    R --> S{Performance monitored?}
+    S -- No --> BACKFILL8[Re-publish IR Report and Regulatory Filings\nSalesforce]
+    BACKFILL8 --> P
+    S -- Yes --> T[Update KPI Definitions and Targets\nDatabricks]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL5 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL6 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL7 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL8 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

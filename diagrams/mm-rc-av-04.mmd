@@ -1,0 +1,72 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> NodeA[Initiate data collection\nCA DMV Autonomous Vehicle Disengagement Report]
+    NodeA --> DecA{Data completeness above 95 percent?}
+    DecA -- No --> Rework1[Backfill missing data\nCA DMV Autonomous Vehicle Disengagement Report]
+    Rework1 --> NodeA
+    DecA -- Yes --> NodeB[Review safety data\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Safety Data Review]
+    NodeB --> DecB{Safety data meets standards?}
+    DecB -- No --> Exception1([Reject])
+    DecB -- Yes --> NodeC[Prepare briefing document\nTwilio Twilio Inc.]
+  end
+
+  subgraph P3[Phase 3: Regulator Briefing Preparation]
+    NodeC --> DecC{Briefing prepared successfully?}
+    DecC -- No --> Rework2[Revise briefing content\nTwilio Twilio Inc.]
+    Rework2 --> NodeC
+    DecC -- Yes --> NodeD[Execute regulator briefing\nTwilio Twilio Inc.]
+  end
+
+  subgraph P4[Phase 4: Feedback Analysis]
+    NodeD --> DecD{Feedback received successfully?}
+    DecD -- No --> Exception1
+    DecD -- Yes --> NodeE[Analyze feedback\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Action Plan Implementation]
+    NodeE --> DecE{Action plan implemented successfully?}
+    DecE -- No --> Rework3[Adjust action plan\nJoyride Fleet Management Dashboard Joyride]
+    Rework3 --> NodeE
+    DecE -- Yes --> NodeF[Setup continuous monitoring\nPopulus Mobility Manager Populus AI]
+  end
+
+  subgraph P6[Phase 6: Continuous Monitoring]
+    NodeF --> DecF{Monitoring setup successful?}
+    DecF -- No --> Rework4[Reconfigure monitoring parameters\nPopulus Mobility Manager Populus AI]
+    Rework4 --> NodeF
+    DecF -- Yes --> NodeG[Execute continuous monitoring\nPopulus Mobility Manager Populus AI]
+  end
+
+  subgraph P7[Phase 7: Regulatory Reporting]
+    NodeG --> DecG{Monitoring data within tolerance?}
+    DecG -- No --> Exception2([Hold])
+    DecG -- Yes --> NodeH[Update regulatory report\nStripe Connect Stripe]
+    NodeH --> DecH{Report updated successfully?}
+    DecH -- No --> Rework5[Revise and resubmit report\nStripe Connect Stripe]
+    Rework5 --> NodeH
+    DecH -- Yes --> NodeI[Submit regulatory report\nStripe Connect Stripe]
+  end
+
+  subgraph P8[Phase 8: Reporting Submission]
+    NodeI --> DecI{Report submission successful?}
+    DecI -- No --> Exception2
+    DecI -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecG fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecH fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecI fill:#10b3c6,color:#fff,stroke:#10b3c6

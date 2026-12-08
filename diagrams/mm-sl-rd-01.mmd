@@ -1,0 +1,72 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Consumer Registration]
+    Start([Start]) --> Reg[Consumer Registration\nStripe Connect]
+    Reg --> Verif{Registration successful?}
+    Verif -- Yes --> EmailVer[Email Verification\nTwilio]
+    Verif -- No --> Reject1([Reject])
+    EmailVer --> Verif2{Verification successful?}
+    Verif2 -- Yes --> BackCheckReq[Background Check Request\nCheckr]
+    Verif2 -- No --> Reject1
+  end
+
+  subgraph P2[Phase 2: Background and Fraud Screening]
+    BackCheckReq --> BackCheckDec{Background check cleared?}
+    BackCheckDec -- Yes --> FraudScreen[Fraud Screening\nAlpha ML Platform]
+    BackCheckDec -- No --> Reject2([Reject])
+    FraudScreen --> FraudDec{Fraud score acceptable?}
+    FraudDec -- Yes --> AccountRev[Account Review\nStripe Connect]
+    FraudDec -- No --> Reject2
+  end
+
+  subgraph P3[Phase 3: Account Activation]
+    AccountRev --> RevDec{Review approved?}
+    RevDec -- Yes --> AccountAct[Account Activation\nStripe Connect]
+    RevDec -- No --> Reject3([Reject])
+    AccountAct --> ActDec{Activation successful?}
+    ActDec -- Yes --> DriverMatch[Driver Matching\nAlpha ML Platform]
+    ActDec -- No --> Reject3
+  end
+
+  subgraph P4[Phase 4: Assignment and Rebalancing]
+    DriverMatch --> MatchDec{Driver matched?}
+    MatchDec -- Yes --> CourierAssign[Courier Assignment\nAlpha Autonomous Delivery Platform]
+    MatchDec -- No --> DriverMatch
+    CourierAssign --> AssignDec{Courier assigned?}
+    AssignDec -- Yes --> VehicleRebalance[Vehicle Rebalancing\nJoyride Fleet Management Dashboard]
+    AssignDec -- No --> CourierAssign
+    VehicleRebalance --> RebalanceDec{Rebalancing complete?}
+    RebalanceDec -- Yes --> PermitCheck[Permit Compliance Check\nRide Report]
+    RebalanceDec -- No --> VehicleRebalance
+  end
+
+  subgraph P5[Phase 5: Deactivation and Closure]
+    PermitCheck --> PermitDec{Permit compliance met?}
+    PermitDec -- Yes --> DeactReq[Account Deactivation Request\nStripe Connect]
+    PermitDec -- No --> Reject4([Reject])
+    DeactReq --> DeactDec{Deactivation request approved?}
+    DeactDec -- Yes --> FinalClosure[Final Account Closure\nStripe Connect]
+    DeactDec -- No --> DeactReq
+  end
+
+  subgraph P6[Phase 6: Completion]
+    FinalClosure --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Reject4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Verif fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Verif2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style BackCheckDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FraudDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RevDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ActDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MatchDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssignDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RebalanceDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PermitDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DeactDec fill:#10b3c6,color:#fff,stroke:#10b3c6

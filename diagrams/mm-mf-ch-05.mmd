@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Battery Health Check]
+    A([Start]) --> B[Initiate Battery Health Check\nJoyride Fleet Management Dashboard]
+    B --> C{Data completeness above 95 percent?}
+    C -- No --> D[Recollect and ingest data\nJoyride Fleet Management Dashboard]
+    D --> B
+    C -- Yes --> E[Analyze Battery Data\nLacuna Technologies]
+  end
+
+  subgraph P2[Phase 2: Degradation Patterns Identification]
+    E --> F{Degradation patterns identified?}
+    F -- No --> G[Reanalyze battery data\nLacuna Technologies]
+    G --> E
+    F -- Yes --> H[Identify Degradation Patterns\nPopulus Mobility Manager]
+  end
+
+  subgraph P3[Phase 3: Maintenance Actions Determination]
+    H --> I{Maintenance actions determined?}
+    I -- No --> J[Reevaluate maintenance criteria\nJoyride Fleet Management Dashboard]
+    J --> H
+    I -- Yes --> K[Determine Maintenance Actions\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Task Scheduling and Execution]
+    K --> L{Tasks scheduled successfully?}
+    L -- No --> M[Reschedule tasks\nJoyride Fleet Management Dashboard]
+    M --> K
+    L -- Yes --> N[Perform Battery Swap or Replacement\nLacuna Technologies]
+  end
+
+  subgraph P5[Phase 5: Record Update and Review]
+    N --> O{Battery swap/replacement successful?}
+    O -- No --> P[Rerun battery replacement process\nLacuna Technologies]
+    P --> N
+    O -- Yes --> Q[Update Battery Health Records\nJoyride Fleet Management Dashboard]
+    Q --> R[Review and Report\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Strategy Adjustment]
+    R --> S{Projected utilisation above target?}
+    S -- No --> T[Adjust Maintenance Strategy\nJoyride Fleet Management Dashboard]
+    T --> U[Implement Changes\nJoyride Fleet Management Dashboard]
+    U --> V{Changes implemented successfully?}
+    V -- No --> W[Rerun strategy adjustment process\nJoyride Fleet Management Dashboard]
+    W --> T
+    S -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

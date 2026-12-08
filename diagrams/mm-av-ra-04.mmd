@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Assessment]
+    A([Start]) --> B[Receive emergency request\nCA DMV Autonomous Vehicle Disengagement Report]
+    B --> C{Situation assessment\nabove 95 percent complete?}
+    C -- No --> B
+    C -- Yes --> D[Assess situation\nAlphaSim Alpha AV internal]
+  end
+
+  subgraph P2[Phase 2: Remote Assistance Initiation]
+    D --> E{Forecast error within\ntolerance band?}
+    E -- No --> F[Initiate remote assistance\nSimulation City Alpha AV internal]
+    E -- Yes --> G[Assess situation\nAlphaSim Alpha AV internal]
+  end
+
+  subgraph P3[Phase 3: Handover Preparation]
+    G --> H{Projected utilisation\nabove target?}
+    H -- No --> I[Prepare handover\nCastle Alpha AV internal]
+    H -- Yes --> J[Handover preparation\ncomplete]
+  end
+
+  subgraph P4[Phase 4: Handover Execution]
+    J --> K[Execute handover\nProduction AV software stack]
+    K --> L{Supply gap closed\nbelow 10 percent?}
+    L -- No --> M[Re-initiate remote assistance\nSimulation City Alpha AV internal]
+    L -- Yes --> N[Monitor handover process\nSimulation City Alpha AV internal]
+  end
+
+  subgraph P5[Phase 5: Post-Handover Review]
+    N --> O{Projected utilisation\nabove target?}
+    O -- No --> P[Review handover\nAlphaSim Alpha AV internal]
+    O -- Yes --> Q[Post-handover review\ncomplete]
+  end
+
+  subgraph P6[Phase 6: System Update and Policy Review]
+    Q --> R{Supply gap closed\nbelow 10 percent?}
+    R -- No --> S[Update AV system\nZeekr platform Geely / Zeekr]
+    R -- Yes --> T[Review policies\nSimulation City Alpha AV internal]
+    S --> U[Document incident\nCA DMV Autonomous Vehicle Disengagement Report]
+    T --> V{Projected utilisation\nabove target?}
+    V -- No --> W[Adjust policies\nSimulation City Alpha AV internal]
+    V -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c

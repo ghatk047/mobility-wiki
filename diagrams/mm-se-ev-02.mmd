@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Needs Assessment]
+    A([Start]) --> B[Define charging needs\nassessment Snowflake]
+    B --> C{Data ingestion successful?}
+    C -- Yes --> D[Identify potential locations\nPopulus Mobility Manager]
+    C -- No --> E[Backfill from last known state\nand flag degraded confidence Populus Mobility Manager]
+    E --> D
+  end
+
+  subgraph P2[Phase 2: Compliance and Proposals]
+    D --> F[Conduct regulatory compliance review Ride Report]
+    F --> G{Regulatory compliance met?}
+    G -- No --> H[Escalate to legal counsel Ride Report]
+    G -- Yes --> I[Evaluate partner proposals Salesforce]
+    I --> J{Partner proposal approved?}
+    J -- No --> K[Return to Populus Mobility Manager for adjustments Salesforce]
+    J -- Yes --> L[Select charging infrastructure providers Workday HCM]
+  end
+
+  subgraph P3[Phase 3: Siting Plans and Deployment]
+    L --> M[Finalize siting plans Blue Systems]
+    M --> N{Siting plan approved?}
+    N -- No --> O[Return to Populus Mobility Manager for adjustments Blue Systems]
+    N -- Yes --> P[Deploy charging infrastructure Joyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Operations and Monitoring]
+    P --> Q[Monitor and optimize operations Databricks]
+    Q --> R{Supply gap closed below 10 percent?}
+    R -- No --> S[Adjust supply to close gap Databricks]
+    R -- Yes --> T[Review and report compliance Lacuna Technologies]
+  end
+
+  subgraph P5[Phase 5: Fleet Management Updates]
+    T --> U[Update fleet management systems Joyride Fleet Management Dashboard]
+    U --> V{Fleet management update successful?}
+    V -- No --> W[Suspend operations until resolved Joyride Fleet Management Dashboard]
+    V -- Yes --> X([End])
+  end
+
+  subgraph P6[Phase 6: Feedback and Improvement]
+    X --> Y[Collect feedback from operators Lacuna Technologies]
+    Y --> Z{Projected utilisation above target?}
+    Z -- No --> A
+    Z -- Yes --> X
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Ticket Creation and Assignment]
+    A([Start]) --> B[Initial Support Ticket\nCreation Zendesk]
+    B --> C{Ticket assigned successfully?}
+    C -- No --> B
+    C -- Yes --> D[Ticket Assignment Zendesk]
+    D --> E{Execution successful?}
+    E -- No --> B
+    E -- Yes --> F[Data Retrieval and Validation Snowflake]
+  end
+
+  subgraph P2[Phase 2: Data Processing]
+    F --> G{Data ingestion\nsuccessful?}:::decision1
+    G -- No --> H[Backfill from last known state\nand flag degraded confidence]:::rework1
+    G -- Yes --> I[Adjustment Calculation Stripe Connect]
+    I --> J{Forecast validation passed?}:::decision2
+    J -- No --> H
+    J -- Yes --> K[Fare/Order Adjustment Execution Stripe Connect]
+  end
+
+  subgraph P3[Phase 3: Compliance and Approval]
+    K --> L{Strategy generated?\nProjected utilisation above target?}:::decision3
+    L -- No --> M[Adjustment successful?\nSupply gap closed below 10 percent?]:::rework2
+    L -- Yes --> N[Compliance Check Ride Report]
+    N --> O{Review meets standards?}
+    O -- No --> P[Escalation to Escalations Lead Zendesk]
+    O -- Yes --> Q[Fare/Order Adjustment Execution Stripe Connect]
+  end
+
+  subgraph P4[Phase 4: Execution and Notification]
+    Q --> R[Fare/Order Adjustment\nExecution Stripe Connect]
+    R --> S{Customer notification\ncleared?}
+    S -- No --> T[Customer Notification Twilio]
+    S -- Yes --> U[Post-Resolution Review Snowflake]
+  end
+
+  subgraph P5[Phase 5: Post-Resolution and Continuous Improvement]
+    U --> V{Continuous improvement\ntriggered?}:::decision4
+    V -- No --> W[End]
+    V -- Yes --> X[Continuous Improvement Zendesk]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

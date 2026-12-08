@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Complaint Registration]
+    A([Start]) --> B[Receive complaint\nZendesk]
+    B --> C{Complaint registered?\nZendesk}
+    C -- Yes --> D[Register complaint\nZendesk]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Initial Assessment]
+    D --> F[Initial assessment\nSnowflake]
+    F --> G{Data ingestion\nsuccessful?}
+    G -- No --> H[Backfill data\nSnowflake]
+    G -- Yes --> I[Assessment complete?\nSnowflake]
+    I -- No --> F
+    I -- Yes --> J[Notify involved parties\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Employee Interview]
+    J --> K[Interview employee\nWorkday]
+    K --> L{Interview completed?\nWorkday}
+    L -- No --> K
+    L -- Yes --> M[Review company policies\nWorkday]
+  end
+
+  subgraph P4[Phase 4: Policy Review and Evidence Gathering]
+    M --> N{Company policy\nreviewed?}
+    N -- No --> O[Review company policies\nWorkday]
+    N -- Yes --> P[Gather additional evidence\nSnowflake]
+    P --> Q{Evidence gathered?\nSnowflake}
+    Q -- No --> P
+    Q -- Yes --> R[Final investigation report\nDatabricks]
+  end
+
+  subgraph P5[Phase 5: Report and Resolution Determination]
+    R --> S[Generate final report\nDatabricks]
+    S --> T{Report complete?\nDatabricks}
+    T -- No --> S
+    T -- Yes --> U[Determine resolution\nWorkday]
+  end
+
+  subgraph P6[Phase 6: Implement and Follow-Up]
+    U --> V[Implement resolution\nWorkday]
+    V --> W{Resolution implemented?\nWorkday}
+    W -- No --> V
+    W -- Yes --> X[Follow-up with employee\nZendesk]
+    X --> Y{Follow-up complete?\nZendesk}
+    Y -- No --> X
+    Y -- Yes --> Z([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    Start([Start]) --> ReqRec[Request Reception\nAlpha ML Platform]
+    ReqRec --> ETA[Initial ETA Calculation\nAlpha Ride AlphaETA]
+    ETA --> DecA{ETA within acceptable range?}
+    DecA -- No --> ReqRec
+    DecA -- Yes --> DriverCheck[Driver Availability Check\nAlpha Ride H3]
+  end
+
+  subgraph P2[Phase 2: Co-Rider Matching]
+    DriverCheck --> Match[Co-Rider Matching\nAlpha ML Platform]
+    Match --> DecB{Matching successful?}
+    DecB -- No --> ReqRec
+    DecB -- Yes --> Dispatch[Dispatch Notification\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Pickup ETA Calculation]
+    Dispatch --> PickupETA[Pickup ETA Calculation\nAlpha Ride AlphaETA]
+    PickupETA --> DecC{Pickup ETA within tolerance?}
+    DecC -- No --> ReqRec
+    DecC -- Yes --> Rebalance[Vehicle Rebalancing\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Remote Assistance Check]
+    Rebalance --> AssistCheck[Remote Assistance Check\nProduction AV software stack perception, prediction, planning, control]
+    AssistCheck --> DecD{Assistance required?}
+    DecD -- No --> AssignCourier[Courier Assignment\nAlpha Autonomous Delivery Platform]
+    DecD -- Yes --> ReqRec
+  end
+
+  subgraph P5[Phase 5: Final ETA Update]
+    AssignCourier --> FinalETA[Final ETA Update\nAlpha Ride AlphaETA]
+    FinalETA --> DecE{Final ETA within tolerance?}
+    DecE -- No --> ReqRec
+    DecE -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ReqRec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ETA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DriverCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Match fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dispatch fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PickupETA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Rebalance fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssistCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AssignCourier fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalETA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

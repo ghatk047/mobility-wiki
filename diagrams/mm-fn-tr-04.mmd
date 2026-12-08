@@ -1,0 +1,37 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitPlan[Initiate Capital Raise Plan\nSalesforce]
+    InitPlan --> PrepProjections[Prepare Financial Projections\nDatabricks]
+    PrepProjections --> DDiligence[Conduct Due Diligence\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Negotiation]
+    DDiligence --> TermsNegotiation[Negotiate Terms and Conditions\nNetSuite]
+    TermsNegotiation --> CloseDeal[Close Investment Deal\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Deployment]
+    CloseDeal --> UpdateModels[Update Financial Models\nDatabricks]
+    UpdateModels --> DeployCapital[Deploy New Capital\nKubernetes]
+  end
+
+  subgraph P4[Phase 4: Monitoring]
+    DeployCapital --> MonitorPerformance[Monitor Financial Performance\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Reporting and Review]
+    MonitorPerformance --> ReportInvestors[Report to Investors\nSalesforce]
+    ReportInvestors --> AdjustStrategy[Review and Adjust Strategy\nDatabricks]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    AdjustStrategy --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DDiligence fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TermsNegotiation fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DeployCapital fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style MonitorPerformance fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,51 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Detection]
+    A([Start]) --> B[Detect incident\nFlight operations and MRO software]
+    B --> C{Incident severity\nabove threshold?}
+    C -- No --> B
+    C -- Yes --> D[Report incident to\nDirector of Operations - Part 135]
+  end
+
+  subgraph P2[Phase 2: Initial Assessment]
+    D --> E[Initial assessment\nFlight operations and MRO software]
+    E --> F{Assessment findings\nwithin tolerance band?}
+    F -- No --> Hold1([Hold])
+    F -- Yes --> G[Compile safety report\nCertification Program Manager]
+  end
+
+  subgraph P3[Phase 3: Safety Report Compilation]
+    G --> H{Report completeness\nabove 95 percent?}
+    H -- No --> BACKFILL[Backfill missing data\nFlight operations and MRO software]
+    BACKFILL --> G
+    H -- Yes --> I[Review and approve report\nDesignated Engineering Representative]
+  end
+
+  subgraph P4[Phase 4: Review and Approval]
+    I --> J{Approval status\napproved?}
+    J -- No --> Hold1
+    J -- Yes --> K[Submit to FAA\nVertiport Operations Manager]
+  end
+
+  subgraph P5[Phase 5: Report Submission to FAA]
+    K --> L{Submission confirmation\nreceived?}
+    L -- No --> BACKFILL2[Retry submission\nFlight operations and MRO software]
+    BACKFILL2 --> K
+    L -- Yes --> M[Plan follow-up actions\nGround Handling Supervisor]
+  end
+
+  subgraph P6[Phase 6: Follow-Up Actions Planning]
+    M --> N{Action plan completeness\nabove 80 percent?}
+    N -- No --> Hold1
+    N -- Yes --> O[Implement corrective actions\nFlight Test Engineer]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style M fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,48 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Change Identification]
+    Start([Start]) --> IdentifyChanges[Identify Relevant Regulatory Changes\nRegulatory Affairs Director]
+    IdentifyChanges --> AssessImpact[Assess Regulatory Impact\nCompliance Analyst]
+  end
+
+  subgraph P2[Phase 2: Stakeholder Engagement and Strategy Development]
+    AssessImpact --> EngageStakeholders[Engage with Stakeholders\nGovernment Relations Lead]
+    EngageStakeholders --> DevelopStrategies[Develop Mitigation Strategies\nRegulatory Affairs Director]
+  end
+
+  subgraph P3[Phase 3: Policy Update and Implementation]
+    DevelopStrategies --> UpdatePolicies[Update Internal Policies and Procedures\nCompliance Analyst]
+    UpdatePolicies --> ImplementChanges[Implement Changes\nMunicipal Permitting Manager]
+  end
+
+  subgraph P4[Phase 4: Compliance Monitoring]
+    ImplementChanges --> MonitorCompliance[Monitor Compliance\nCompliance Analyst]
+    MonitorCompliance --> ReviewAdjustStrategies[Review and Adjust Strategies\nRegulatory Affairs Director]
+  end
+
+  subgraph P5[Phase 5: Reporting and Future Preparation]
+    ReviewAdjustStrategies --> ReportLeadership[Report to Leadership\nRegulatory Affairs Director]
+    ReportLeadership --> PrepareFutureChanges[Prepare for Future Changes\nGovernment Relations Lead]
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    EngageStakeholders --> StakeholderDecision{Engagement success rate above 80 percent?}
+    StakeholderDecision -- No --> Hold([Hold])
+    StakeholderDecision -- Yes --> DevelopStrategies
+    UpdatePolicies --> PolicyUpdateDecision{Policy update compliance above 95 percent?}
+    PolicyUpdateDecision -- No --> RevertChanges[Revert to previous policies\nCompliance Analyst]
+    RevertChanges --> UpdatePolicies
+    PolicyUpdateDecision -- Yes --> ImplementChanges
+    MonitorCompliance --> ComplianceThreshold{Compliance rate above 90 percent?}
+    ComplianceThreshold -- No --> AdjustStrategies[Adjust strategies based on findings\nRegulatory Affairs Director]
+    AdjustStrategies --> MonitorCompliance
+    ComplianceThreshold -- Yes --> ReviewAdjustStrategies
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RevertChanges fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style StakeholderDecision fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PolicyUpdateDecision fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ComplianceThreshold fill:#10b3c6,color:#fff,stroke:#10b3c6

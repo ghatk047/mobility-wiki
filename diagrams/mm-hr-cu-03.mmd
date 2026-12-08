@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    Start([Start]) --> InitCycle[Initiate Calibration Cycle\nWorkday HCM]
+    InitCycle --> SetObj[Set Calibration Objectives\nDatabricks]
+    SetObj --> Dec1{Objectives set above\ntarget threshold?}
+    Dec1 -- No --> InitCycle
+    Dec1 -- Yes --> ConductMeetings
+  end
+
+  subgraph P2[Phase 2: Meetings and Review]
+    ConductMeetings[Conduct Calibration Meetings\nZendesk] --> Dec2{Meeting attendance\nabove 75 percent?}
+    Dec2 -- No --> ConductMeetings
+    Dec2 -- Yes --> ReviewData[Review Performance Data\nSnowflake]
+    ReviewData --> Dec3{Performance data reviewed\nwithin tolerance band?}
+    Dec3 -- No --> ReviewData
+    Dec3 -- Yes --> DetermineAdjustments
+  end
+
+  subgraph P3[Phase 3: Compensation Adjustments]
+    DetermineAdjustments[Determine Compensation Adjustments\nWorkday HCM] --> Dec4{Compensation adjustments\ndetermined above threshold?}
+    Dec4 -- No --> DetermineAdjustments
+    Dec4 -- Yes --> ImplementChanges[Implement Compensation Changes\nWorkday HCM]
+    ImplementChanges --> Dec5{Compensation changes implemented\nwithin budget cap?}
+    Dec5 -- No --> ImplementChanges
+    Dec5 -- Yes --> ProvideFeedback
+  end
+
+  subgraph P4[Phase 4: Feedback and Monitoring]
+    ProvideFeedback[Provide Feedback to Employees\nZendesk] --> Dec6{Employee feedback response rate\nabove 80 percent?}
+    Dec6 -- No --> ProvideFeedback
+    Dec6 -- Yes --> MonitorImpact[Monitor Calibration Impact\nSnowflake]
+    MonitorImpact --> Dec7{Calibration impact within\nperformance targets?}
+    Dec7 -- No --> MonitorImpact
+    Dec7 -- Yes --> ReviewProcess
+  end
+
+  subgraph P5[Phase 5: Process Review and Closure]
+    ReviewProcess[Review and Adjust Calibration Process\nDatabricks] --> Dec8{Process review approved\nabove standard?}
+    Dec8 -- No --> ReviewProcess
+    Dec8 -- Yes --> CloseCycle[Close Calibration Cycle\nWorkday HCM]
+    CloseCycle --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8 fill:#10b3c6,color:#fff,stroke:#10b3c6

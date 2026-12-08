@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Import]
+    A([Import Vehicle Batch\nSnowflake]) --> B{Vehicle count above threshold?}
+    B -- Yes --> C[Initial Inspection and Homologation\nJoyride Fleet Management Dashboard] 
+    B -- No --> D[Verify data integrity\nSnowflake] --> B
+  end
+
+  subgraph P2[Phase 2: Registration]
+    C --> E[Generate Registration Forms\nWorkday HCM] 
+    E --> F{Forms generated?}
+    F -- Yes --> G[Submit Registration to Authorities\nSalesforce] 
+    F -- No --> D
+  end
+
+  subgraph P3[Phase 3: System Update]
+    G --> H[Update Fleet Management System\nJoyride Fleet Management Dashboard] 
+    H --> I{System updated?}
+    I -- Yes --> J[Deploy Vehicles to Market\nPopulus Mobility Manager] 
+    I -- No --> D
+  end
+
+  subgraph P4[Phase 4: Compliance]
+    J --> K[Monitor Compliance and Fleet Cap\nRide Report] 
+    K --> L{Compliance met?}
+    L -- Yes --> M[Adjust Fleet as Needed\nJoyride Fleet Management Dashboard] 
+    L -- No --> D
+  end
+
+  subgraph P5[Phase 5: Reporting]
+    M --> N[Review and Report Disengagements\nCA DMV Autonomous Vehicle Disengagement Report] 
+    N --> O{Disengagements reviewed?}
+    O -- Yes --> P[Update Fleet Management and Compliance Systems\nJoyride Fleet Management Dashboard, Ride Report] 
+    O -- No --> D
+  end
+
+  subgraph P6[Phase 6: Closure]
+    P --> Q([End])
+  end
+
+  C --> F
+  M --> L
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

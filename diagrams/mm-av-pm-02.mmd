@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Deployment Planning]
+    A([Start]) --> B[Initiate Deployment Planning\nZeekr platform]
+    B --> C{Deployment plan approved?}
+    C -- Yes --> D[Conduct Safety Case Review\nProduction AV software stack perception, prediction, planning, control]
+    C -- No --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Filing Preparation]
+    D --> E[Prepare CPUC Filing Documents\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    E --> F{Documents complete?}
+    F -- Yes --> G[Submit CPUC Filing\nNone]
+    F -- No --> BACKFILL1[Review and correct documents]
+    BACKFILL1 --> E
+  end
+
+  subgraph P3[Phase 3: Monitoring Review]
+    G --> H[Monitor CPUC Review Process\nNone]
+    H --> I{CPUC review complete?}
+    I -- Yes --> J[Prepare for Deployment\nZeekr platform]
+    I -- No --> BACKFILL2[Check CPUC status updates]
+    BACKFILL2 --> H
+  end
+
+  subgraph P4[Phase 4: Deployment Execution]
+    J --> K[Deploy Driverless Vehicles\nZeekr platform]
+    K --> L{Deployment successful?}
+    L -- Yes --> M[Conduct Initial Monitoring\nCA DMV Autonomous Vehicle Disengagement Report California DMV]
+    L -- No --> Rej2([Hold])
+  end
+
+  subgraph P5[Phase 5: Operation Review]
+    M --> N[Review and Adjust Operations\nZeekr platform]
+    N --> O{Operations stable?}
+    O -- Yes --> Q([End])
+    O -- No --> BACKFILL3[Adjust deployment parameters]
+    BACKFILL3 --> N
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    Q --> P[Finalize Deployment\nZeekr platform]
+    P --> R{Deployment finalized?}
+    R -- Yes --> Q
+    R -- No --> Rej1
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

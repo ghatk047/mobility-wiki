@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Market Feasibility Study]
+    A([Start]) --> B[Market Feasibility Study\nAlphaSim]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Regulatory review and compliance check\nCA DMV Autonomous Vehicle Disengagement Report] --> E{Regulatory approval granted?\nwithin tolerance band?}
+    E -- No --> D
+    E -- Yes --> F[Geofence definition\nSimulation City]
+  end
+
+  subgraph P2[Phase 2: Geofencing and Safety Preparation]
+    F --> G{Geofence definition complete?\nabove target?}
+    G -- No --> F
+    G -- Yes --> H[Safety case preparation\nCastle] --> I{Strategy generated?\nprojected utilisation above target?}
+    I -- No --> H
+    I -- Yes --> J[Remote assistance tooling setup\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P3[Phase 3: Deployment Planning and Setup]
+    J --> K{Tooling setup successful?\nabove threshold?}
+    K -- No --> J
+    K -- Yes --> L[Vehicle deployment planning\nZeekr platform] --> M{Supply gap closed below 10 percent?\nbelow cap?}
+    M -- No --> M
+    M -- Yes --> N[Pilot program launch\nZeekr platform]
+  end
+
+  subgraph P4[Phase 4: Pilot Launch and Monitoring]
+    N --> O{Pilot program launched?\neligible for monitoring?}
+    O -- No --> N
+    O -- Yes --> P[Continuous monitoring and feedback loop\nCA DMV Autonomous Vehicle Disengagement Report] --> Q{Disengagement events within tolerance band?\nwithin threshold?}
+    Q -- No --> Q
+    Q -- Yes --> R[Regulatory reporting and compliance update\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P5[Phase 5: Geofence Expansion and Compliance]
+    R --> S{Compliance report cleared?\napproved?}
+    S -- No --> R
+    S -- Yes --> T[Geofence expansion planning\nSimulation City] --> U{Expansion plan approved?\nwithin tolerance band?}
+    U -- No --> U
+    U -- Yes --> V[Escalate to regulatory body\nCA DMV]
+  end
+
+  subgraph P6[Phase 6: Finalisation and Closure]
+    V --> W([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style D fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

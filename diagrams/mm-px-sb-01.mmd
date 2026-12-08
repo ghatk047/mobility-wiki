@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Objectives]
+    Start([Start]) --> DefObj[Define Membership Tier Objectives\nAlpha ML Platform]
+    DefObj --> ObjCheck{Objectives met?\nabove target?}
+    ObjCheck -- No --> DefObj
+    ObjCheck -- Yes --> IdentifyBenefits[Identify Key Benefits and Features\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Design Structures]
+    IdentifyBenefits --> DesignPricing[Design Pricing Structures\nAlpha Ride AlphaETA]
+    DesignPricing --> PriceCheck{Price structures\ndesigned above tolerance?\nwithin tolerance band?}
+    PriceCheck -- No --> DesignPricing
+    PriceCheck -- Yes --> DevelopIncentives[Develop Incentive Programs\nBraintree]
+  end
+
+  subgraph P3[Phase 3: Configure Benefits]
+    DevelopIncentives --> ConfigBenefits[Configure Membership Benefits in Platform\nJoyride Fleet Management Dashboard]
+    ConfigBenefits --> ConfigCheck{Configuration complete?\nabove threshold?}
+    ConfigCheck -- No --> ConfigBenefits
+    ConfigCheck -- Yes --> LaunchTiers[Launch Membership Tiers\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Monitor Performance]
+    LaunchTiers --> MonitorPerformance[Monitor Membership Performance\nPopulus Mobility Manager]
+    MonitorPerformance --> PerfCheck{Performance above target?\nabove threshold?}
+    PerfCheck -- No --> AdjustIncentives[Adjust Incentives and Benefits\nStripe Connect]
+    AdjustIncentives --> AdjustCheck{Adjustments successful?\nsupply gap closed below 10 percent?}
+    AdjustCheck -- No --> MonitorPerformance
+    AdjustCheck -- Yes --> ReviewPricing[Review and Optimize Pricing Models\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Update Configurations]
+    ReviewPricing --> UpdateConfig[Update Platform Configurations\nJoyride Fleet Management Dashboard]
+    UpdateConfig --> UpdateCheck{Configurations updated?\nabove threshold?}
+    UpdateCheck -- No --> ReviewPricing
+    UpdateCheck -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style ObjCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PriceCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ConfigCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PerfCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AdjustCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style UpdateCheck fill:#10b3c6,color:#fff,stroke:#10b3c6

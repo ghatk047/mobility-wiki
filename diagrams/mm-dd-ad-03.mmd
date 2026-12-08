@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Pre-flight Preparation]
+    Start([Start]) --> PreCheck[Pre-flight Check\nOperator-internal fleet orchestration platforms]
+    PreCheck --> DecPreCheck{Pre-check successful?}
+    DecPreCheck -- No --> Hold1([Hold])
+    DecPreCheck -- Yes --> BVLOS[BVLOS Waiver\nFAA Part 107]
+  end
+
+  subgraph P2[Phase 2: Obtain Authorization]
+    BVLOS --> DecBVLOS{Waiver approved?}
+    DecBVLOS -- No --> Escalate([Escalate])
+    DecBVLOS -- Yes --> Launch[Launch Drone\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P3[Phase 3: Flight Monitoring]
+    Launch --> Monitor[Monitor Flight Path\nASTM F3548-21]
+    Monitor --> DecMonitor{Flight path monitored successfully?}
+    DecMonitor -- No --> Hold2([Hold])
+    DecMonitor -- Yes --> DetectConflict[Detect Potential Conflicts\nASTM F3548-21]
+  end
+
+  subgraph P4[Phase 4: Conflict Resolution]
+    DetectConflict --> DecConflict{Conflicts detected?}
+    DecConflict -- No --> Approach[Approach Delivery Point\nOperator-internal fleet orchestration platforms]
+    DecConflict -- Yes --> ResolveConflict[Execute Conflict Resolution\nOperator-internal fleet orchestration platforms]
+    ResolveConflict --> DecResolve{Resolution successful?}
+    DecResolve -- No --> DetectConflict
+    DecResolve -- Yes --> Approach
+  end
+
+  subgraph P5[Phase 5: Delivery and Return]
+    Approach --> Deliver[Deliver Package\nOperator-internal fleet orchestration platforms]
+    Deliver --> Return[Nest Return\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P6[Phase 6: Post-flight Checks]
+    Return --> PostCheck[Post-flight Check\nOperator-internal fleet orchestration platforms]
+    PostCheck --> DecPostCheck{Post-check successful?}
+    DecPostCheck -- No --> Hold3([Hold])
+    DecPostCheck -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecPreCheck fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecBVLOS fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecMonitor fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecConflict fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecResolve fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecPostCheck fill:#10b3c6,color:#fff,stroke:#10b3c6

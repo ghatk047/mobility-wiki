@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Detection]
+    A([Start]) --> B[Detect incident\nAlpha ML Platform]
+    B --> C{Incident severity above threshold?}
+    C -- Yes --> D[Report to Trust and Safety Manager\nHot-index updater / map-matching service]
+    C -- No --> Exception1([Hold])
+  end
+
+  subgraph P2[Phase 2: Initial Assessment]
+    D --> E[Assess incident impact\nHot-index updater / map-matching service]
+    E --> F{Impact within tolerance band?}
+    F -- Yes --> G[Escalate to Special Investigations Unit Lead\nAlpha ML Platform]
+    F -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Escalation and Notification]
+    G --> H[Notify Executives\nTwilio]
+    H --> I{Executive approval received?}
+    I -- Yes --> J[Coordinate Response Teams\nJoyride Fleet Management Dashboard]
+    I -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Response and Investigation]
+    J --> K[Deploy Remote Assistance if applicable\nRemote assistance / fleet response tooling]
+    K --> L{Assistance deployed successfully?}
+    L -- Yes --> M[Incident Investigation\nAlpha ML Platform]
+    L -- No --> Exception1
+    M --> N{Investigation complete above 90 percent?}
+    N -- No --> M
+    N -- Yes --> O[Review and Mitigation Plan\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Mitigation and Review]
+    O --> P{Mitigation plan approved?}
+    P -- Yes --> Q[Implement Mitigation Actions\nJoyride Fleet Management Dashboard]
+    P -- No --> Exception1
+    Q --> R{Actions implemented successfully?}
+    R -- Yes --> S[Post-Incident Review\nAlpha ML Platform]
+    R -- No --> Q
+  end
+
+  subgraph P6[Phase 6: Finalization]
+    S --> T{Review findings met compliance?}
+    T -- Yes --> U([End])
+    T -- No --> Exception1
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

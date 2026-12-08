@@ -1,0 +1,52 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Identification]
+    Start([Start]) --> NodeA[Identify Regulatory Requirements\nCheckr Checkr, Inc.]
+    NodeA --> DecA{Regulatory requirements identified?}
+    DecA -- Yes --> NodeB[Map Local Standards to Global Equivalents\nPopulus Mobility Manager Populus AI]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Background Checks]
+    NodeB --> NodeC[Initiate Background Checks\nCheckr Checkr, Inc.]
+    NodeC --> DecB{Background checks initiated?}
+    DecB -- Yes --> NodeD[Review and Adjudicate Results\nCheckr Checkr, Inc.]
+    DecB -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Compliance Report Generation]
+    NodeD --> DecC{Background checks adjudicated?}
+    DecC -- Yes --> NodeE[Generate Compliance Report\nPopulus Mobility Manager Populus AI]
+    DecC -- No --> NodeC
+    NodeE --> DecD{Compliance status notified?}
+    DecD -- Yes --> NodeF[Notify Operator of Compliance Status\nTwilio Twilio Inc.]
+    DecD -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Record Update and Monitoring]
+    NodeF --> NodeG[Update Operator Records\nJoyride Fleet Management Dashboard Joyride]
+    NodeG --> DecE{Compliance monitored?}
+    DecE -- Yes --> NodeH[Monitor Compliance Over Time\nPopulus Mobility Manager Populus AI]
+    DecE -- No --> Exception1
+  end
+
+  subgraph P5[Phase 5: Review and Adjust Standards]
+    NodeH --> NodeI[Review and Adjust Compliance Standards\nPopulus Mobility Manager Populus AI]
+    NodeI --> DecF{Compliance standards reviewed?}
+    DecF -- Yes --> NodeJ[Document Changes and Communicate to Operators\nTwilio Twilio Inc.]
+    DecF -- No --> NodeH
+  end
+
+  subgraph P6[Phase 6: Final Review]
+    NodeJ --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

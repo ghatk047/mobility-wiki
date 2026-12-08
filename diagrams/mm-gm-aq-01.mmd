@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Analysis]
+    A([Start]) --> B[Market insights generated\nSnowflake]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Budget allocation strategy\ngenerated\nDatabricks]
+    D --> E{Projected utilisation above target?}
+    E -- No --> D
+    E -- Yes --> F[Adjust budget allocations\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Bid Preparation]
+    F --> G[Bid preparation initiated\nKubernetes]
+    G --> H{Supply gap closed below 10 percent?}
+    H -- No --> G
+    H -- Yes --> I[Bid document prepared\nKubernetes]
+  end
+
+  subgraph P3[Phase 3: Submission and Evaluation]
+    I --> J[Bid submitted to partners\nStripe Connect]
+    J --> K{Submission successful?}
+    K -- No --> J
+    K -- Yes --> L[Bid evaluated\nSnowflake]
+    L --> M{Forecast error within tolerance band?}
+    M -- No --> L
+    M -- Yes --> N[Bid selected\nDatabricks]
+  end
+
+  subgraph P4[Phase 4: Negotiation and Approval]
+    N --> O[Contract negotiation initiated\nZendesk]
+    O --> P{Negotiation complete?}
+    P -- No --> O
+    P -- Yes --> Q[Contract approved\nWorkday HCM]
+    Q --> R{Approval granted?}
+    R -- No --> Q
+    R -- Yes --> S([End])
+  end
+
+  subgraph P5[Phase 5: Campaign Launch and Monitoring]
+    S --> T[Campaign launched\nTwilio]
+    T --> U{Campaign performance met expectations?}
+    U -- No --> V[Campaign adjusted\nSnowflake]
+    U -- Yes --> W(Campaign monitoring initiated\nSnowflake)
+    V --> X([Escalate])
+  end
+
+  subgraph P6[Phase 6: Review and Reallocation]
+    W --> Y[Post-campaign review\nDatabricks]
+    Y --> Z{Projected utilisation below target?}
+    Z -- No --> Y
+    Z -- Yes --> A
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

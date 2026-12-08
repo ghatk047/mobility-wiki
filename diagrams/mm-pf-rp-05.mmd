@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Notification and Initial Review]
+    A([Start]) --> B[Receive chargeback notification\nStripe Connect]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    C -- Yes --> E[Initial review and categorization\nZendesk]
+    D --> B
+    E --> F{Forecast error within tolerance band?\nbelow 10 percent?}
+    F -- No --> G[Re-ingest data\nStripe Connect]
+    F -- Yes --> H[Generate representment document\nZendesk]
+  end
+
+  subgraph P2[Phase 2: Representment and Submission]
+    H --> I[Submit representment to issuing bank\nStripe Connect]
+    I --> J{Bank response received?\nwithin 3 days?}
+    J -- No --> I
+    J -- Yes --> K[Monitor bank response\nStripe Connect]
+    K --> L{Resolution plan approved?\neligible for implementation?}
+    L -- No --> M[Re-submit representment\nStripe Connect]
+    L -- Yes --> N[Implement resolution plan\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Bank Decision Evaluation and Resolution]
+    N --> O[Evaluate bank decision\nZendesk]
+    O --> P{Projected utilisation above target?\nabove 95 percent?}
+    P -- No --> Q[Re-evaluate representment\nStripe Connect]
+    P -- Yes --> R[Close dispute ticket\nZendesk]
+  end
+
+  subgraph P4[Phase 4: Process Review and Improvement]
+    R --> S[Review and improve process\nSnowflake]
+    S --> T{Process improvement measures implemented?\neligible for closure?}
+    T -- No --> S
+    T -- Yes --> U([End])
+  end
+
+  G --> H
+  M --> I
+  Q --> O
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

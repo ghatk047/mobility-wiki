@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    Start([Start]) --> Step1_1[Subscription Request Reception\nStripe Connect]
+    Step1_1 --> Dec1{Request valid?}
+    Dec1 -- No --> Exception1([Reject])
+    Dec1 -- Yes --> Step2_1[Background Check Initiation\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P2[Phase 2: Payment and Activation]
+    Step2_1 --> Dec2{Background check cleared?}
+    Dec2 -- No --> Exception1
+    Dec2 -- Yes --> Step3_1[Payment Processing\nBraintree PayPal]
+    Step3_1 --> Dec3{Payment successful?}
+    Dec3 -- No --> Exception1
+    Dec3 -- Yes --> Step4_1[Subscription Activation\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P3[Phase 3: Fleet Assignment and Notification]
+    Step4_1 --> Dec4{Activation confirmed?}
+    Dec4 -- No --> Exception1
+    Dec4 -- Yes --> Step5_1[Fleet Assignment\nJoyride Fleet Management Dashboard Joyride]
+    Step5_1 --> Dec5{Fleet assigned?}
+    Dec5 -- No --> Exception1
+    Dec5 -- Yes --> Step6_1[User Notification\nTwilio Twilio Inc.]
+  end
+
+  subgraph P4[Phase 4: Billing and Renewal Check]
+    Step6_1 --> Step7_1[Billing Setup\nStripe Connect]
+    Step7_1 --> Dec6{Billing setup successful?}
+    Dec6 -- No --> Exception1
+    Dec6 -- Yes --> Step8_1[Renewal Check\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P5[Phase 5: Compliance and Final Notification]
+    Step8_1 --> Dec7{Renewal confirmed?}
+    Dec7 -- No --> Exception1
+    Dec7 -- Yes --> Step9_1[Compliance Monitoring\nRide Report Ride Report]
+    Step9_1 --> Dec8{Compliance met?}
+    Dec8 -- No --> Exception1
+    Dec8 -- Yes --> Step10_1[Final Notification\nTwilio Twilio Inc.]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    Step10_1 --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec7 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec8 fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Eligible Users]
+    A([Start]) --> B[Identify Eligible Users\nAlpha ML Platform]
+    B --> C{Eligibility criteria met?}
+    C -- No --> B
+    C -- Yes --> D[Define Benefit Packages\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Assign Benefits to Users]
+    D --> E[Assign Benefits to Users\nBraintree]
+    E --> F{Assignment successful?}
+    F -- No --> E
+    F -- Yes --> G[Monitor Benefit Redemption\nTwilio]
+  end
+
+  subgraph P3[Phase 3: Adjust Incentive Programs]
+    G --> H{Redemption rate within tolerance?}
+    H -- No --> I[Adjust Incentive Programs\nAlpha Ride AlphaETA]
+    I --> J{Adjustment successful?}
+    J -- No --> I
+    J -- Yes --> K[Update User Interface\nOpenStreetMap]
+  end
+
+  subgraph P4[Phase 4: Generate Benefit Reports]
+    K --> L[Generate Benefit Reports\nHot-index updater / map-matching service]
+    L --> M{Report accuracy within tolerance?}
+    M -- No --> L
+    M -- Yes --> N[Review and Optimize\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P5[Phase 5: Implement Optimized Programs]
+    N --> O{Optimization successful?}
+    O -- No --> N
+    O -- Yes --> P[Implement Optimized Programs\nStripe Connect]
+  end
+
+  subgraph P6[Phase 6: Monitor and Adjust Continuously]
+    P --> Q[Monitor and Adjust Continuously\nAlpha ML Platform]
+    Q --> R{Adjustment needed?}
+    R -- No --> Q
+    R -- Yes --> S([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,72 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Placement]
+    A([Start]) --> B[Place order\nAlpha Delivery Europe platform]
+    B --> C{Order placement success\nabove threshold?}
+    C -- No --> D[Retry order placement\nAlpha Delivery Europe platform]
+    D --> B
+    C -- Yes --> E[Check merchant acceptance\nToast POS]
+  end
+
+  subgraph P2[Phase 2: Merchant Acceptance Check]
+    E --> F{Merchant accepted in time?}
+    F -- No --> G[Escalate to operations team\nAlpha Delivery Europe platform]
+    G --> E
+    F -- Yes --> H[Route order to delivery method\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Routing and Dispatch]
+    H --> I{Routing success\nabove threshold?}
+    I -- No --> J[Retry routing\nAlpha Autonomous Delivery Platform]
+    J --> H
+    I -- Yes --> K[Dispatch order to robot\nAlpha Autonomous Delivery Platform]
+    K --> L{Robot dispatch success\nabove threshold?}
+    L -- No --> M[Retry robot dispatch\nAlpha Autonomous Delivery Platform]
+    M --> K
+    L -- Yes --> N[Dispatch order to drone\nAlpha Delivery Air]
+  end
+
+  subgraph P4[Phase 4: Drone Dispatch and Confirmation]
+    N --> O{Drone dispatch success\nabove threshold?}
+    O -- No --> P[Retry drone dispatch\nAlpha Delivery Air]
+    P --> N
+    O -- Yes --> Q[Confirm order to customer\nAlpha Delivery Europe platform]
+    Q --> R{Confirmation success\nabove threshold?}
+    R -- No --> S[Retry confirmation\nAlpha Delivery Europe platform]
+    S --> Q
+    R -- Yes --> T[Hand off order to merchant\nToast POS]
+  end
+
+  subgraph P5[Phase 5: Merchant Handoff and Sync]
+    T --> U{Merchant handoff success\nabove threshold?}
+    U -- No --> V[Retry merchant handoff\nToast POS]
+    V --> T
+    U -- Yes --> W[Sync menu with merchant\nOlo Restaurant digital ordering middleware]
+    W --> X{Menu sync success\nabove threshold?}
+    X -- No --> Y[Retry menu sync\nOlo Restaurant digital ordering middleware]
+    Y --> W
+    X -- Yes --> Z[Batch order requests\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P6[Phase 6: Batching and Completion]
+    Z --> AA{Batching success\nabove threshold?}
+    AA -- No --> AB[Retry batching\nAlpha Autonomous Delivery Platform]
+    AB --> Z
+    AA -- Yes --> AC([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AC fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6

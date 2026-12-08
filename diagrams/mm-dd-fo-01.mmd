@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Site Selection]
+    A([Start]) --> B[Site Selection\nOperator-internal fleet orchestration platforms]
+    B --> C{Feasibility above\nthreshold?}
+    C -- No --> B
+    C -- Yes --> D[Regulatory Compliance Assessment\nFAA Part 107, FAA Part 135]
+  end
+
+  subgraph P2[Phase 2: Site Acquisition and Planning]
+    D --> E{Compliance assessment passed?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Site Acquisition\nOperator-internal fleet orchestration platforms]
+    F --> G{Acquisition successful?}
+    G -- No --> Rej1
+    G -- Yes --> H[Site Build-Out Planning\nOperator-internal fleet orchestration platforms]
+  end
+
+  subgraph P3[Phase 3: Infrastructure Installation and Integration]
+    H --> I{Planning approved?}
+    I -- No --> F
+    I -- Yes --> J[Infrastructure Installation\nNest Operations Technician, Operator-internal fleet orchestration platforms]
+    J --> K{Installation successful?}
+    K -- No --> Rej1
+    K -- Yes --> L[Drone Integration\nUAS Maintenance Technician, Operator-internal fleet orchestration platforms]
+  end
+
+  subgraph P4[Phase 4: Safety Case Development and Commissioning]
+    L --> M{Integration successful?}
+    M -- No --> J
+    M -- Yes --> N[Safety Case Development\nBVLOS Compliance Manager, ASTM F3548-21, FAA Part 107]
+    N --> O{Safety case approved?}
+    O -- No --> Rej1
+    O -- Yes --> P[Final Commissioning\nDrone Operations Manager, Operator-internal fleet orchestration platforms]
+  end
+
+  subgraph P5[Phase 5: Operational Readiness Review and Go-Live Approval]
+    P --> Q{Commissioning successful?}
+    Q -- No --> L
+    Q -- Yes --> R[Operational Readiness Review\nDrone Operations Manager, Operator-internal fleet orchestration platforms]
+    R --> S{Readiness review passed?}
+    S -- No --> Rej1
+    S -- Yes --> T[Go-Live Approval\nDrone Operations Manager, Operator-internal fleet orchestration platforms]
+  end
+
+  subgraph P6[Phase 6: Completion and End]
+    T --> U{Approval granted?}
+    U -- No --> R
+    U -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

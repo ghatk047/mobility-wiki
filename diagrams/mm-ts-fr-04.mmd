@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incident Reporting]
+    A([Start]) --> B[Report Review\nAlpha ML Platform]
+    B --> C{Incident severity above\nthreshold?}
+    C -- Yes --> D[Data Collection\nStripe Connect]
+    C -- No --> Hold1([Hold])
+    D --> E{Data completeness above\n95 percent?}
+    E -- No --> D
+    E -- Yes --> F[Anomaly Detection\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Anomaly Analysis]
+    F --> G{Anomalies detected?\nabove tolerance?}
+    G -- Yes --> H[User Verification\nCheckr]
+    G -- No --> Hold1
+    H --> I{Verification cleared?}
+    I -- No --> H
+    I -- Yes --> J[Incident Response\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P3[Phase 3: Response and Communication]
+    J --> K{Response completed?\nwithin SLA?}
+    K -- Yes --> L[Communication to Users\nTwilio]
+    K -- No --> J
+    L --> M{Communication sent?\nacknowledged?}
+    M -- No --> L
+    M -- Yes --> N[Review of Incident Logs\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Log Review and Enforcement]
+    N --> O{Logs reviewed?\ncompliant?}
+    O -- Yes --> P[Policy Enforcement\nPopulus Mobility Manager]
+    O -- No --> N
+    P --> Q{Policy enforced?\neligible for closure?}
+    Q -- No --> P
+    Q -- Yes --> R[Final Review and Closure\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Reporting and Analytics]
+    R --> S{Review complete?\napproved?}
+    S -- Yes --> T([End])
+    S -- No --> Hold1
+    T --> U[Reporting and Analytics\nAlpha ML Platform]
+    U --> V{Analytics processed?\neligible for reporting?}
+    V -- No --> U
+    V -- Yes --> W([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

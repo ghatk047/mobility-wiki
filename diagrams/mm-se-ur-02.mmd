@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Equity Zone Definition]
+    A([Start]) --> B[Define Equity Zones\nPopulus Mobility Manager]
+    B --> C{Equity zone data completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Assess Fleet Electrification Needs\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Affordability Program Development]
+    D --> E[Develop Affordability Programs\nSalesforce]
+    E --> F{Projected utilisation above\ntarget?}
+    F -- No --> E
+    F -- Yes --> G[Secure Funding for Programs\nWorkday HCM, NetSuite]
+    G --> H{Funding secured?}
+    H -- No --> G
+    H -- Yes --> I[Deploy Electrified Vehicles\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Vehicle Deployment and Monitoring]
+    I --> J[Monitor and Adjust Affordability Plans\nDatabricks]
+    J --> K{Supply gap closed below 10 percent?}
+    K -- No --> J
+    K -- Yes --> L[Report Emissions and Fleet Performance\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Recycling and Reporting]
+    L --> M[Implement Battery Recycling Initiatives\nLacuna Technologies]
+    M --> N{Battery recycling compliance\nmet?}
+    N -- No --> M
+    N -- Yes --> O[Evaluate Mode Shift Impact\nPopulus Mobility Manager]
+  end
+
+  subgraph P5[Phase 5: Continuous Improvement]
+    O --> P[Engage with Stakeholders for Continuous Improvement\nZendesk, Salesforce]
+    P --> Q{Stakeholder engagement compliance\ncleared?}
+    Q -- No --> P
+    Q -- Yes --> R([End])
+  end
+
+  subgraph P6[Phase 6: Exception Handling and Retries]
+    C -- No --> BACKFILL[Backfill Equity Zone Data\nPopulus Mobility Manager]
+    BACKFILL --> B
+    G -- No --> RESEC([Resecure Funding])
+    RESEC --> G
+    J -- No --> ADJUST[Adjust Affordability Programs\nDatabricks, Salesforce]
+    ADJUST --> I
+    M -- No --> RETREC([Retrain Recycling Initiatives])
+    RETREC --> M
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RESEC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ADJUST fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style RETREC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,55 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest MDS/GBFS feeds\nPopulus Mobility Manager]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Calculate vehicle mileage\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Emission Factor Assignment]
+    D --> E{Emission factor assigned?\nSnowflake Analytics Warehouse}
+    E -- No --> D
+    E -- Yes --> F[Calculate Scope 3 emissions\nDatabricks Lakehouse]
+  end
+
+  subgraph P3[Phase 3: Reporting and Feedback]
+    F --> G{Projected utilisation above\ntarget?}
+    G -- No --> F
+    G -- Yes --> H[Generate report and dashboard\nSalesforce]
+    H --> I{Feedback received?\nZendesk Support Ticketing}
+    I -- No --> H
+    I -- Yes --> J([End])
+  end
+
+  subgraph P4[Phase 4: Action Plan Development]
+    J --> K{Supply gap closed below\n10 percent?}
+    K -- No --> J
+    K -- Yes --> L[Develop action plan\nWorkday HCM]
+  end
+
+  subgraph P5[Phase 5: Monitoring and Continuous Improvement]
+    L --> M[Monitor implementation\nApache Kafka Event Streaming]
+    M --> N{Monitoring successful?\nNetSuite Financial Close}
+    N -- No --> M
+    N -- Yes --> O[Compile final report\nSnowflake Analytics Warehouse]
+  end
+
+  subgraph P6[Phase 6: Exception Handling and Rework]
+    O --> P([End])
+    F -- No --> Q{Supply gap exceeds 10 percent?}
+    Q -- No --> F
+    Q -- Yes --> L
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

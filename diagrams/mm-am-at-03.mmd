@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Certification]
+    Start([Start]) --> ObtainTIA[Obtain FAA Type Inspection Authorization\nFAA Type Certification Process]
+    ObtainTIA --> TIAApproval{TIA Approved?}
+    TIAApproval -- No --> Exception1([Reject])
+    TIAApproval -- Yes --> DevelopPlan[Develop Strategic Deconfliction Plan\nFAA UAM ConOps 2.0]
+  end
+
+  subgraph P2[Phase 2: Flight Testing and Corridor Mapping]
+    DevelopPlan --> ConductTesting[Conduct Flight Testing\nFAA Type Certification Process]
+    ConductTesting --> TestPass{Test Passed?}
+    TestPass -- No --> Exception1
+    TestPass -- Yes --> UpdateMaps[Update UAM Corridor Maps\nFAA UAM ConOps 2.0]
+  end
+
+  subgraph P3[Phase 3: Ground Supervision and Demand Monitoring]
+    UpdateMaps --> ImplementSupervision[Implement Ground Supervision for Autonomous Operations\nAlpha Autonomous Air autonomous ground supervision dashed]
+    ImplementSupervision --> SupervisionPass{Supervision Implemented?}
+    SupervisionPass -- No --> Exception1
+    SupervisionPass -- Yes --> MonitorDemand[Monitor and Adjust Demand Capacity\nFlight operations and MRO software dashed]
+  end
+
+  subgraph P4[Phase 4: Integration and UAE Entry]
+    MonitorDemand --> ParticipateIIPP[Participate in eVTOL Integration Pilot Program\neVTOL Integration Pilot Program eIPP White House / FAA]
+    ParticipateIIPP --> IIPPParticipation{Participation Successful?}
+    IIPPParticipation -- No --> Exception1
+    IIPPParticipation -- Yes --> PrepareUAE[Prepare for UAE Entry\nUAE GCAA Restricted Type Certificate RTC programme]
+  end
+
+  subgraph P5[Phase 5: Deployment and Finalization]
+    PrepareUAE --> DeployVertiports[Deploy Vertiports\nSkyports Infrastructure Skyports]
+    DeployVertiports --> DeploymentPass{Deployment Successful?}
+    DeploymentPass -- No --> Exception1
+    DeploymentPass -- Yes --> FinalizePlan[Finalize Strategic Deconfliction and Demand Capacity Plan\nFAA UAM ConOps 2.0]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    FinalizePlan --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style TIAApproval fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TestPass fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style SupervisionPass fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style IIPPParticipation fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DeploymentPass fill:#10b3c6,color:#fff,stroke:#10b3c6

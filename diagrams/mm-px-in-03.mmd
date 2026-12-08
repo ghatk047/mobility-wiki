@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Incentive Identification]
+    A([Start]) --> B[Identify applicable incentives\nAlpha ML Platform] 
+    B --> C{Data ingestion successful?}
+    C -- Yes --> D[Calculate incentive amount\nStripe Connect]
+    C -- No --> BACKFILL[Backfill from last known state\nand flag degraded confidence]
+    BACKFILL --> B
+  end
+
+  subgraph P2[Phase 2: Incentive Calculation and Initiation]
+    D --> E{Forecast error within tolerance band?}
+    E -- Yes --> F[Initiate payout process\nStripe Connect] 
+    E -- No --> RETRAIN[Trigger retraining and\nfall back to baseline model]
+    RETRAIN --> D
+    F --> G[Verify payout completion\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Dispute Monitoring and Investigation]
+    G --> H{Strategy generated?}
+    H -- Yes --> I[Monitor dispute reports\nTwilio] 
+    H -- No --> J[Investigate disputes\nAlpha ML Platform]
+    I --> K{Projected utilisation above target?}
+    K -- No --> J
+    K -- Yes --> L[Adjust supply to demand\nAlpha ML Platform online prediction]
+  end
+
+  subgraph P4[Phase 4: Dispute Resolution and Implementation]
+    J --> M{Supply gap closed below 10 percent?}
+    M -- No --> I
+    M -- Yes --> N[Determine resolution\nStripe Connect] 
+    N --> O[Implement resolution\nStripe Connect] 
+  end
+
+  subgraph P5[Phase 5: Outcome Documentation and Notification]
+    O --> P{Resolution determined?}
+    P -- Yes --> Q[Document dispute outcome\nTwilio] 
+    P -- No --> R[Notify suppliers of outcome\nTwilio] 
+  end
+
+  A --> C
+  N --> M
+  Q --> R
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

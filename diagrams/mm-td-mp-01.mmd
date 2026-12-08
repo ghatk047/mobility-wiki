@@ -1,0 +1,83 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest data from OSM\nOpenStreetMap OSM Foundation]
+    B --> C{Feed completeness above 95 percent?}
+    C -- No --> BACKFILL1[Backfill missing data\nAlpha Ride H3 Alpha Ride open source]
+    BACKFILL1 --> B
+    C -- Yes --> D[Ingest data from Google Maps Platform\nGoogle Maps Platform Google]
+    D --> E{Feed completeness above 95 percent?}
+    E -- No --> BACKFILL2[Backfill missing data\nAlpha Ride H3 Alpha Ride open source]
+    BACKFILL2 --> D
+    E -- Yes --> F[Data Conflation and Cleaning\nAlpha Ride H3 Alpha Ride open source]
+  end
+
+  subgraph P2[Phase 2: Quality Control]
+    F --> G{Conflation accuracy above threshold?}
+    G -- No --> CLEANUP[Cleanup and reprocess data\nAlpha Ride H3 Alpha Ride open source]
+    CLEANUP --> F
+    G -- Yes --> H[Quality Control and Validation\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P3[Phase 3: Data Storage]
+    H --> I{Validation accuracy above threshold?}
+    I -- No --> RETRY_VALIDATION[Retry validation\nAlpha ML Platform Alpha Ride internal]
+    RETRY_VALIDATION --> H
+    I -- Yes --> J[Data Ingestion into Snowflake\nSnowflake Snowflake]
+  end
+
+  subgraph P4[Phase 4: Data Processing]
+    J --> K{Ingestion success rate above 98 percent?}
+    K -- No --> REINGESTION[Reingest data\nSnowflake Snowflake]
+    REINGESTION --> J
+    K -- Yes --> L[Data Processing and Feature Engineering\nDatabricks Databricks]
+  end
+
+  subgraph P5[Phase 5: Distribution]
+    L --> M{Processing success rate above 98 percent?}
+    M -- No --> REPROCESS[Reprocess data\nDatabricks Databricks]
+    REPROCESS --> L
+    M -- Yes --> N[Map Data Distribution to Microservices\nKubernetes CNCF]
+  end
+
+  subgraph P6[Phase 6: Integration and Monitoring]
+    N --> O{Distribution success rate above 98 percent?}
+    O -- No --> REDISTRIBUTE[Redistribute map data\nKubernetes CNCF]
+    REDISTRIBUTE --> N
+    O -- Yes --> P[Map Data Integration with Routing Engine\nAlpha Ride AlphaETA Alpha Ride internal]
+    P --> Q{Integration success rate above 98 percent?}
+    Q -- No --> REINTEGRATE[Reintegrate map data\nAlpha Ride AlphaETA Alpha Ride internal]
+    REINTEGRATE --> P
+    Q -- Yes --> R[Map Data Monitoring and Alerting\nKubernetes CNCF]
+    R --> S{Monitoring success rate above 98 percent?}
+    S -- No --> REMONITOR[Remonitor map data\nKubernetes CNCF]
+    REMONITOR --> R
+    S -- Yes --> T[Map Data Backup and Archiving\nSnowflake Snowflake]
+    T --> U{Backup success rate above 98 percent?}
+    U -- No --> REBACKUP[Rebackup map data\nSnowflake Snowflake]
+    REBACKUP --> T
+    U -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BACKFILL2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style CLEANUP fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style RETRY_VALIDATION fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REINGESTION fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REPROCESS fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REDISTRIBUTE fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REINTEGRATE fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REMONITOR fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style REBACKUP fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection]
+    Start([Start]) --> DataCollection[Collect charging energy data\nJoyride Fleet Management Dashboard]
+    DataCollection --> DataQual{Feed completeness above 95 percent?}
+    DataQual -- No --> BackfillData[Backfill missing data from last known state\nJoyride Fleet Management Dashboard]
+    BackfillData --> DataCollection
+    DataQual -- Yes --> CostAnalysis[Perform cost analysis\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Cost Analysis]
+    CostAnalysis --> CostDecision{Cost variance within tolerance band?}
+    CostDecision -- No --> AdjustCosts[Adjust energy costs based on analysis\nJoyride Fleet Management Dashboard]
+    AdjustCosts --> CostAnalysis
+    CostDecision -- Yes --> TariffOptimization[Tariff optimization\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Tariff Optimization]
+    TariffOptimization --> TariffDecision{Projected utilisation above target?}
+    TariffDecision -- No --> ReoptimizeTariffs[Re-optimize tariffs to meet target\nJoyride Fleet Management Dashboard]
+    ReoptimizeTariffs --> TariffOptimization
+    TariffDecision -- Yes --> TariffImplementation[Tariff implementation\nJuicer / Fleet Charger]
+  end
+
+  subgraph P4[Phase 4: Compliance Monitoring]
+    TariffImplementation --> ComplianceMonitoring[Monitor compliance with local regulations\nRide Report]
+    ComplianceMonitoring --> ComplianceDecision{Compliance breaches detected?}
+    ComplianceDecision -- No --> PerformanceReview[Performance review and analysis\nJoyride Fleet Management Dashboard]
+    ComplianceDecision -- Yes --> AdjustCompliance[Adjust compliance measures\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Continuous Improvement]
+    PerformanceReview --> ImprovementDecision{Supply gap closed below 10 percent?}
+    ImprovementDecision -- No --> ImproveSupply[Improve supply chain efficiency\nJoyride Fleet Management Dashboard]
+    ImproveSupply --> PerformanceReview
+    ImprovementDecision -- Yes --> FeedbackLoop[Feedback loop for continuous improvement\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Final Review]
+    FeedbackLoop --> FinalReview[Final review and approval\nRide Report]
+    FinalReview --> FinalDecision{All conditions met?}
+    FinalDecision -- No --> RevisitSteps[Revisit previous steps for adjustments\nJoyride Fleet Management Dashboard]
+    RevisitSteps --> Start
+    FinalDecision -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DataQual fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CostDecision fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style TariffDecision fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ComplianceDecision fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ImprovementDecision fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style FinalDecision fill:#10b3c6,color:#fff,stroke:#10b3c6

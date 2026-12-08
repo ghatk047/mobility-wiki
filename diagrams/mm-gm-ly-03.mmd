@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest supply and demand events\nGBFS feed and trip event stream] 
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence]
+    D --> B
+    C -- Yes --> E[Generate short-horizon forecast\nAlpha ML Platform online prediction]
+  end
+
+  subgraph P2[Phase 2: Model Training and Evaluation]
+    E --> F{Forecast error within\ntolerance band?}
+    F -- No --> G[Trigger retraining and\nfall back to baseline model]
+    G --> E
+    F -- Yes --> H[Deploy model for\nretention offer targeting]
+  end
+
+  subgraph P3[Phase 3: Identify Churn Risks]
+    H --> I[Identify churn risks\nusing Alpha ML Platform predictions] 
+    I --> J{Projected utilisation\nabove target?}
+    J -- No --> K[Re-evaluate churn risks]
+    K --> I
+    J -- Yes --> L[Define retention offers\nSalesforce CRM]
+  end
+
+  subgraph P4[Phase 4: Offer Deployment and Monitoring]
+    L --> M[Deploy retention offers\nto customers via Twilio]
+    M --> N{Customer response\nmet expectations?}
+    N -- No --> O[Adjust offers based on\nfeedback] 
+    O --> L
+    N -- Yes --> P[Monitor churn rate]
+  end
+
+  subgraph P5[Phase 5: Offer Optimization and Retargeting]
+    P --> Q{Churn rate\nbreached threshold?}
+    Q -- No --> R[Continue monitoring]
+    Q -- Yes --> S[Retarget offers to\nhigh-risk customers] 
+    S --> P
+  end
+
+  subgraph P6[Phase 6: Feedback Loop and Continuous Improvement]
+    S --> T[Adjust retention strategies\nto improve churn rate]
+    T --> U{Projected utilisation\nbelow target?}
+    U -- No --> V([End])
+    U -- Yes --> W[Re-evaluate churn risks]
+    W --> I
+  end
+
+  R --> P
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6

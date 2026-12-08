@@ -1,0 +1,58 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initial Contact Reception]
+    Start([Start]) --> NodeA[Receive customer contact\nZendesk]
+    NodeA --> DecA{Contact relevance\nabove threshold?}
+    DecA -- No --> NodeB[Queue contact for\nfurther review\nZendesk]
+    DecA -- Yes --> NodeC[Assign to Tier 2 Support Specialist\nZendesk]
+  end
+
+  subgraph P2[Phase 2: Queue Management]
+    NodeC --> NodeD[Monitor queue length\nZendesk]
+    NodeD --> DecB{Queue length\nbelow threshold?}
+    DecB -- No --> Hold([Hold])
+    DecB -- Yes --> NodeE[Route to Specialist\nZendesk]
+  end
+
+  subgraph P3[Phase 3: Routing to Specialist]
+    NodeE --> NodeF[Identify available Specialists\nZendesk]
+    NodeF --> DecC{Specialist availability\nabove threshold?}
+    DecC -- No --> Hold
+    DecC -- Yes --> NodeG[Notify Specialist of incoming call\nZendesk]
+  end
+
+  subgraph P4[Phase 4: Specialist Initial Response]
+    NodeG --> NodeH[Receive initial response from Specialist\nZendesk]
+    NodeH --> DecD{Response meets SLA?}
+    DecD -- No --> Hold
+    DecD -- Yes --> NodeI[Escalation Decision\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Escalation]
+    NodeI --> NodeJ[Review escalation criteria\nZendesk]
+    NodeJ --> DecE{Escalation required?\nabove threshold?}
+    DecE -- No --> NodeK[Final Resolution Check\nZendesk]
+    DecE -- Yes --> NodeL[Notify Escalations Lead\nZendesk]
+  end
+
+  subgraph P6[Phase 6: Feedback and Process Improvement]
+    NodeK --> NodeM[Collect customer feedback\nZendesk]
+    NodeM --> DecF{Feedback indicates process improvement needed?\nabove threshold?}
+    DecF -- No --> End([End])
+    DecF -- Yes --> NodeN[Implement process improvements\nZendesk]
+  end
+
+  Hold --> NodeB
+  Hold --> NodeD
+  Hold --> NodeF
+  Hold --> NodeH
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Placement Notification]
+    Start([Start]) --> StepA[Order Placement Notification\nAlpha Delivery Europe platform Alpha Delivery Europe]
+    StepA --> DecA{Notification received within 5 minutes?}
+    DecA -- Yes --> StepB[Courier Offer Construction\nAlpha Autonomous Delivery Platform]
+    DecA -- No --> Exception1([Reject])
+  end
+
+  subgraph P2[Phase 2: Payment Terms Communication]
+    StepB --> StepC[Payment Terms Communication\nToast POS Toast, Inc.]
+    StepC --> DecB{Communication successful within 30 seconds?}
+    DecB -- Yes --> StepD[Order Routing\nAlpha Autonomous Delivery Platform]
+    DecB -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Order Assignment and Notification]
+    StepD --> StepE[Order Assignment to Courier\nAlpha Autonomous Delivery Platform]
+    StepE --> DecC{Assignment successful within 2 minutes?}
+    DecC -- Yes --> StepF[Courier Notification\nToast POS Toast, Inc.]
+    DecC -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Pickup and Delivery Confirmation]
+    StepF --> StepG[Order Pickup Confirmation\nToast POS Toast, Inc.]
+    StepG --> DecD{Pickup confirmed within 5 minutes?}
+    DecD -- Yes --> StepH[Order Delivery Confirmation\nToast POS Toast, Inc.]
+    DecD -- No --> Exception1
+  end
+
+  subgraph P5[Phase 5: Post-Delivery Review and Payment Processing]
+    StepH --> StepI[Post-Delivery Review\nToast POS Toast, Inc.]
+    StepI --> DecE{Review complete within 10 minutes?}
+    DecE -- Yes --> StepJ[Payment Processing\nSquare POS Block, Inc.]
+    DecE -- No --> Exception1
+  end
+
+  subgraph P6[Phase 6: Completion]
+    StepJ --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

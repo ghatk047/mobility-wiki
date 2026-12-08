@@ -1,0 +1,59 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request and Screening]
+    A([Start]) --> B[Reinstatement Request Received\nStripe Connect]
+    B --> C{Request valid?}
+    C -- No --> Rej1([Reject])
+    C -- Yes --> D[Initial Review and Data Collection\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Background Check]
+    D --> E[Background Check Initiation\nCheckr]
+    E --> F{Check cleared?}
+    F -- No --> Rej1
+    F -- Yes --> G[Compliance Verification\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Approval and Notification]
+    G --> H{Compliant?}
+    H -- No --> Hold1([Hold])
+    H -- Yes --> I[Reinstatement Approval\nAlpha ML Platform]
+    I --> J{Approved?}
+    J -- No --> Rej1
+    J -- Yes --> K[Notification of Reinstatement\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Training and Monitoring]
+    K --> L[Reactivation Training and Support\nAlpha ML Platform]
+    L --> M{Training completed?}
+    M -- No --> L
+    M -- Yes --> N[Monitoring and Compliance Check\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Review and Final Decision]
+    N --> O{Compliance met?}
+    O -- No --> Hold1
+    O -- Yes --> P[Reinstatement Review Meeting\nAlpha ML Platform]
+    P --> Q{Meeting outcome positive?}
+    Q -- No --> Rej1
+    Q -- Yes --> R[Final Reinstatement Decision\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    R --> S{Decision final?}
+    S -- No --> Hold1
+    S -- Yes --> T([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

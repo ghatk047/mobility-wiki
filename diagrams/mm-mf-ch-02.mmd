@@ -1,0 +1,65 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Identify Low-Battery Vehicles]
+    A([Start]) --> B[Identify low-battery\nvehicles using Joyride Fleet Management Dashboard]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Generate battery swap route plan\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Route Plan Generation and Notification]
+    D --> E{Projected utilisation above\ntarget?}
+    E -- No --> F[Adjust fleet strategy based on insights\nJoyride Fleet Management Dashboard]
+    E -- Yes --> G[Notify field mechanics\nJoyride Fleet Management Dashboard]
+    G --> H{Supply gap closed below\n10 percent?}
+    H -- No --> G
+    H -- Yes --> I[Prepare charging stations\nLacuna Technologies]
+  end
+
+  subgraph P3[Phase 3: Charging Station Preparation and Rebalancing Driver Dispatch]
+    I --> J{Charging station ready for use?}
+    J -- No --> I
+    J -- Yes --> K[Dispatch rebalancing drivers\nJoyride Fleet Management Dashboard]
+    K --> L{Projected utilisation above\ntarget?}
+    L -- No --> K
+    L -- Yes --> M[Execute battery swaps\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Battery Swaps and Vehicle Status Update]
+    M --> N{Battery swap executed successfully?}
+    N -- No --> M
+    N -- Yes --> O[Update vehicle status\nJoyride Fleet Management Dashboard]
+    O --> P{Vehicle status updated correctly?}
+    P -- No --> O
+    P -- Yes --> Q[Verify compliance with MDS and GBFS\nPopulus Mobility Manager]
+  end
+
+  subgraph P5[Phase 5: Compliance Verification and Strategy Adjustment]
+    Q --> R{Compliance verified?}
+    R -- No --> S[Escalate non-compliance issue\nCity Operations Lead]
+    R -- Yes --> T[Monitor vehicle uptime\nJoyride Fleet Management Dashboard]
+    T --> U{Vehicle uptime below threshold?}
+    U -- No --> T
+    U -- Yes --> V[Adjust fleet strategy based on insights\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Strategy Adjustment and End]
+    V --> W{Strategy adjusted to meet\ntarget utilisation?}
+    W -- No --> V
+    W -- Yes --> X([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

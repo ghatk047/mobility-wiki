@@ -1,0 +1,47 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Define Objectives]
+    A([Start]) --> B[Define Bonus Objectives\nAlpha ML Platform]
+    B --> C{Projected utilisation above target?}
+    C -- No --> B
+    C -- Yes --> D[Identify Key Performance Indicators\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Design and Communicate]
+    D --> E[Design Bonus Structure\nAlpha ML Platform]
+    E --> F{Structure designed above quality threshold?}
+    F -- No --> E
+    F -- Yes --> G[Develop Communication Strategy\nBraintree]
+  end
+
+  subgraph P3[Phase 3: Test and Analyze]
+    G --> H[Test Bonus Program\nStripe Connect]
+    H --> I{Test successful within tolerance band?}
+    I -- No --> H
+    I -- Yes --> J[Analyze Test Results\nAlpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Finalize and Deploy]
+    J --> K[Finalize Bonus Program\nAlpha ML Platform]
+    K --> L{Finalization complete above standards?}
+    L -- No --> K
+    L -- Yes --> M[Deploy Bonus Program\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Monitor and Adjust]
+    M --> N[Monitor Program Performance\nAlpha ML Platform]
+    N --> O{Performance meets expectations?}
+    O -- No --> P[Adjust as Necessary\nStripe Connect]
+    P --> Q{Adjustment successful below cap?}
+    Q -- No --> P
+    Q -- Yes --> R([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

@@ -1,0 +1,89 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart TB
+
+  subgraph REG["🌍 Regulatory and Municipal Compliance"]
+    direction LR
+    CPUC["CPUC Decision 18-05-043\nAuthorising Drivered and Driverless AV passenger service pilot programs"]
+    CVCT["California Vehicle Code 38750\nAutonomous vehicle testing and deployment"]
+    CCPA["CCPA / CPRA\nCalifornia Consumer Privacy Act as amended"]
+    GDPR["GDPR\nEU General Data Protection Regulation"]
+    ADA["ADA Title III\nPublic accommodation accessibility"]
+  end
+
+  subgraph DATA_FLOW["🌐 Data Flow Management"]
+    direction TB
+    MDS_20["Mobility Data Specification 2.0\nProvider API - Agency API - Policy API"]
+    GBFS["General Bikeshare Feed Specification\nReal-time vehicle availability feed"]
+    HOT_INDEX["Hot-index updater / map-matching service\nConsumes location events, map-snaps points, converts to H3 cell, writes DriverState and cell membership"]
+    AlphaML["Alpha ML Platform\nML platform - ~400 active ML projects, 5,000+ models in production, 10M real-time predictions/sec at peak"]
+  end
+
+  subgraph PAYMENTS["💳 Payment Processing"]
+    direction LR
+    STRIPE["Stripe Connect\nMarketplace payments and split payouts"]
+    BRAINTREE["Braintree\nCard processing and stored payment credentials"]
+  end
+
+  subgraph CHECKS["🔍 Background Checks"]
+    direction TB
+    CHECKR["Checkr\nBackground check API - MVR and criminal screening for gig platforms"]
+  end
+
+  subgraph COMPLIANCE["🔒 Compliance Monitoring"]
+    direction LR
+    POPULUS["Populus Mobility Manager\nCity-side ingestion of real-time and historic MDS data; digital policy communication to operators for compliance"]
+    RIDE_REPORT["Ride Report\nCity micromobility permit compliance, fleet-cap monitoring and reporting"]
+    LACUNA["Lacuna\nDigital right-of-way and curb policy enforcement"]
+  end
+
+  subgraph OPERATIONS["🚚 Fleet Operations"]
+    direction TB
+    JOYRIDE["Joyride Fleet Management Dashboard\nOperator-side fleet control, IoT vehicle state and MDS/GBFS feed generation"]
+    ALPHAMOBILITY_EBIKE["Alpha Mobility in-house e-bike platform\nVertically-integrated vehicle design; simplified internals delivering 15%+ durability improvement"]
+    ALPHAMOBILITY_ESCOOTER["Alpha Mobility AI-equipped e-scooter\nOn-vehicle AI for compliant-riding detection - sidewalk riding, tandem riding, parking"]
+  end
+
+  subgraph PRIVACY["🛡️ Privacy Controls"]
+    direction LR
+    BLUE_SYSTEMS["Blue Systems\nUrban mobility data platform"]
+  end
+
+  CPUC -->|"AV pilot programs"| MDS_20
+  CVCT -->|"AV deployment rules"| MDS_20
+  CCPA -->|"privacy controls"| PRIVACY
+  GDPR -->|"data protection"| PRIVACY
+  ADA -->|"accessibility compliance"| COMPLIANCE
+
+  MDS_20 -->|"real-time data"| HOT_INDEX
+  HOT_INDEX -->|"driver state updates"| AlphaML
+
+  STRIPE -->|"payment processing"| PAYMENTS
+  BRAINTREE -->|"card transactions"| PAYMENTS
+
+  CHECKR -->|"background checks"| CHECKS
+
+  POPULUS -->|"policy communication"| COMPLIANCE
+  RIDE_REPORT -->|"permit compliance"| COMPLIANCE
+  LACUNA -->|"right-of-way enforcement"| COMPLIANCE
+
+  JOYRIDE -->|"fleet control"| OPERATIONS
+  ALPHAMOBILITY_EBIKE -->|"vehicle design"| OPERATIONS
+  ALPHAMOBILITY_ESCOOTER -->|"AI detection"| OPERATIONS
+
+  BLUE_SYSTEMS -->|"data platform"| PRIVACY
+
+  classDef ext fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef disp fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef noc fill:#ecfeff,stroke:#0891b2,color:#164e63
+  classDef hero fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  classDef sparse fill:#f8fafc,stroke:#94a3b8,color:#64748b,stroke-dasharray: 6 4
+
+  class CPUC,CVCT,CCPA,GDPR,ADA ext
+  class MDS_20,GBFS,HOT_INDEX,AlphaML disp
+  class STRIPE,BRAINTREE PAYMENTS
+  class CHECKR CHECKS
+  class POPULUS,RIDE_REPORT,LACUNA COMPLIANCE
+  class JOYRIDE,ALPHAMOBILITY_EBIKE,ALPHAMOBILITY_ESCOOTER OPERATIONS
+  class BLUE_SYSTEMS PRIVACY
+
+  class AlphaML hero

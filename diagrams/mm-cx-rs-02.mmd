@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Ticket Reception]
+    A([Start]) --> B[Receive Support Ticket\nZendesk]
+    B --> C{Order status retrieved?\nabove 95 percent?}
+    C -- No --> D[Re-ingest Order Data\nDatabricks]
+    C -- Yes --> E[Identify Archetype and System\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Order Status Query]
+    E --> F[Query Order Status\nStripe Connect]
+    F --> G{Order status valid?\nwithin tolerance band?}
+    G -- No --> H[Re-query Order Data\nDatabricks]
+    G -- Yes --> I[Investigate Issue\nApache Kafka]
+  end
+
+  subgraph P3[Phase 3: Customer Notification and Adjustment]
+    I --> J[Notify Customer\nTwilio]
+    J --> K{Notification sent?\nabove 95 percent?}
+    K -- No --> L[Re-send Notification\nTwilio]
+    K -- Yes --> M[Adjust System\nDatabricks]
+  end
+
+  subgraph P4[Phase 4: Resolution Monitoring and Ticket Update]
+    M --> N[Monitor Resolution Effectiveness\nSnowflake]
+    N --> O{Resolution effective?\nbelow 10 percent?}
+    O -- No --> P[Re-adjust Supply\nDatabricks]
+    O -- Yes --> Q[Update Ticket Status\nZendesk]
+  end
+
+  subgraph P5[Phase 5: Review and Documentation]
+    Q --> R[Review and Document Process\nDatabricks]
+    R --> S{Process reviewed?\neligible for improvement?}
+    S -- No --> T[End]
+    S -- Yes --> U[Implement Process Improvements\nKubernetes]
+  end
+
+  D --> B
+  H --> F
+  L --> J
+  P --> M
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6

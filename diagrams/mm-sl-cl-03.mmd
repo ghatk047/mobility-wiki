@@ -1,0 +1,63 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Eligibility Review]
+    A([Start]) --> B[Gig Classification Review\nAlpha ML Platform]
+    B --> C{Eligible for stipend?\nabove threshold?}
+    C -- No --> Rej1([Reject])
+    C -- Yes --> D[Healthcare Stipend Eligibility Check\nCheckr Checkr, Inc.]
+  end
+
+  subgraph P2[Phase 2: Calculation and Disbursement]
+    D --> E{Eligibility check cleared?\nabove threshold?}
+    E -- No --> Rej1
+    E -- Yes --> F[Stipend Calculation\nAlpha Ride AlphaETA Alpha Ride internal]
+    F --> G{Calculation successful?\nwithin tolerance band?}
+    G -- No --> Rej2([Hold])
+    G -- Yes --> H[Stipend Disbursement Initiation\nStripe Connect Stripe]
+  end
+
+  subgraph P3[Phase 3: Verification and Receipt]
+    H --> I{Disbursement initiated?\nabove threshold?}
+    I -- No --> Rej2
+    I -- Yes --> J[Disbursement Verification\nBraintree PayPal]
+    J --> K{Verification successful?\nwithin tolerance band?}
+    K -- No --> Rej2
+    K -- Yes --> L[Stipend Receipt Confirmation\nTwilio Twilio Inc.]
+  end
+
+  subgraph P4[Phase 4: Reporting and Logging]
+    L --> M{Receipt confirmed?\nabove threshold?}
+    M -- No --> Rej2
+    M -- Yes --> N[Compliance Reporting\nJoyride Fleet Management Dashboard Joyride]
+    N --> O[Audit Log Generation\nAlpha Ride H3 Alpha Ride open source]
+  end
+
+  subgraph P5[Phase 5: Adjustment Request]
+    O --> P{Reporting complete?\nabove threshold?}
+    P -- No --> Rej2
+    P -- Yes --> Q[Stipend Adjustment Request Handling\nStripe Connect Stripe]
+    Q --> R{Adjustment successful?\nbelow cap?}
+    R -- No --> Rej3([Escalate])
+    R -- Yes --> S[Final Disbursement Adjustment\nBraintree PayPal]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    S --> T{Final adjustment complete?\nabove threshold?}
+    T -- No --> Rej3
+    T -- Yes --> U([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6

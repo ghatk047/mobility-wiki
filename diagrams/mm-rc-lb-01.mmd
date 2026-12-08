@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Regulatory Review]
+    Start([Start]) --> Step1_1[Review Regulatory Changes\nOpenStreetMap, Google Maps Platform]
+    Step1_1 --> Dec1_1{Regulatory changes detected?}
+    Dec1_1 -- Yes --> Step1_2[Update Fleet Cap Limits\nJoyride Fleet Management Dashboard, Populus Mobility Manager]
+    Dec1_1 -- No --> Hold1([Hold])
+  end
+
+  subgraph P2[Phase 2: Compliance Checks]
+    Step1_2 --> Step2_1[Conduct Background Checks\nCheckr Checkr, Inc.]
+    Step2_1 --> Dec2_1{Background check cleared?}
+    Dec2_1 -- Yes --> Step2_2[Verify Permit Status\nPopulus Mobility Manager, Ride Report]
+    Dec2_1 -- No --> Hold1
+  end
+
+  subgraph P3[Phase 3: Reporting and Monitoring]
+    Step2_2 --> Step3_1[Prepare Regulatory Reports\nStripe Connect, Braintree PayPal]
+    Step3_1 --> Dec3_1{Report prepared successfully?}
+    Dec3_1 -- Yes --> Step3_2[Submit Compliance Reports\nTwilio Twilio Inc.]
+    Dec3_1 -- No --> Hold1
+  end
+
+  subgraph P4[Phase 4: Fleet Operations]
+    Step3_2 --> Step4_1[Monitor Fleet Operations\nJoyride Fleet Management Dashboard, Alpha Mobility in-house e-bike platform]
+    Step4_1 --> Dec4_1{Fleet operations within limits?}
+    Dec4_1 -- Yes --> Step4_2[Adjust Fleet Deployment\nJoyride Fleet Management Dashboard, Populus Mobility Manager]
+    Dec4_1 -- No --> Hold1
+  end
+
+  subgraph P5[Phase 5: Financial Impact Review]
+    Step4_2 --> Step5_1[Review Financial Impact\nStripe Connect, Braintree PayPal]
+    Step5_1 --> Dec5_1{Financial impact within tolerance?}
+    Dec5_1 -- Yes --> End([End])
+    Dec5_1 -- No --> Step5_2[Adjust Pricing Strategy\nAlpha ML Platform, Alpha Ride AlphaETA]
+  end
+
+  subgraph P6[Phase 6: Exception Handling]
+    Hold1 --> Step1_1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Hold1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6

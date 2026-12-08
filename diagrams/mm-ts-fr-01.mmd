@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Transaction Monitoring]
+    A([Start]) --> B[Monitor transaction for fraud\nStripe Connect, Braintree]
+    B --> C{Transaction flagged as suspicious?}
+    C -- Yes --> D[Initiate behavioral analysis\nAlpha ML Platform, Alpha Ride AlphaETA]
+    C -- No --> E[End]
+  end
+
+  subgraph P2[Phase 2: Behavioral Analysis]
+    D --> F{Behavioral anomaly detected?}
+    F -- Yes --> G[Integrate background check\nCheckr]
+    F -- No --> E
+  end
+
+  subgraph P3[Phase 3: Background Check Integration]
+    G --> H{Background check cleared?}
+    H -- Yes --> I[Review account details\nAlpha ML Platform, Alpha Ride H3]
+    H -- No --> J([Reject])
+  end
+
+  subgraph P4[Phase 4: Account Review]
+    I --> K{Account review approved?}
+    K -- Yes --> L[Block transaction\nStripe Connect, Braintree]
+    K -- No --> J
+  end
+
+  subgraph P5[Phase 5: Transaction Blocking]
+    L --> M[Notify user of block\nTwilio]
+    M --> N{User notified successfully?}
+    N -- Yes --> O[Coordinate incident response\nAlpha ML Platform, Alpha Ride H3]
+    N -- No --> J
+  end
+
+  subgraph P6[Phase 6: Incident Response and Review]
+    O --> P[Deploy remote assistance\nRemote assistance / fleet response tooling undocumented]
+    P --> Q{Assistance deployed successfully?}
+    Q -- Yes --> R[Review incident post-occurrence\nAlpha ML Platform, Alpha Ride H3]
+    Q -- No --> J
+  end
+
+  subgraph P7[Phase 7: Post-Incident Review and System Update]
+    R --> S{Incident review complete?}
+    S -- Yes --> T[Update system with findings\nAlpha ML Platform, Alpha Ride H3]
+    S -- No --> R
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

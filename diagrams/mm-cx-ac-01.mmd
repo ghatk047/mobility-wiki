@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Request Reception]
+    A([Start]) --> B[Receive wheelchair accessible\nvehicle request Zendesk]
+    B --> C{Customer request\nreceived?}
+    C -- Yes --> D[Verify customer\neligibility Snowflake]
+    C -- No --> E([Reject])
+  end
+
+  subgraph P2[Phase 2: Request Classification]
+    D --> F[Classify as ADA compliant\nrequest Alpha ML Platform]
+    F --> G{Request classified?\nADA compliant?}
+    G -- Yes --> H[Assign to nearest\nvehicle and driver Alpha ML Platform]
+    G -- No --> I([Reject])
+  end
+
+  subgraph P3[Phase 3: Availability Check]
+    H --> J[Check vehicle availability\nAlpha Ride H3]
+    J --> K{Vehicle available?\nwithin 15 minutes?}
+    K -- Yes --> L[Assign driver Alpha ML Platform]
+    K -- No --> M[Reassign to next nearest\nvehicle and driver Alpha ML Platform]
+  end
+
+  subgraph P4[Phase 4: Driver Assignment]
+    M --> N[Verify driver accessibility\ntraining status Snowflake]
+    N --> O{Driver trained?\nfor ADA compliance?}
+    O -- Yes --> P[Assign driver to request\nAlpha ML Platform]
+    O -- No --> Q([Reject])
+  end
+
+  subgraph P5[Phase 5: Vehicle Dispatch and Route Calculation]
+    P --> R[Dispatch vehicle\nJoyride Fleet Management Dashboard]
+    R --> S{Vehicle dispatched?\nto customer location?}
+    S -- Yes --> T[Calculate route\nGoogle Maps Platform]
+    S -- No --> U([Suspend])
+  end
+
+  subgraph P6[Phase 6: ETA Calculation and Customer Notification]
+    T --> V[Calculate estimated\ntime of arrival Alpha Ride AlphaETA]
+    V --> W{ETA within\ntarget margin?}
+    W -- Yes --> X[Notify customer\nvia SMS Twilio]
+    W -- No --> Y([Reassign])
+  end
+
+  subgraph P7[Phase 7: Vehicle Arrival and Pickup Assistance]
+    X --> Z[Confirm vehicle arrival\nat pickup location Joyride Fleet Management Dashboard]
+    Z --> AA{Pickup assistance\ncarried out successfully?}
+    AA -- Yes --> AB([End])
+    AA -- No --> AC[Provide additional\nassistance or reassign Zendesk]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style I fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Y fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style AB fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style AA fill:#10b3c6,color:#fff,stroke:#10b3c6

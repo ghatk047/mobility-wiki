@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Data Ingestion from MDS/GBFS\nPopulus Mobility Manager]
+    B --> C{Ingestion successful?}
+    C -- No --> E([Reject])
+    C -- Yes --> D[Data Cleaning and Transformation\nDatabricks]
+  end
+
+  subgraph P2[Phase 2: Emissions Calculation]
+    D --> F{Cleaning complete?}
+    F -- No --> B
+    F -- Yes --> G[Emissions Calculation\nDatabricks]
+    G --> H{Emissions calculated?}
+    H -- No --> E
+    H -- Yes --> I[Mode Shift Analysis\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Battery Tracking and Compliance Review]
+    I --> J{Mode shift analysis complete?}
+    J -- No --> G
+    J -- Yes --> K[Battery Reuse and Recycling Tracking\nJoyride Fleet Management Dashboard]
+    K --> L{Battery tracking successful?}
+    L -- No --> E
+    L -- Yes --> M[Regulatory Compliance Review\nRide Report]
+  end
+
+  subgraph P4[Phase 4: Reporting and Dashboard Creation]
+    M --> N{Compliance review complete?}
+    N -- No --> K
+    N -- Yes --> O[Reporting and Dashboard Creation\nSnowflake, Databricks]
+    O --> P{Report generated?}
+    P -- No --> E
+    P -- Yes --> Q[Stakeholder Communication\nZendesk, Salesforce]
+  end
+
+  subgraph P5[Phase 5: Action Plan Development]
+    Q --> R{Communication complete?}
+    R -- No --> M
+    R -- Yes --> S[Action Plan Development\nDatabricks, Snowflake]
+    S --> T{Action plan developed?}
+    T -- No --> E
+    T -- Yes --> U[Implementation Monitoring\nJoyride Fleet Management Dashboard, Snowflake]
+  end
+
+  subgraph P6[Phase 6: End of Process]
+    U --> V{Monitoring complete?}
+    V -- No --> S
+    V -- Yes --> W([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style L fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#10b3c6,color:#fff,stroke:#10b3c6

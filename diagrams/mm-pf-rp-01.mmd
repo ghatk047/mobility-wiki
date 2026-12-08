@@ -1,0 +1,70 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Tokenisation Initiation]
+    S1([Start]) --> A1[Consumer initiates\npayment method setup\nStripe Connect]
+    A1 --> B1{Data ingestion successful?\nabove 95 percent?}
+    B1 -- No --> C1[Backfill from last known state\nand flag degraded confidence\nStripe Connect]
+    B1 -- Yes --> D1[Tokenise payment method\nStripe Connect]
+    D1 --> E1{Tokenisation successful?\nbelow 10 percent failure rate?}
+    E1 -- No --> F1[Retry tokenisation\nStripe Connect]
+    E1 -- Yes --> G1[Verify payment method\ndetails Braintree]
+    G1 --> H1{Verification successful?\nabove 95 percent accuracy?}
+    H1 -- No --> I1[Reject setup request\nStripe Connect]
+    H1 -- Yes --> J1[Update user profile with token\nSalesforce]
+    J1 --> K1{Profile update successful?\neligible for payment processing?}
+    K1 -- No --> L1[Suspend payment method\nusage\nStripe Connect]
+  end
+
+  subgraph P2[Phase 2: Transaction Processing]
+    K1 -- Yes --> M1[Process transaction using token\nStripe Connect]
+    M1 --> N1{Transaction successful?\nabove 95 percent success rate?}
+    N1 -- No --> O1[Retry transaction\nStripe Connect]
+    N1 -- Yes --> P1[Update financial records\nSnowflake]
+    P1 --> Q1{Record update successful?\neligible for reconciliation?}
+    Q1 -- No --> R1[Suspend financial updates\nSnowflake]
+  end
+
+  subgraph P3[Phase 3: Reporting and Compliance]
+    Q1 -- Yes --> S1[Generate 1099-K report\nNetSuite]
+    S1 --> T1{Report generation successful?\nabove 95 percent accuracy?}
+    T1 -- No --> U1[Retry report generation\nNetSuite]
+    T1 -- Yes --> V1[Submit 1099-K to IRS\nNetSuite]
+    V1 --> W1{Submission successful?\neligible for audit?}
+    W1 -- No --> X1[Suspend tax filings\nNetSuite]
+  end
+
+  subgraph P4[Phase 4: Usage Monitoring and Maintenance]
+    W1 -- Yes --> Y1[Monitor payment method usage\nStripe Connect]
+    Y1 --> Z1{Usage above threshold?\nabove 95 percent activity?}
+    Z1 -- No --> A2[Update token status if necessary\nStripe Connect]
+    Z1 -- Yes --> B2[Continue monitoring and\nreconciliation\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Exception Handling]
+    L1 --> C2[Escalate for manual review\nStripe Connect]
+    R1 --> D2[Suspend further processing\nSnowflake]
+    U1 --> E2[Escalate for correction\nNetSuite]
+    X1 --> F2[Suspend tax compliance\nprocess NetSuite]
+  end
+
+  subgraph P6[Phase 6: Finalisation and Archiving]
+    F2 --> G3[Archive failed records\nand log issues\nNetSuite]
+    C2 --> H3[Archive declined requests\nand log reasons Stripe Connect]
+    D2 --> I3[Archive suspended transactions\nand log exceptions Snowflake]
+    E2 --> J3[Archive incorrect reports\nand log corrections NetSuite]
+  end
+
+  style S1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style F2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style D2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style E2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style G3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style I3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style J3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style B1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z1 fill:#10b3c6,color:#fff,stroke:#10b3c6

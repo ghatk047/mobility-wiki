@@ -1,0 +1,60 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Pre-Flight Check-in]
+    A([Start]) --> B[Pre-Flight Check-in\nSkyports Infrastructure]
+    B --> C{Check-in completeness\nabove threshold?}
+    C -- No --> B
+    C -- Yes --> D[Security Screening\nFlight operations and MRO software]
+  end
+
+  subgraph P2[Phase 2: Security Screening]
+    D --> E{Screening passed?\nwithin tolerance band?}
+    E -- No --> Rej1([Reject])
+    E -- Yes --> F[Passenger Briefing\nSkyports Infrastructure]
+  end
+
+  subgraph P3[Phase 3: Passenger Briefing]
+    F --> G{Briefing complete?\nabove threshold?}
+    G -- No --> F
+    G -- Yes --> H[Boarding Preparation\nSkyports Infrastructure]
+  end
+
+  subgraph P4[Phase 4: Boarding Preparation]
+    H --> I{Preparation complete?\nabove threshold?}
+    I -- No --> H
+    I -- Yes --> J[Passenger Boarding\nSkyports Infrastructure]
+  end
+
+  subgraph P5[Phase 5: Final Safety Check and Dispatch]
+    J --> K{Boarding complete?\nabove threshold?}
+    K -- No --> Rej1
+    K -- Yes --> L[Final Safety Check\nFlight operations and MRO software]
+    L --> M{Safety check passed?\nwithin tolerance band?}
+    M -- No --> Rej1
+    M -- Yes --> N[Dispatch for Flight Test\nFlight operations and MRO software]
+  end
+
+  subgraph P6[Phase 6: Flight Test and Certification]
+    N --> O{Test executed successfully?\nabove threshold?}
+    O -- No --> Rej1
+    O -- Yes --> P[Post-Flight Review\nFlight operations and MRO software]
+    P --> Q{Review passed?\nwithin tolerance band?}
+    Q -- No --> Rej1
+    Q -- Yes --> R[Certification Review\nFlight operations and MRO software]
+    R --> S{Review approved?\nabove threshold?}
+    S -- No --> Rej1
+    S -- Yes --> T([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6

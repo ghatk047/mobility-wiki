@@ -1,0 +1,46 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Profile Submission]
+    Start([Start]) --> ProfileSubmit[Profile Submission\nStripe Connect]
+    ProfileSubmit --> BackgroundCheckReq[Background Check Request\nCheckr Checkr, Inc.]
+    BackgroundCheckReq --> BackCheckDec{Background check cleared?}
+    BackCheckDec -- No --> Rej1([Reject])
+    BackCheckDec -- Yes --> InsCertReq[Insurance Certificate Request\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P2[Phase 2: Insurance Certificate]
+    InsCertReq --> InsCertSubmit[Insurance Certificate Submission\nAlpha ML Platform Alpha Ride internal]
+    InsCertSubmit --> InsCertDec{Certificate valid?}
+    InsCertDec -- No --> Rej1
+    InsCertDec -- Yes --> CovConfReq[Coverage Confirmation Request\nAlpha ML Platform Alpha Ride internal]
+  end
+
+  subgraph P3[Phase 3: Coverage Confirmation]
+    CovConfReq --> CovConfRev[Coverage Confirmation Review\nAlpha ML Platform Alpha Ride internal]
+    CovConfRev --> CovConfDec{Coverage confirmed?}
+    CovConfDec -- No --> Rej1
+    CovConfDec -- Yes --> PermComplianceCheck[Permit Compliance Check\nJoyride Fleet Management Dashboard Joyride]
+  end
+
+  subgraph P4[Phase 4: Permit Compliance]
+    PermComplianceCheck --> PermComplianceRev[Permit Compliance Review\nJoyride Fleet Management Dashboard Joyride]
+    PermComplianceRev --> PermDec{Permit compliance met?}
+    PermDec -- No --> Rej1
+    PermDec -- Yes --> FinalActivation[Final Activation\nStripe Connect]
+  end
+
+  subgraph P5[Phase 5: Activation and Welcome]
+    FinalActivation --> WelcomeMsg[Welcome Message\nTwilio Twilio Inc.]
+    WelcomeMsg --> WelcomeDec{Message sent?}
+    WelcomeDec -- No --> Rej1
+    WelcomeDec -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style BackCheckDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style InsCertDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CovConfDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style PermDec fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style WelcomeDec fill:#10b3c6,color:#fff,stroke:#10b3c6

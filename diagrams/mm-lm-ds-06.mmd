@@ -1,0 +1,64 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Order Routing]
+    A([Start]) --> B[Order Routing\nAlpha Autonomous Delivery Platform]
+    B --> C{Feed completeness\nabove 95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Autonomous Robot Dispatch\nAlpha Autonomous Delivery Platform]
+    D --> E{Supply gap\nclosed below 10 percent?}
+    E -- No --> D
+    E -- Yes --> F[Drone Delivery Initiation\nAlpha Autonomous Delivery Platform]
+    F --> G{Forecast error\nwithin tolerance band?}
+    G -- No --> F
+    G -- Yes --> H[Order Accuracy Check\nToast POS]
+  end
+
+  subgraph P2[Phase 2: Order Verification]
+    H --> I{Projected utilisation\nabove target?}
+    I -- No --> H
+    I -- Yes --> J[Menu Sync Verification\nOlo]
+    J --> K{Merchant accepted in time?}
+    K -- No --> J
+    K -- Yes --> L[Batching Orders\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P3[Phase 3: Order Fulfilment]
+    L --> M{Strategy generated?\nProjected utilisation above target?}
+    M -- No --> L
+    M -- Yes --> N[Batching Orders\nAlpha Autonomous Delivery Platform]
+    N --> O[Courier Tracking Update\nAlpha Autonomous Delivery Platform]
+    O --> P{Tracking updated?\nSupply gap closed below 10 percent?}
+    P -- No --> O
+    P -- Yes --> Q[Order Completion\nAlpha Autonomous Delivery Platform]
+  end
+
+  subgraph P4[Phase 4: Post-Delivery Review]
+    Q --> R{Review completed?\nFeedback received in time?}
+    R -- No --> Q
+    R -- Yes --> S[Post-Delivery Review\nAlpha Autonomous Delivery Platform]
+    S --> T{Supply chain\ncapacity met?}
+    T -- No --> P
+    T -- Yes --> U([End])
+  end
+
+  subgraph P5[Phase 5: Exception Handling and Retries]
+    U --> V([Reject]) -- No Branch --> U
+    V --> W([Rework Loop Start])
+    W --> X{Order routing\nfeed completeness below 95 percent?}
+    X -- Yes --> B
+    X -- No --> Y{Courier tracking update\nsupply gap above 10 percent?}
+    Y -- Yes --> O
+    Y -- No --> Z([Suspend]) -- No Branch --> U
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Y fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#0f2a5c,color:#fff,stroke:#0f2a5c

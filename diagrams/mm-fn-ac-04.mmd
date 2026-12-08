@@ -1,0 +1,53 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Extraction]
+    Start([Start]) --> Step1_1[Data Extraction from Snowflake\nSnowflake]
+    Step1_1 --> Dec1_1{Extraction successful?}
+    Dec1_1 -- Yes --> Step1_2[Data Transformation with Databricks\nDatabricks]
+    Dec1_1 -- No --> Exception1([Exception])
+  end
+
+  subgraph P2[Phase 2: Internal Control Testing]
+    Step1_2 --> Step2_1[Internal Control Testing with Apache Kafka\nApache Kafka]
+    Step2_1 --> Dec2_1{Control testing passed?}
+    Dec2_1 -- Yes --> Step2_2[Audit Support with Workday HCM\nWorkday HCM]
+    Dec2_1 -- No --> Exception1
+  end
+
+  subgraph P3[Phase 3: Financial Close]
+    Step2_2 --> Step3_1[Financial Close with NetSuite\nNetSuite]
+    Step3_1 --> Dec3_1{Close process successful?}
+    Dec3_1 -- Yes --> Step3_2[Investor Relations Reporting with Salesforce\nSalesforce]
+    Dec3_1 -- No --> Exception1
+  end
+
+  subgraph P4[Phase 4: Exception Handling]
+    Step3_2 --> Step4_1[Exception Handling with Zendesk\nZendesk]
+    Step4_1 --> Dec4_1{Exceptions resolved?}
+    Dec4_1 -- Yes --> Step4_2[Continuous Improvement with Ray\nRay]
+    Dec4_1 -- No --> Exception1
+  end
+
+  subgraph P5[Phase 5: Final Review and Sign-off]
+    Step4_2 --> Step5_1[Final Review and Sign-off\nNetSuite]
+    Step5_1 --> Dec5_1{Review approved?}
+    Dec5_1 -- Yes --> End([End])
+    Dec5_1 -- No --> Exception1
+  end
+
+  subgraph P6[Phase 6: Documentation and Reporting]
+    Step5_1 --> Step6_1[Documentation and Reporting\nSalesforce]
+    Step6_1 --> Dec6_1{Reporting complete?}
+    Dec6_1 -- Yes --> End
+    Dec6_1 -- No --> Exception1
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Dec1_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec2_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec3_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec4_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec5_1 fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Dec6_1 fill:#10b3c6,color:#fff,stroke:#10b3c6

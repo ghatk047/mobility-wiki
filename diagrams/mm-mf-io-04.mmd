@@ -1,0 +1,49 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Reception]
+    Start([Start]) --> NodeA[Receive Real-Time Telemetry Data\nJoyride Fleet Management Dashboard]
+    NodeA --> DecA{Data completeness above 95 percent?}
+    DecA -- No --> Exception1([Exception])
+    DecA -- Yes --> NodeB[Detect Fault Code\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Fault Detection and Flagging]
+    NodeB --> DecB{Fault code detected?}
+    DecB -- No --> NodeC[Monitor Vehicle Performance\nJoyride Fleet Management Dashboard]
+    DecB -- Yes --> NodeD[Flag Vehicle as Out-Of-Service\nJoyride Fleet Management Dashboard]
+    NodeD --> NodeE[Notify Relevant Teams\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Diagnosis and Repair]
+    NodeC --> DecC{Performance below threshold?}
+    DecC -- Yes --> NodeF[Diagnose and Repair Fault\nField Mechanic]
+    DecC -- No --> NodeG[Update Fleet Management System\nJoyride Fleet Management Dashboard]
+    NodeF --> DecD{Repair successful?}
+    DecD -- No --> NodeF
+    DecD -- Yes --> NodeH[Clear Out-Of-Service Flag\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: System Update and Feed Generation]
+    NodeH --> NodeI[Update Fleet Management System\nJoyride Fleet Management Dashboard]
+    NodeI --> NodeJ[Generate MDS/GBFS Feed Update\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Post-Repair Monitoring]
+    NodeJ --> NodeK[Monitor Vehicle Performance Post-Repair\nJoyride Fleet Management Dashboard]
+    NodeK --> DecE{Performance above target?}
+    DecE -- No --> NodeF
+    DecE -- Yes --> NodeL[Review and Adjust Maintenance Schedule\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Final Review]
+    NodeL --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6

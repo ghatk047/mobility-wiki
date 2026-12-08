@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Review and Identification]
+    A([Start]) --> B[Review Regulatory Mandates\nPopulus Mobility Manager]
+    B --> C{Mandates reviewed?}
+    C -- Yes --> D[Identify Non-Compliance Areas\nJoyride Fleet Management Dashboard]
+    C -- No --> Rej1([Reject])
+  end
+
+  subgraph P2[Phase 2: Corrective Actions Planning and Implementation]
+    D --> E[Develop Corrective Actions Plan\nJoyride Fleet Management Dashboard]
+    E --> F{Plan developed?}
+    F -- Yes --> G[Implement Corrective Actions\nJoyride Fleet Management Dashboard]
+    F -- No --> Rej1
+    G --> H{Actions implemented?}
+    H -- Yes --> I[Monitor Compliance Ongoing\nJoyride Fleet Management Dashboard]
+    H -- No --> G
+  end
+
+  subgraph P3[Phase 3: Reporting and Data Privacy Audit]
+    I --> J[Report to Stakeholders\nJoyride Fleet Management Dashboard]
+    J --> K{Report submitted?}
+    K -- Yes --> L[Conduct Data Privacy Audit\nJoyride Fleet Management Dashboard]
+    K -- No --> Rej1
+    L --> M{Audit completed?}
+    M -- Yes --> N[Update Privacy Policies\nGovernment Relations Lead]
+    M -- No --> L
+  end
+
+  subgraph P4[Phase 4: Accessibility Feature Update and Deployment]
+    N --> O[Update Accessibility Features\nAlpha Mobility in-house e-bike platform]
+    O --> P{Features updated?}
+    P -- Yes --> Q[Deploy Accessibility Features\nMunicipal Permitting Manager]
+    P -- No --> O
+    Q --> R{Deployment successful?}
+    R -- Yes --> S([End])
+    R -- No --> Q
+  end
+
+  subgraph P5[Phase 5: Reassessment and Final Reporting]
+    I --> T[Reassess Compliance\nJoyride Fleet Management Dashboard]
+    T --> U{Compliance reassessed?}
+    U -- Yes --> V[Final Report to Stakeholders\nJoyride Fleet Management Dashboard]
+    U -- No --> T
+    V --> W{Final report submitted?}
+    W -- Yes --> S
+    W -- No --> Rej1
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style S fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style H fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style R fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6

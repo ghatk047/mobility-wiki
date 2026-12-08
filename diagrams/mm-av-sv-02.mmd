@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Collection Initiation]
+    Start([Start]) --> NodeA[Initiate data collection\nCA DMV Autonomous Vehicle Disengagement Report]
+    NodeA --> DecA{Data completeness above\n95 percent?}
+    DecA -- No --> BACKFILL[Backfill missing data\nCA DMV Autonomous Vehicle Disengagement Report]
+    BACKFILL --> NodeA
+    DecA -- Yes --> NodeB[Aggregate data\nAlphaSim Alpha AV internal]
+  end
+
+  subgraph P2[Phase 2: Incident Analysis]
+    NodeB --> NodeC[Analyze incidents\nSimulation City Alpha AV internal]
+    NodeC --> DecB{Incident severity below\nthreshold?}
+    DecB -- No --> Escalate1([Escalate])
+    DecB -- Yes --> NodeD[Identify root cause\nCastle Alpha AV internal]
+  end
+
+  subgraph P3[Phase 3: Report Drafting]
+    NodeD --> NodeE[Draft report\nCA DMV Autonomous Vehicle Disengagement Report]
+    NodeE --> DecC{Report accuracy above\n90 percent?}
+    DecC -- No --> REVISE[Revise and update report\nCA DMV Autonomous Vehicle Disengagement Report]
+    REVISE --> NodeE
+    DecC -- Yes --> NodeF[Review internally\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P4[Phase 4: Final Review]
+    NodeF --> DecD{Internal review approved?}
+    DecD -- No --> Escalate1
+    DecD -- Yes --> NodeG[Prepare final report\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P5[Phase 5: Submission]
+    NodeG --> DecE{Final report submitted?}
+    DecE -- No --> SUBMIT[Resubmit report\nCA DMV Autonomous Vehicle Disengagement Report]
+    SUBMIT --> NodeG
+    DecE -- Yes --> NodeH[Plan follow-up actions\nCA DMV Autonomous Vehicle Disengagement Report]
+  end
+
+  subgraph P6[Phase 6: Implementation]
+    NodeH --> NodeI[Implement follow-up actions\nZeekr platform Geely / Zeekr]
+    NodeI --> DecF{Actions completed?}
+    DecF -- No --> Escalate1
+    DecF -- Yes --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Escalate1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style DecA fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecB fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecC fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecD fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecE fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style DecF fill:#10b3c6,color:#fff,stroke:#10b3c6

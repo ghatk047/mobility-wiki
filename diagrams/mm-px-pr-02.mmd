@@ -1,0 +1,56 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Campaign Planning]
+    A([Start]) --> B[Campaign planning\nAlpha ML Platform]
+    B --> C{Projected utilisation above\ntarget?}
+    C -- Yes --> D[Incentive design\nStripe Connect]
+    C -- No --> E[Strategy generated?\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Incentive Design User Segment Identification]
+    D --> F{Forecast error within\ntolerance band?}
+    F -- Yes --> G[User segment identification\nAlpha Ride H3]
+    F -- No --> H[Adjustment successful?\nStripe Connect]
+  end
+
+  subgraph P3[Phase 3: Campaign Launch Performance Monitoring]
+    G --> I[Promotion launch\nAlpha ML Platform Online Prediction Service]
+    I --> J{Supply gap closed below\n10 percent?}
+    J -- No --> K[Monitor campaign performance\nAlpha Ride AlphaETA]
+    J -- Yes --> L[Engage users post-campaign\nTwilio]
+  end
+
+  subgraph P4[Phase 4: Campaign Evaluation Adjustment]
+    K --> M{Campaign impact met expectations?\nAlpha ML Platform}
+    M -- No --> N[Adjust incentives based on performance\nStripe Connect]
+    M -- Yes --> O[Evaluate campaign impact\nAlpha ML Platform]
+  end
+
+  subgraph P5[Phase 5: Post-Campaign Actions Next Campaign Planning]
+    O --> P[Update user profiles\nHot-index updater / map-matching service]
+    P --> Q{Strategy generated?\nAlpha ML Platform}
+    Q -- Yes --> R[Plan next campaign\nAlpha ML Platform]
+    Q -- No --> S[Engage users post-campaign\nTwilio]
+  end
+
+  subgraph P6[Phase 6: Exception Handling End]
+    R --> T([End])
+    S --> U{Campaign impact met expectations?\nAlpha ML Platform}
+    U -- Yes --> V([End])
+    U -- No --> W([Suspend])
+  end
+
+  B -- No --> E
+  H -- No --> D
+  K -- No --> J
+  N -- No --> M
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style T fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style W fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6

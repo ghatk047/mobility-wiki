@@ -1,0 +1,62 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Promotion Redemption Monitoring]
+    A([Start]) --> B[Monitor promotion redemptions\nAlpha ML Platform]
+    B --> C{Redemption count above\nexpected threshold?}
+    C -- No --> D[Adjust monitoring parameters\nAlpha ML Platform]
+    D --> B
+    C -- Yes --> E[Flag suspicious activity\nAlpha ML Platform]
+  end
+
+  subgraph P2[Phase 2: Anomaly Detection Analysis]
+    E --> F[Perform anomaly detection analysis\nAlpha ML Platform]
+    F --> G{Anomalies detected?}
+    G -- No --> H([Hold])
+    G -- Yes --> I[Review suspicious activity\nAlpha ML Platform]
+  end
+
+  subgraph P3[Phase 3: Suspicious Activity Review]
+    I --> J{Suspicious activity confirmed?}
+    J -- No --> K[Clear monitoring flags\nAlpha ML Platform]
+    K --> E
+    J -- Yes --> L[Implement code throttling\nStripe Connect]
+  end
+
+  subgraph P4[Phase 4: Code Throttling Implementation]
+    L --> M{Throttling effective?}
+    M -- No --> N[Adjust throttling parameters\nStripe Connect]
+    N --> L
+    M -- Yes --> O[Notify affected parties\nTwilio]
+  end
+
+  subgraph P5[Phase 5: Notification and Feedback]
+    O --> P[Collect user feedback\nTwilio]
+    P --> Q{Feedback received?}
+    Q -- No --> R([Reject])
+    Q -- Yes --> S[Review feedback\nAlpha ML Platform]
+  end
+
+  subgraph P6[Phase 6: Review and Adjustment]
+    S --> T{Adjustments needed?}
+    T -- No --> U([End])
+    T -- Yes --> V[Update promotion codes\nStripe Connect]
+    V --> W{Codes updated successfully?}
+    W -- No --> X[Retry update\nStripe Connect]
+    X --> V
+    W -- Yes --> Y[Monitor post-action performance\nAlpha ML Platform]
+    Y --> Z{Performance meets criteria?}
+    Z -- No --> A
+    Z -- Yes --> U
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style U fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style H fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Z fill:#10b3c6,color:#fff,stroke:#10b3c6

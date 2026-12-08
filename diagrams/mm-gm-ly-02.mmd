@@ -1,0 +1,50 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Segmentation]
+    A([Start]) --> B[Segmentation Analysis\nSnowflake]
+    B --> C{Feed completeness above\n95 percent?}
+    C -- No --> B
+    C -- Yes --> D[Identify Churn Candidates\nSnowflake]
+  end
+
+  subgraph P2[Phase 2: Strategy Development]
+    D --> E[Develop Retention Messaging Strategy\nDatabricks]
+    E --> F{Projected utilisation above\ntarget?}
+    F -- No --> E
+    F -- Yes --> G[Design Reactivation Campaigns\nDatabricks]
+  end
+
+  subgraph P3[Phase 3: Campaign Execution]
+    G --> H[Execute Retention Campaigns\nTwilio]
+    H --> I{Campaign performance meets KPIs?}
+    I -- No --> H
+    I -- Yes --> J[Monitor Campaign Performance\nSnowflake]
+  end
+
+  subgraph P4[Phase 4: Feedback and Adjustment]
+    J --> K{Forecast error within tolerance band?}
+    K -- No --> J
+    K -- Yes --> L[Adjust Campaigns Based on Feedback\nDatabricks]
+  end
+
+  subgraph P5[Phase 5: Reactivation]
+    L --> M[Engage Inactive Users\nTwilio]
+    M --> N{Supply gap closed below\n10 percent?}
+    N -- No --> M
+    N -- Yes --> O[Reengage with inactive users\nTwilio]
+  end
+
+  subgraph P6[Phase 6: Evaluation and Reporting]
+    O --> P[Evaluate Campaign Outcomes\nSnowflake]
+    P --> Q{Projected utilisation above\ntarget?}
+    Q -- No --> P
+    Q -- Yes --> R[Report to Stakeholders\nSalesforce]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style R fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style N fill:#10b3c6,color:#fff,stroke:#10b3c6

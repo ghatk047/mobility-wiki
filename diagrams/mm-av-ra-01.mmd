@@ -1,0 +1,38 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Detection]
+    Start([Start]) --> Detect[Detect Disengagement or Assistance Request\nProduction AV software stack]
+    Detect --> Triage{Disengagement detected?}
+    Triage -- No --> Detect
+    Triage -- Yes --> InitialAssessment[Initial Triage Assessment\nRemote assistance / fleet response tooling]
+  end
+
+  subgraph P2[Phase 2: Operator Assignment]
+    InitialAssessment --> AssignOperator[Assign Remote Assistance Operator\nRemote assistance / fleet response tooling]
+    AssignOperator --> InitiateComm[Initiate Communication with Vehicle\nProduction AV software stack]
+    InitiateComm --> CommSuccess{Communication successful?}
+    CommSuccess -- No --> Exception1([Reject])
+    CommSuccess -- Yes --> EvaluateStatus[Evaluate Vehicle Status\nProduction AV software stack]
+  end
+
+  subgraph P3[Phase 3: Action Determination]
+    EvaluateStatus --> DetermineAction[Determine Course of Action\nRemote assistance / fleet response tooling]
+    DetermineAction --> ExecutePlan[Execute Action Plan\nProduction AV software stack]
+    ExecutePlan --> ExecSuccess{Execution successful?}
+    ExecSuccess -- No --> Exception2([Escalate])
+    ExecSuccess -- Yes --> VerifyOperation[Verify Vehicle Operation\nProduction AV software stack]
+  end
+
+  subgraph P4[Phase 4: Reporting and Closure]
+    VerifyOperation --> UpdateReport[Update Disengagement Report\nCA DMV Autonomous Vehicle Disengagement Report]
+    UpdateReport --> CloseTicket[Close Triage Ticket\nRemote assistance / fleet response tooling]
+    CloseTicket --> End([End])
+  end
+
+  style Start fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style End fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Exception2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Triage fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style CommSuccess fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style ExecSuccess fill:#10b3c6,color:#fff,stroke:#10b3c6

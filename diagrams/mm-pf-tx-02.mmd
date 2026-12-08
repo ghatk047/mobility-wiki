@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Onboarding]
+    A([Start]) --> B[Onboard New Contractor\nStripe Connect]
+    B --> C{Contractor onboarding successful?}
+    C -- Yes --> D[Request TIN Verification\nCheckr]
+    C -- No --> Rej1([Reject])
+    D --> E{TIN verification received?}
+    E -- Yes --> F[Match TIN with Financial Records\nSnowflake]
+    E -- No --> Rej1
+  end
+
+  subgraph P2[Phase 2: Matching and Review]
+    F --> G{Matching successful?}
+    G -- Yes --> H[Review and Correct Mismatches\nDatabricks]
+    G -- No --> D
+    H --> I{Mismatches corrected?}
+    I -- Yes --> J[Generate 1099 Forms\nWorkday HCM]
+    I -- No --> H
+  end
+
+  subgraph P3[Phase 3: Submission and Monitoring]
+    J --> K{1099 Forms generated?}
+    K -- Yes --> L[Submit 1099 Forms to IRS\nWorkday HCM]
+    K -- No --> Rej2([Escalate])
+    L --> M{Submission successful?}
+    M -- Yes --> N[Monitor Payment Authorisation Success\nStripe Connect]
+    M -- No --> Rej2
+  end
+
+  subgraph P4[Phase 4: Review and Update]
+    N --> O{Payment authorisation success?}
+    O -- Yes --> P[Review Chargeback Disputes\nStripe Connect]
+    O -- No --> N
+    P --> Q{Chargebacks reviewed?}
+    Q -- Yes --> R[Update Financial Records\nSnowflake]
+    Q -- No --> P
+  end
+
+  subgraph P5[Phase 5: Reporting and End]
+    R --> S{Financial records updated?}
+    S -- Yes --> T[Generate Payout Reports\nStripe Connect]
+    S -- No --> R
+    T --> U{Payout reports generated?}
+    U -- Yes --> V([End])
+    U -- No --> Rej2
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6

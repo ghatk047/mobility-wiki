@@ -1,0 +1,54 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Data Ingestion]
+    A([Start]) --> B[Ingest data from MDS\nand GBFS feeds\nPopulus Mobility Manager]
+    B --> C{Data ingestion successful?\nabove 95 percent?}
+    C -- No --> D[Backfill from last known state\nand flag degraded confidence\nPopulus Mobility Manager]
+    C -- Yes --> E[Generate short-horizon forecast\nAlpha ML Platform online prediction]
+    E --> F{Forecast error within\ntolerance band?}
+    F -- No --> G[Trigger retraining and\nfall back to baseline model\nPopulus Mobility Manager]
+    F -- Yes --> H[Publish positioning guidance\nto supply heat map\nPopulus Mobility Manager]
+  end
+
+  subgraph P2[Phase 2: Permit Status Check]
+    H --> I[Check permits are valid\nRide Report]
+    I --> J{Permit valid?\nabove threshold?}
+    J -- No --> K([Reject permit\nand escalate to legal team\nRide Report])
+    J -- Yes --> L[Fleet Cap Compliance Check\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Fleet Cap Compliance Check]
+    L --> M{Fleet cap compliance met?\nabove target?}
+    M -- No --> N[Identify non-compliance issues\nJoyride Fleet Management Dashboard]
+    M -- Yes --> O[Generate regulatory report\nJoyride Fleet Management Dashboard]
+    N --> P[Develop corrective action plan\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Corrective Actions Implementation]
+    P --> Q{Corrective actions implemented?\nbelow 10 percent gap?}
+    Q -- No --> R[Revisit fleet cap and adjust\nsupply\nMunicipal Permitting Manager, Joyride Fleet Management Dashboard]
+    Q -- Yes --> S[Post-implementation review\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P5[Phase 5: Post-Implementation Review]
+    S --> T{Review completed?\nabove threshold?}
+    T -- No --> U[Revisit and adjust fleet cap\nMunicipal Permitting Manager, Joyride Fleet Management Dashboard]
+    T -- Yes --> V[Reporting to stakeholders\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Continuous Improvement Planning]
+    V --> W{Stakeholder feedback received?\neligible for improvement?}
+    W -- No --> X([End])
+    W -- Yes --> Y[Plan and implement continuous improvements\nJoyride Fleet Management Dashboard]
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style F fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style J fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style P fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style T fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style W fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style X fill:#0f2a5c,color:#fff,stroke:#0f2a5c

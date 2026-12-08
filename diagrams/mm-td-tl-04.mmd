@@ -1,0 +1,73 @@
+%%{init: {'theme':'base','fontFamily':'Helvetica Neue, Helvetica, Arial, sans-serif','themeVariables':{'fontSize':'13px'}}}%%
+flowchart LR
+  subgraph P1[Phase 1: Initiation]
+    A([Start]) --> B[Initiate Key Rotation Request\nJoyride Fleet Management Dashboard]
+    B --> C{Key rotation request\napproved?}
+    C -- No --> Rej1([Reject])
+    C -- Yes --> D[Verify Device Integrity\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P2[Phase 2: Key Generation and Firmware Update]
+    D --> E{Device integrity verified?\nabove 95 percent?}
+    E -- No --> BACKFILL1[Re-initiate key rotation request\nJoyride Fleet Management Dashboard]
+    BACKFILL1 --> B
+    E -- Yes --> F[Generate New Device Keys\nAlpha ML Platform]
+    F --> G{Key generation successful?\nexceeds threshold?}
+    G -- No --> Rej2([Reject])
+    G -- Yes --> H[Update Device Firmware\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P3[Phase 3: Attestation and System Update]
+    H --> I{Firmware update successful?\nwithin tolerance band?}
+    I -- No --> BACKFILL2[Re-update device firmware\nJoyride Fleet Management Dashboard]
+    BACKFILL2 --> H
+    I -- Yes --> J[Attest Device Security\nJoyride Fleet Management Dashboard]
+    J --> K{Attestation successful?\nmeets security standards?}
+    K -- No --> Rej3([Reject])
+    K -- Yes --> L[Update Fleet Management System\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P4[Phase 4: Connectivity and Logging]
+    L --> M{System update successful?\nexceeds version threshold?}
+    M -- No --> BACKFILL3[Re-update fleet management system\nJoyride Fleet Management Dashboard]
+    BACKFILL3 --> L
+    M -- Yes --> N[Monitor Device Connectivity\nJoyride Fleet Management Dashboard]
+    N --> O{Connectivity maintained?\nwithin acceptable range?}
+    O -- No --> Rej4([Reject])
+    O -- Yes --> P[Log Key Rotation Activity\nSnowflake]
+  end
+
+  subgraph P5[Phase 5: Review and Compliance]
+    P --> Q{Logging successful?\nmeets compliance requirements?}
+    Q -- No --> BACKFILL4[Re-log key rotation activity\nSnowflake]
+    BACKFILL4 --> P
+    Q -- Yes --> R[Review Security Logs\nSnowflake]
+    R --> S{Logs reviewed successfully?\nwithin review criteria?}
+    S -- No --> Rej5([Reject])
+    S -- Yes --> T[Update Compliance Records\nJoyride Fleet Management Dashboard]
+  end
+
+  subgraph P6[Phase 6: Completion]
+    T --> U{Compliance records updated?\ncompliant with GDPR?}
+    U -- No --> BACKFILL5[Re-update compliance records\nJoyride Fleet Management Dashboard]
+    BACKFILL5 --> T
+    U -- Yes --> V([End])
+  end
+
+  style A fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style V fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej1 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej2 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej3 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej4 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style Rej5 fill:#0f2a5c,color:#fff,stroke:#0f2a5c
+  style C fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style E fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style G fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style I fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style K fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style M fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style O fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style Q fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style S fill:#10b3c6,color:#fff,stroke:#10b3c6
+  style U fill:#10b3c6,color:#fff,stroke:#10b3c6
