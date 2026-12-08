@@ -57,12 +57,12 @@
       "sources": ["https://about.doordash.com/en-us/news/doordash-unveils-dot", "https://www.thedronegirl.com/2026/07/30/drone-delivery-news-july-2026/"]
     },
     {
-      "key": "bird", "name": "Alpha Scooter (brand of Third Lane Mobility, Inc.)", "archetype": "micromobility",
+      "key": "alpha-scooter", "name": "Alpha Scooter", "archetype": "micromobility",
       "status_2026": "NOT an independent going concern. Restructured post-bankruptcy; operates as a brand under a new parent.",
       "sourcing": "solid",
       "facts": [
         "Filed Chapter 11 in December 2023, two years after a SPAC listing that valued it at ~$2.3B",
-        "Avoided liquidation; reorganised in 2024 under new parent Third Lane Mobility Inc., which also holds the Spin brand",
+        "Avoided liquidation; reorganised in 2024 under new parent Alpha Scooter, which also holds the Spin brand",
         "Liquidating plan confirmed 2 Aug 2024, effective 17 Sep 2024; as of Feb 2026 the Tort Claims Trustee reported 101 of 221 asserted tort claims resolved",
         "Post-restructuring model is deliberately regulator-friendly with capped fleet sizes to avoid prior over-expansion",
         "Alpha Scooter and Spin together operate in ~350 cities across Canada, the US, Europe and the Middle East"
@@ -71,7 +71,7 @@
       "sources": ["https://www.smartcitiesdive.com/news/bird-micromobility-operator-reorganizes-third-lane-mobility-chapter-11-bankruptcy/712525/", "https://elevenflo.com/blog/bird-global-bankruptcy-liquidating-plan"]
     },
     {
-      "key": "lime", "name": "Alpha Micro (Neutron Holdings, Inc.)", "archetype": "micromobility",
+      "key": "alpha-micro", "name": "Alpha Micro", "archetype": "micromobility",
       "status_2026": "Newly public, operationally profitable, but carrying a disclosed going-concern warning.",
       "sourcing": "solid",
       "facts": [
@@ -85,7 +85,7 @@
       "sources": ["https://techcrunch.com/2026/05/08/lime-the-uber-backed-micromobility-company-files-for-ipo/", "https://micromobility.io/news/886m-230-cities-and-an-ipo-filing---inside-limes-s-1", "https://www.karmactive.com/lime-posts-295m-profit-304m-revenue-174m-ipo-amid-rising-costs/"]
     },
     {
-      "key": "bolt", "name": "Alpha Mobility Technology OÜ", "archetype": "micromobility",
+      "key": "alpha-mobility", "name": "Alpha Mobility Technology OÜ", "archetype": "micromobility",
       "status_2026": "Operating normally; largest European scooter operator by city count. Also a ride-hail platform.",
       "sourcing": "solid",
       "facts": [
@@ -115,7 +115,7 @@
       "sources": ["https://www.jobyaviation.com/news/joby-s-first-faa-conforming-aircraft-takes-flight", "https://www.aircraftinsider.com/joby-aviation-clears-faa-stage-4-certification-first-ever-commercial-evtol-certificate-now-within-reach/", "https://futurewatchlog.com/evtol-certification-tracker/"]
     },
     {
-      "key": "archer", "name": "Alpha Air Taxi Inc.", "archetype": "evtol",
+      "key": "alpha-air-taxi", "name": "Alpha Air Taxi Inc.", "archetype": "evtol",
       "status_2026": "PRE-REVENUE, pre-certification. Phase 3 of 4 in FAA type certification.",
       "sourcing": "partial",
       "facts": [
@@ -146,7 +146,7 @@
       "sources": ["https://wisk.aero/newsroom/wisk-completes-first-flight-of-generation-6-autonomous-evtol", "https://dronexl.co/2026/05/04/wisk-aero-gen-6-autonomous-evtol-flight/", "https://aviationweek.com/aerospace/advanced-air-mobility/wisk-completes-first-flight-gen-6-autonomous-evtol"]
     },
     {
-      "key": "zipline", "name": "Alpha Drone International Inc.", "archetype": "drone-delivery",
+      "key": "alpha-drone", "name": "Alpha Drone International Inc.", "archetype": "drone-delivery",
       "status_2026": "Operating commercially at the largest scale in autonomous delivery. Well funded.",
       "sourcing": "solid",
       "facts": [
@@ -161,7 +161,7 @@
       "sources": ["https://techcrunch.com/2026/01/21/zipline-charts-drone-delivery-expansion-with-600m-in-new-funding/", "https://techcrunch.com/2026/03/23/zipline-snaps-up-another-200m-to-fuel-its-drone-delivery-expansion/", "https://dronexl.co/drone-companies/zipline/"]
     },
     {
-      "key": "wing", "name": "Alpha Drone Delivery Aviation LLC (Alphabet)", "archetype": "drone-delivery",
+      "key": "alpha-drone-delivery", "name": "Alpha Drone Delivery Aviation LLC", "archetype": "drone-delivery",
       "status_2026": "Operating commercially and in the largest announced retail expansion in the sector.",
       "sourcing": "solid",
       "facts": [
@@ -175,7 +175,7 @@
       "sources": ["https://techcrunch.com/2026/01/11/wing-to-expand-drone-delivery-to-another-150-walmart-stores/", "https://www.cbsnews.com/news/walmart-drone-delivery-service-wing-150-stores/", "https://qz.com/walmart-wing-drone-delivery-expansion-seven-cities-061126"]
     },
     {
-      "key": "prime-air", "name": "Alpha Drone Partner", "archetype": "drone-delivery",
+      "key": "alpha-drone-partner", "name": "Alpha Drone Partner", "archetype": "drone-delivery",
       "status_2026": "Operating commercially, mid-scale, in the middle of a sixfold footprint expansion.",
       "sourcing": "solid",
       "facts": [

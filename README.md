@@ -55,7 +55,7 @@ different from their general public profile, which is precisely why the registry
 | Ride-hail | Alpha Ride, Alpha Ride Partner | Operating, profitable. Alpha Ride Q2-26 gross bookings $58.0B (+24%), first TTM FCF over $10B. Alpha Ride Partner Q2-26 revenue $1.84B (+16.1%). |
 | Autonomous ride-hail | Alpha AV | 14 US metros as of 1 Sep 2026, ~2,500 vehicles. **Freeway operations paused nationwide since 21 May 2026.** |
 | Last-mile delivery | Alpha Delivery | Acquired Alpha Delivery Europe; launched Dot (in-house robot) and **Alpha Delivery Air under its own FAA Part 135 certificate**. |
-| Micromobility | Alpha Scooter, Alpha Micro, Alpha Mobility | **Alpha Scooter is not an independent company** — Chapter 11 in Dec 2023, now a brand of Third Lane Mobility. Alpha Micro IPO'd on Nasdaq July 2026 with a going-concern warning. Alpha Mobility is the healthy archetype: 230k+ vehicles, 270+ cities. |
+| Micromobility | Alpha Scooter, Alpha Micro, Alpha Mobility | **Alpha Scooter is not an independent company** — Chapter 11 in Dec 2023, now a brand of Alpha Scooter. Alpha Micro IPO'd on Nasdaq July 2026 with a going-concern warning. Alpha Mobility is the healthy archetype: 230k+ vehicles, 270+ cities. |
 | eVTOL air mobility | Alpha eVTOL, Alpha Air Taxi, Alpha Autonomous Air | **All pre-revenue.** Alpha eVTOL cleared FAA Stage 4 (Mar 2026); Alpha Air Taxi at Phase 3 of 4; Alpha Autonomous Air targets certification "before the end of the decade". |
 | Drone delivery | Alpha Drone, Alpha Drone Delivery, Alpha Drone Partner | Operating at scale. Alpha Drone passed 2M deliveries (Jan 2026). **FAA Part 108 is still an NPRM** — no operator holds Part 108 authority. |
 
